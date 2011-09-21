@@ -6,6 +6,8 @@ If there is one, and it hasn't been already loaded, it will execute the file in 
 
 Direnv is able to backup and restore your environment variables so that you always get clean when you `cd` outside of a project directory.
 
+In short every path where your want different environment variables, add and .envrc file: `echo PATH_add bin > .envrc`
+
 .envrc format
 =============
 
