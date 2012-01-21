@@ -6,5 +6,6 @@ Here are some usage examples of direnv:
 * [[OpenEmbedded]] - direnv usage example
 * [[VirtualEnv]] - use direnv with python's segregation tool
 * [[Ruby]] - RVM, Bundler and friends
+* [[Git]] - direnv and git tips
 
 If you need help (there is a lack of documentation right now), send your emails to <direnv@librelist.com> .
