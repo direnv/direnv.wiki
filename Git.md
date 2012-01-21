@@ -31,4 +31,5 @@ cat <<EXCL >> ~/.gitignore_global
 *~
 *.swp
 *.swo
+EXCL
 ```
