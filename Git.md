@@ -19,4 +19,16 @@ cat <<EXCL >> ~/.gitignore_global
 ehthumbs.db
 Icon?
 Thumbs.db
+EXCL
+```
+
+or editor specific files like
+
+```bash
+cat <<EXCL >> ~/.gitignore_global
+# Editor files #
+################
+*~
+*.swp
+*.swo
 ```
