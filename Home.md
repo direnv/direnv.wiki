@@ -7,4 +7,4 @@ Here are some usage examples of direnv:
 * [[VirtualEnv]] - use direnv with python's segregation tool
 * [[Ruby]] - RVM, Bundler and friends
 
-If you need some help (there is a lack of documentation right now), send your emails to <direnv@librelist.com> .
+If you need help (there is a lack of documentation right now), send your emails to <direnv@librelist.com> .
