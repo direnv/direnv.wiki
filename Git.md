@@ -8,3 +8,15 @@ cat <<EXCL >> ~/.gitignore_global
 .envrc
 EXCL
 ```
+
+The global ignore file is also handy to put OS-specific generated things like
+
+```bash
+cat <<EXCL >> ~/.gitignore_global
+# OS generated files #
+######################
+.DS_Store
+ehthumbs.db
+Icon?
+Thumbs.db
+```
