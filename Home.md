@@ -4,7 +4,7 @@ Here are some usage examples of direnv:
 
 * [[Documentation]]
 * [[OpenEmbedded]] - direnv usage example
-* [[VirtualEnv]] - use direnv with python's segregation tool
+* [[VirtualEnv]] - use direnv with python's isolation tool
 * [[Ruby]] - RVM, Bundler and friends
 * [[Git]] - direnv and git tips
 * [[Zsh]] - zsh specifics
