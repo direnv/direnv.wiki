@@ -1,4 +1,4 @@
-If you use middleman with
+If you use [middleman](http://middlemanapp.com/) with
 direnv, and use the layout ruby directive in your
 .envrc, add this to you config.rb:
 
