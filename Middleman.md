@@ -7,4 +7,4 @@ config[:file_watcher_ignore] << /^\.direnv/
 ```
 
 Without this config file, middleman is going to scan all your gem files under
-the ./.direnv/ and it slows builds down.
+the "./.direnv/" folder and it slows builds down.
