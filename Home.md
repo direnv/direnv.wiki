@@ -4,6 +4,7 @@ Here are some usage examples of direnv:
 
 * [[Documentation]]
 * [[Custom builds]]
+* [[Known issues]]
 
 # Recipes
 
