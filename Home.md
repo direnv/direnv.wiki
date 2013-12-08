@@ -3,6 +3,10 @@ Welcome to the shell-env wiki!
 Here are some usage examples of direnv:
 
 * [[Documentation]]
+* [[Custom builds]]
+
+# Recipes
+
 * [[OpenEmbedded]] - direnv usage example
 * [[VirtualEnv]] - use direnv with python's isolation tool
 * [[Ruby]] - RVM, Bundler and friends
