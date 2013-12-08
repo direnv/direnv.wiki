@@ -2,7 +2,7 @@ The [gobuild service](https://github.com/ddollar/gobuild) allows to compile and 
 
 Example:
 
-```
+```bash
 curl https://gobuild.herokuapp.com/zimbatm/direnv/v2.1.0/darwin/amd64 -o direnv
 chmod +x direnv
 ./direnv
