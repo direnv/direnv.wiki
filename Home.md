@@ -1,4 +1,4 @@
-Welcome to the shell-env wiki!
+Welcome to the direnv wiki!
 
 Here are some usage examples of direnv:
 
