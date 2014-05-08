@@ -9,10 +9,11 @@ Here are some usage examples of direnv:
 # Recipes
 
 * [[OpenEmbedded]] - direnv usage example
+
+# Integration
+
 * [[VirtualEnv]] - use direnv with python's isolation tool
 * [[Ruby]] - RVM, Bundler and friends
 * [[Git]] - direnv and git tips
 * [[Middleman]] - the ruby static site generator
 * [[Vim]] - per-project vimrc config
-
-If you need help (there is a lack of documentation right now), send your emails to <direnv@librelist.com> .
