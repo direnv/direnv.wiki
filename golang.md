@@ -23,16 +23,22 @@ This howto was written with Ubuntu Linux in mind. If you are on a mac I am sorry
 * create a ~/.direnvrc with the following:
 ```
 # Usage: use go <version>
-#
 # Loads the specified go version into the environment
 #
 use_go() {
-  #TODO: set ENV_VAR to where go versions are installed.
-  #TODO: test if version is available at that path
-  #TODO: and instruct to install with _gvm install $1_
-  #
-  export GOROOT=$HOME/.gvm/gos/$1
-  export GOPATH=$PWD
+  GOROOT=$HOME/.gvm/gos/$1
+  GOPATH=$PWD
+
+  if [ ! -e "$GOROOT" ]; then
+    echo ""
+    echo "Version not found locally."
+    echo "Try 'gvm install $1'"
+    echo ""
+    exit 1
+  fi
+
+  export GOROOT GOPATH
+
   load_prefix $GOROOT
 }
 ```
