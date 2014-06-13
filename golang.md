@@ -1,6 +1,5 @@
 The following will show how I was able to use [direnv](http://direnv.net/) to get per project go-lang versioning.  
 It will leverage a small part of [gvm](https://github.com/moovweb/gvm) (go version manager) for installing various go-lang versions but that it is all.  
-
 Each project should have a minimal directory layout:
 ```
 [~/src/go-proj1]
@@ -12,7 +11,6 @@ lunix@madeira]  -> tree -a -F
 └── src/
 
 3 directories, 1 file
-
 ```  
 This howto was written with Ubuntu Linux in mind. If you are on a mac I am sorry for you.
 
