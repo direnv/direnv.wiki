@@ -12,14 +12,17 @@ lunix@madeira]  -> tree -a -F
 
 3 directories, 1 file
 ```  
-This howto was written with Ubuntu Linux in mind. If you are on a mac I am sorry for you.
-
+This howto was written with Ubuntu Linux in mind. If you are on OSX I am sorry for you.
 
 * install gvm
  * ```bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)```
 * remove the following from your `.bashrc` (this is not needed in a direnv world)
  * ``` [[ -s "/home/foo/.gvm/scripts/gvm" ]] && source "/home/foo/.gvm/scripts/gvm" ```
 * remove all other go-lang related entries from your `.bashrc` or `.bash_profile`
+* add the following GVM entries to your `.bashrc`
+ * ``` export GVM_ROOT=$HOME/.gvm ```
+ * ``` export GVM_VERSION=$(cat "$GVM_ROOT/VERSION") ```
+ * ``` export PATH="$GVM_ROOT/bin:$PATH" ```
 * create a ~/.direnvrc with the following:
 ```
 # Usage: use go <version>
