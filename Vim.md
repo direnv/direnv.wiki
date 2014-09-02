@@ -22,7 +22,7 @@ endif
 
 Now, you can put this in a .envrc
 ```
-add_extra_vim
+add_extra_vimrc
 ```
 
 and safely approve a per-project .vimrc. As a for instance, I'm configuring CtrlP's ignore list on a per-project basis.
