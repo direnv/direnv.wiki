@@ -32,6 +32,7 @@ use_go() {
     exit 1
   fi
 
+  PATH_add $GOPATH/bin
   export GOROOT GOPATH
 
   load_prefix $GOROOT
