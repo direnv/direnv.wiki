@@ -17,3 +17,4 @@ Here are some usage examples of direnv:
 * [[Git]] - direnv and git tips
 * [[Middleman]] - the ruby static site generator
 * [[Vim]] - per-project vimrc config
+* [[Tmux]] - integration
