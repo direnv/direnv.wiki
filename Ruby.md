@@ -1,3 +1,5 @@
+## Ruby + RVM
+
 Here is the most complicated .envrc that I use on ruby projects:
 
     rvm use 1.8.7
