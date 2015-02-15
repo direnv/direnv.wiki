@@ -16,7 +16,7 @@ If you want to find out what those commands exactly do, for now: cat `direnv std
 
 ## Ruby + ruby-install
 
-Here is another approach that just uses direnv and ruby-install to manage your rubies.
+Here is another approach that just uses direnv and ruby-install to manage ruby projects.
 
 Add this to the `~/.direnvrc`
 
