@@ -20,7 +20,7 @@ Here is another approach that just uses direnv and ruby-install to manage ruby p
 
 Add this to the `~/.direnvrc`
 
-```
+```bash
 use_ruby() {
   local ruby_root=$HOME/.rubies/$1
   load_prefix "$ruby_root"
