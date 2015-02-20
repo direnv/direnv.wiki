@@ -1,0 +1,1 @@
+Add the `layout node` directive in your `.envrc` to have the `node_modules/bin` path added to the PATH.
