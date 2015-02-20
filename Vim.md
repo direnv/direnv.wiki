@@ -26,3 +26,7 @@ add_extra_vimrc
 ```
 
 and safely approve a per-project .vimrc. As a for instance, I'm configuring CtrlP's ignore list on a per-project basis.
+
+## direnv plugin
+
+There's also the experimental direnv plugin that interacts with direnv to update vim's environment variables: https://github.com/zimbatm/direnv.vim 
