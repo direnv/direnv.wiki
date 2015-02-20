@@ -1,20 +1,26 @@
 Welcome to the direnv wiki!
 
-Here are some usage examples of direnv:
+The [main website](http://direnv.net) gives instructions on how to download and install direnv, and general documentation of the tool.
 
-* [[Documentation]]
+The wiki is for recipes and various integrations with other tools.
+
 * [[Custom builds]]
-* [[Known issues]]
 
 # Recipes
 
 * [[OpenEmbedded]] - direnv usage example
 
-# Integration
+# Project layouts
 
-* [[VirtualEnv]] - use direnv with python's isolation tool
+* [[Go]] -
+* [[Python]] - VirtualEnv and friends
 * [[Ruby]] - RVM, Bundler and friends
-* [[Git]] - direnv and git tips
+* [[Perl]] - 
+* [[Haskell]] -
+
+# Other tools
+
 * [[Middleman]] - the ruby static site generator
+* [[Git]] - direnv and git tips
 * [[Vim]] - per-project vimrc config
 * [[Tmux]] - integration
