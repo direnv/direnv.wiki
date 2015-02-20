@@ -1,4 +1,4 @@
-## Ruby + RVM
+## + RVM
 
 Here is the most complicated .envrc that I use on ruby projects:
 
@@ -14,13 +14,13 @@ PATH_add prepends and expands the given relative path. In that case, I use this 
 
 If you want to find out what those commands exactly do, for now: cat `direnv stdlib` | less
 
-## Ruby + rbenv
+## + rbenv
 
 It's also possible to use rbenv by adding the `use rbenv` command in any `.envrc` file. This will activate rbenv which in turn will put the ruby wrappers in the PATH.
 
 Note that it's not necessary to install rbenv in the .bashrc or .zshrc for this to work.
 
-## Ruby + ruby-install
+## + ruby-install
 
 Here is another approach that just uses direnv and ruby-install to manage ruby projects.
 
