@@ -25,3 +25,5 @@ The wiki is for recipes and various integrations with other tools.
 * [[Git]] - direnv and git tips
 * [[Vim]] - per-project vimrc config
 * [[Tmux]] - integration
+* [[ZeroInstall]]
+* [[Nix]]
