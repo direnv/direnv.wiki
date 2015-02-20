@@ -18,7 +18,7 @@ This howto was written with Ubuntu Linux in mind. If you are on OSX I am sorry f
 * Follow the [install gover](https://github.com/aussielunix/gover#install) docs
 * remove all other/previous golang related entries from your `.bashrc` / `.bash_profile`
 * create a ~/.direnvrc with the following:
-```
+```sh
 # Usage: use go <version>
 # Loads the specified go version into the environment
 #
