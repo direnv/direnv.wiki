@@ -12,7 +12,7 @@ The wiki is for recipes and various integrations with other tools.
 
 # Project layouts
 
-* [[Go]] -
+* [[Go|golang]] -
 * [[Python]] - VirtualEnv and friends
 * [[Ruby]] - RVM, Bundler and friends
 * [[Perl]] - 
