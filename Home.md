@@ -19,7 +19,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Perl]] - 
 * [[Haskell]] -
 
-# Other tools
+# Tools integration
 
 * [[Middleman]] - the ruby static site generator
 * [[Git]] - direnv and git tips
@@ -27,3 +27,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Tmux]] - integration
 * [[ZeroInstall]]
 * [[Nix]]
+
+# Similar projects
+
+* [[Autoenv]]
