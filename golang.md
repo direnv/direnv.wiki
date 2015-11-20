@@ -55,7 +55,7 @@ lunix@madeira]  -> gover install go1.3rc1
 
 Now all you need to do is create a `.envrc` in each project that instructs what golang version to use.
 
-``` bash
+```bash
 lunix@madeira]  -> gover local go1.3rc1
 ./.envrc created
 You should check it's contents before approving it with `direnv allow`.
@@ -80,4 +80,28 @@ PWD=/home/foo/src/go-proj1
 GOROOT=/home/foo/.gover/gos/go1.3rc1
 GOPATH=/home/foo/src/go-proj1
 PKG_CONFIG_PATH=/home/foo/.gover/gos/go1.3rc1/lib/pkgconfig
-``` 
+```
+
+## Using the gb Build Tool
+
+If you're using [the gb build tool](http://getgb.io/) for Go projects, you may find this layout useful for helping many `GOPATH`-dependent ecosystem tools work seamlessly in your projects:
+
+```sh
+# Usage: layout gb
+#
+# Sets up environment for a Go project using the alternative gb build tool. In
+# addition to project executables on PATH, this includes an exclusive, project-
+# local GOPATH which enables many tools like gocode and oracle to "just work".
+#
+# http://getgb.io/
+#
+layout_gb() {
+  export GOPATH="$PWD/vendor:$PWD"
+  PATH_add "$PWD/vendor/bin"
+  PATH_add bin
+}
+```
+
+Add this to your `~/.direnvrc` and then use `layout gb` in your project `.envrc`s. With this loaded, the support for many tools like `gocode`, `oracle`, `godoc`, etc. in editor plugins like vim-go and GoSublime will usually "just work". This layout may also be completely applicable if you are using the Go 1.5 "vendor experiment" with the official `go` tool on your project.
+
+See [this pull request](https://github.com/direnv/direnv/pull/188) for some background discussion.
