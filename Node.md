@@ -28,3 +28,7 @@ use node 4.2.2
 ##### `layout node`
 
 Add the `layout node` directive in your `.envrc` to have the `node_modules/bin` path added to the PATH.
+
+##### `source`
+
+[stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
