@@ -1,3 +1,7 @@
+##### Installing isolated NodeJS versions to a directory
+
+See: https://github.com/wilmoore/nodejs-install
+
 ##### Load NodeJS version from a .node-version or .nvmrc file.
 
 Loads a NodeJS version from directory prefix specified by `$NODE_VERSIONS` environment variable. You can further customize the sub-directory lookup via `$NODE_VERSION_PREFIX`.
