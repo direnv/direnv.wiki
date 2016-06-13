@@ -32,16 +32,11 @@ There is more to write about how to maintain a `default.nix` and `shell.nix` ins
 
 ## Using Nix-shell
 
-Add this to your `.direnvrc`:
+Alternatively, you can put something like:
 ```
-nix_shell(){
-  source <(nix-shell --run env | sed 's/=/="/' | sed 's/$/"/' | sed 's/^/export /')
-  watch_file shell.nix
-  watch_file default.nix
-}
+use nix
 ```
-
-Now you can call `nix_shell` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in you current shell as maintained by `direnv` instead of a subshell.
+in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in you current shell as maintained by `direnv` instead of a subshell.
 
 Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
 
