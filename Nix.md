@@ -13,9 +13,14 @@ Direnv now supports nix as part of it's [stdlib](http://direnv.net/#man/direnv-s
 # (e.g `use nix -p ocaml`).
 ```
 
+So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in you current shell as maintained by `direnv` instead of a subshell.
+
+Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
+
+Given that Nix can set up your environment to the point of arranging binaries etc, you should be able to supplant all the `layout` calls with this, if you were so inclined.
 ## Other approaches
 
-This is a small recipe that adds per-project custom profiles. Add this in your `~/.direnvrc`:
+Alternatively, you could use this is a small recipe that adds per-project custom profiles. Add this in your `~/.direnvrc`:
 
 ```sh
 use_nix() {
@@ -27,17 +32,3 @@ use_nix() {
 ```
 
 Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH).
-
-There is more to write about how to maintain a `default.nix` and `shell.nix` inside of the project. It also competes with `nix-shell` which does something similar but in a new shell instead.
-
-## Using Nix-shell
-
-Alternatively, you can put something like:
-```
-use nix
-```
-in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in you current shell as maintained by `direnv` instead of a subshell.
-
-Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
-
-Given that Nix can set up your environment to the point of arranging binaries etc, you should be able to supplant all the `layout` calls with this, if you were so inclined.
