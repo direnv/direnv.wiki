@@ -1,5 +1,20 @@
 Nix is a functional package manager. Everything is explained at: http://nixos.org/nix/
 
+## Stdlib
+
+Direnv now supports nix as part of it's [stdlib](http://direnv.net/#man/direnv-stdlib.1).
+
+```sh
+# Usage: use_nix [...]
+#
+# Load environment variables from `nix-shell`.
+# If you have a `default.nix` or `shell.nix` these will be
+# used by default, but you can also specify packages directly
+# (e.g `use nix -p ocaml`).
+```
+
+## Other approaches
+
 This is a small recipe that adds per-project custom profiles. Add this in your `~/.direnvrc`:
 
 ```sh
