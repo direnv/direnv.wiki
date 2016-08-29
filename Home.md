@@ -19,11 +19,15 @@ The wiki is for recipes and various integrations with other tools.
 * [[Perl]] - 
 * [[Haskell]] -
 
+# Editor integration
+
+* [[Vim]] - per-project vimrc config
+* [[VSCode]] - Visual Studio Code
+
 # Tools integration
 
 * [[Middleman]] - the ruby static site generator
 * [[Git]] - direnv and git tips
-* [[Vim]] - per-project vimrc config
 * [[Tmux]] - integration
 * [[ZeroInstall]]
 * [[Nix]]
