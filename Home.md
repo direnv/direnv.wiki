@@ -21,7 +21,8 @@ The wiki is for recipes and various integrations with other tools.
 
 # Editor integration
 
-* [[Atom]] 
+* [[Atom]]
+* [[Emacs]]
 * [[Vim]] - per-project vimrc config
 * [[VSCode]] - Visual Studio Code
 
