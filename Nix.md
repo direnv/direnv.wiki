@@ -43,12 +43,12 @@ use_nix() {
   if [[ ! -e "$nixcache" ]] || [[ ".envrc" -nt "$nixcache" ]] || [[ "default.nix" -nt "$nixcache" ]] || [[ "shell.nix" -nt "$nixcache" ]]; then
     nix-shell --show-trace "$@" --run 'direnv dump' > "$nixcache"
 
-fi
+  fi
   direnv_load cat "$nixcache"
 
   if [[ $# = 0 ]]; then
     watch_file default.nix                                               
     watch_file shell.nix                                                 
-fi                                                                  
+  fi                                                                  
 }
 ```
