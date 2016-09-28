@@ -40,10 +40,11 @@ As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
 ```sh
 use_nix() {                              
   local nixcache=".direnv.$(nixos-version --hash)"
+
   if [[ ! -e "$nixcache" ]] || [[ ".envrc" -nt "$nixcache" ]] || [[ "default.nix" -nt "$nixcache" ]] || [[ "shell.nix" -nt "$nixcache" ]]; then
     nix-shell --show-trace "$@" --run 'direnv dump' > "$nixcache"
-
   fi
+
   direnv_load cat "$nixcache"
 
   if [[ $# = 0 ]]; then
