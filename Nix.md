@@ -32,3 +32,23 @@ use_nix() {
 ```
 
 Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH).
+
+## Speeding things up
+
+As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
+
+```sh
+use_nix() {                              
+  local nixcache=".direnv.$(nixos-version --hash)"
+  if [[ ! -e "$nixcache" ]] || [[ ".envrc" -nt "$nixcache" ]] || [[ "default.nix" -nt "$nixcache" ]] || [[ "shell.nix" -nt "$nixcache" ]]; then
+    nix-shell --show-trace "$@" --run 'direnv dump' > "$nixcache"
+
+fi
+  direnv_load cat "$nixcache"
+
+  if [[ $# = 0 ]]; then
+    watch_file default.nix                                               
+    watch_file shell.nix                                                 
+fi                                                                  
+}
+```
