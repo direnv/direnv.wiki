@@ -12,12 +12,13 @@ The wiki is for recipes and various integrations with other tools.
 
 # Project layouts
 
+* [[Erlang]] -
 * [[Go|golang]] -
-* [[Node]]
+* [[Haskell]] -
+* [[Node]] -
+* [[Perl]] -
 * [[Python]] - VirtualEnv and friends
 * [[Ruby]] - RVM, Bundler and friends
-* [[Perl]] - 
-* [[Haskell]] -
 
 # Editor integration
 
