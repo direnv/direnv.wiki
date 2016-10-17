@@ -37,6 +37,10 @@ Then whenever `nix-env -i` is invoked from within the project, all the dependenc
 
 As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
 
+If the nix-shell holds enough packages, it can take some seconds to construct
+the environment. The following approach will use the global nixos version as
+a cache key to create it only once.
+
 ```sh
 use_nix() {
   local cache=".direnv.$(nixos-version --hash)"
