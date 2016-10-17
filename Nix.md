@@ -38,18 +38,23 @@ Then whenever `nix-env -i` is invoked from within the project, all the dependenc
 As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
 
 ```sh
-use_nix() {                              
-  local nixcache=".direnv.$(nixos-version --hash)"
-
-  if [[ ! -e "$nixcache" ]] || [[ ".envrc" -nt "$nixcache" ]] || [[ "default.nix" -nt "$nixcache" ]] || [[ "shell.nix" -nt "$nixcache" ]]; then
-    nix-shell --show-trace "$@" --run 'direnv dump' > "$nixcache"
+use_nix() {
+  local cache=".direnv.$(nixos-version --hash)"
+  if [[ ! -e "$cache" ]] || \
+     [[ "$HOME/.direnvrc" -nt "$cache" ]] || \
+     [[ ".envrc" -nt "$cache" ]] || \
+     [[ "default.nix" -nt "$cache" ]] || \
+     [[ "shell.nix" -nt "$cache" ]];
+  then
+    local tmp="$(mktemp "${cache}.tmp-XXXXXXXX")"
+    trap "rm -rf '$tmp'" EXIT
+    nix-shell --show-trace "$@" --run 'direnv dump' > "$tmp" && \
+      mv "$tmp" "$cache"
   fi
-
-  direnv_load cat "$nixcache"
-
   if [[ $# = 0 ]]; then
-    watch_file default.nix                                               
-    watch_file shell.nix                                                 
-  fi                                                                  
+    direnv_load cat "$cache"
+    watch_file default.nix
+    watch_file shell.nix
+  fi
 }
 ```
