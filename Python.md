@@ -17,7 +17,7 @@ The PS1 is not modified during activation as it does when doing it by hand. To r
 ```sh
 show_virtual_env() {
   if [ -n "$VIRTUAL_ENV" ]; then
-    echo "(virtualenv)"
+    echo "($(basename $VIRTUAL_ENV))"
   fi
 }
 
