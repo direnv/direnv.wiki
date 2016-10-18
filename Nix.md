@@ -55,8 +55,8 @@ use_nix() {
     nix-shell --show-trace "$@" --run 'direnv dump' > "$tmp" && \
       mv "$tmp" "$cache"
   fi
+  direnv_load cat "$cache"
   if [[ $# = 0 ]]; then
-    direnv_load cat "$cache"
     watch_file default.nix
     watch_file shell.nix
   fi
