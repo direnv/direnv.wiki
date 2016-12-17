@@ -30,7 +30,7 @@ Loads a Node.js version from directory prefix specified by `$NODE_VERSIONS` envi
 
 If you specify a partial Node.js version (i.e. 4.7), a fuzzy match is performed and the highest matching version installed is selected.
 
-**`.envrc`**
+> **`.envrc`**
 
 ```
 set -e
