@@ -43,7 +43,7 @@ use node
 4.7
 ```
 
-##### Loads specified Node.js version directly from `.envrc`
+### Load Node.js version specified in `.envrc`
 
 > **`.envrc`**
 
