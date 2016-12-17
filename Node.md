@@ -24,7 +24,7 @@ curl -sSL# http://nodejs.org/dist/latest/node-v4.7.0-linux-x64.tar.gz | tar xvz 
 export PATH="$NODE_VERSIONS/node-v4.7.0/bin:$PATH"
 ```
 
-### Load Node.js version from a .node-version or .nvmrc file.
+### Load Node.js version from a `.node-version` or `.nvmrc` file.
 
 Loads a Node.js version from directory prefix specified by `$NODE_VERSIONS` environment variable. You can further customize the sub-directory lookup via `$NODE_VERSION_PREFIX`.
 
