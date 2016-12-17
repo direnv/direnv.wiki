@@ -37,7 +37,7 @@ set -e
 use node
 ```
 
-**`.node-version` or `.nvmrc`**
+> **`.node-version` or `.nvmrc`**
 
 ```
 4.7
@@ -45,7 +45,7 @@ use node
 
 ##### Loads specified Node.js version directly from `.envrc`
 
-**`.envrc`**
+> **`.envrc`**
 
 ```
 use node 4.7.0
