@@ -1,16 +1,28 @@
 ##### Installing a Node.js version to a directory
 
 ###### create version directory
+
+```sh
 mkdir -p $NODE_VERSIONS/node-v4.7.0
+```
 
 ###### download for Mac OS X
+
+```sh
 curl -sSL# http://nodejs.org/dist/latest-v4.x/node-v4.7.0-darwin-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
+```
 
 ###### download for Linux
+
+```sh
 curl -sSL# http://nodejs.org/dist/latest/node-v4.7.0-linux-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
+```
 
 ###### export path
+
+```sh
 export PATH="$NODE_VERSIONS/node-v4.7.0/bin:$PATH"
+```
 
 ##### Load Node.js version from a .node-version or .nvmrc file.
 Loads a Node.js version from directory prefix specified by `$NODE_VERSIONS` environment variable. You can further customize the sub-directory lookup via `$NODE_VERSION_PREFIX`.
