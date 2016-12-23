@@ -12,16 +12,16 @@ curl http://nodejs.org/dist/index.tab | awk '/^v[0-9]/{ print $1 }' | less
 mkdir -p $NODE_VERSIONS/node-v4.7.0
 ```
 
-###### download for Mac OS X
+###### download for Mac OS X or Linux
 
+> Mac OS X
 ```sh
-curl -sSL# http://nodejs.org/dist/latest-v4.x/node-v4.7.0-darwin-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
+curl -sSL# http://nodejs.org/dist/v4.7.0/node-v4.7.0-darwin-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
 ```
 
-###### download for Linux
-
+> Linux
 ```sh
-curl -sSL# http://nodejs.org/dist/latest/node-v4.7.0-linux-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
+curl -sSL# http://nodejs.org/dist/v4.7.0/node-v4.7.0-linux-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v4.7.0
 ```
 
 ###### export path
