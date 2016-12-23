@@ -1,5 +1,11 @@
 ### Installing a Node.js version to a directory
 
+###### locate the desired Node.js version
+
+```sh
+curl http://nodejs.org/dist/index.tab | awk '/^v[0-9]/{ print $1 }' | less
+```
+
 ###### create version directory
 
 ```sh
