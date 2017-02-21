@@ -33,6 +33,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Git]] - direnv and git tips
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
+* [[Docker Machine]]
 * [[ZeroInstall]]
 * [[Nix]]
 
