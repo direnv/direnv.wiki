@@ -1,1 +1,1 @@
-See https://github.com/wbolster/emacs-direnv and the older https://github.com/jml/direnv-el/
+See https://github.com/wbolster/emacs-direnv
