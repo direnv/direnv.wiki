@@ -20,10 +20,10 @@ Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evalu
 Given that Nix can set up your environment to the point of arranging binaries etc, you should be able to supplant all the `layout` calls with this, if you were so inclined.
 ## Other approaches
 
-Alternatively, you could use this is a small recipe that adds per-project custom profiles. Add this in your `~/.direnvrc`:
+Alternatively, you could use this is a small recipe that adds per-project custom profiles. Add this in your :
 
 ```sh
-use_nix() {
+use_nix() {`~/.direnvrc`
   source "$HOME/.nix-profile/etc/profile.d/nix.sh"
   export NIX_PATH=/nix/var/nix/profiles/per-user/$USER/channels
   export NIX_PROFILE=$PWD/.direnv/nix
@@ -42,6 +42,7 @@ the environment. The following approach will use the global nixos version as
 a cache key to create it only once.
 
 ```sh
+# ~/.direnvrc'
 use_nix() {
   local cache=".direnv.$(nixos-version --hash)"
   if [[ ! -e "$cache" ]] || \
