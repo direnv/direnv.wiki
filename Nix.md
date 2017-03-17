@@ -42,7 +42,7 @@ the environment. The following approach will use the global nixos version as
 a cache key to create it only once.
 
 ```sh
-# ~/.direnvrc'
+# ~/.direnvrc
 use_nix() {
   local cache=".direnv.$(nixos-version --hash)"
   if [[ ! -e "$cache" ]] || \
