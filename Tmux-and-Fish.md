@@ -30,3 +30,5 @@ session_name Project
 ```
 
 From then on, `z project` (because of the excellent `fasd`) jumps me to that project directory, and starts up a Tmux session called "Project." If there's already such a session, it merely attaches to that session (noticeable because the client name will be a number), which is my prompt to `^D` and find the terminal I'm using for that project - easy, because the terminal title will be the same as the Tmux session name.
+
+See also: [[Tmux]]
