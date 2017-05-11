@@ -66,7 +66,13 @@ use_nix() {
 
 ## Yet another approach
 
-```nix
+Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
+
+One issue with `use_nix` is that if the channel gets updated or the user runs the nix GC, the shell has to be re-built upon entry. This might not always be desirable.
+
+This approach builds the shell on first entry and only re-builds it if the shell.nix file has changed (based on mtime). And because the build results are added as GC roots, they don't get garbage-collected.
+
+```bash
 # Usage: use nix_shell
 #
 # Works like use_nix, except that it's only rebuilt if the shell.nix or default.nix file changes.
