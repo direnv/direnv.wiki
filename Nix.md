@@ -64,7 +64,7 @@ use_nix() {
 }
 ```
 
-## Yet another approach
+## Persistent shell
 
 Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
 
