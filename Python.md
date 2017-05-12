@@ -1,4 +1,4 @@
-## + VirtualEnv
+## + virtualenv
 
 The default python layout uses virtualenv to sandbox a project's dependencies.
 
@@ -30,7 +30,7 @@ The `layout python` directive will look for a `python` executable on the path. I
 
 For python3 there is a shortcut `layout python3`
 
-## + Pyenv
+## + pyenv
 
 It's possible to use pyenv to manage python versions and direnv to load them. For this add the following in the `~/.direnvrc` file:
 
@@ -45,3 +45,29 @@ use_python() {
 Using pyenv, install a couple of versions.
 
 Then in any project's `.envrc`: `use python 2.6.7`
+
+## + virtualenvwrapper
+
+You can define a new layouts in your `~/.direnvrc` file to activate a virtual environment automatically.
+
+Add this to your `~/.direnvrc` file:
+```sh
+layout_virtualenv() {
+  local venv_path="$1"
+  source ${venv_path}/bin/activate
+}
+
+layout_virtualenvwrapper() {
+  local venv_path="${WORKON_HOME}/$1"
+  layout_virtualenv $venv_path
+}
+```
+
+and use it like this in `.envrc` of project folder:
+```sh
+layout virtualenv /path/to/my-awesome-project
+```
+or
+```sh
+layout virtualenvwrapper my-awesome-project
+```
