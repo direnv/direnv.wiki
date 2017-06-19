@@ -24,9 +24,9 @@ And then make a couple of symlinks for convenience:
 
 ```sh
 cd $HOME/.rubies
-ln -s 1.9 ruby-1.9.3-p*
-ln -s 2.0 ruby-2.0.0
-ln -s 2.2 ruby-2.2.0
+ln -s ruby-1.9.3-p* 1.9
+ln -s ruby-2.0.0 2.0
+ln -s ruby-2.2.0 2.2
 ```
 
 And finally in any project's `.envrc`:
