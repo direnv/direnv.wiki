@@ -8,6 +8,11 @@ Add this to the `.envrc`:
 layout python
 ```
 
+For a newer Python:
+```
+layout python3
+```
+
 The first time the `.envrc` is loaded it will automatically create the virtualenv under `.direnv/python-$python_version`. The sandbox is also automatically activated whenever direnv loads the `.envrc` file (although the prompt won't change).
 
 ### Restoring the PS1
