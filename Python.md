@@ -50,6 +50,57 @@ Using pyenv, install a couple of versions.
 
 Then in any project's `.envrc`: `use python 2.6.7`
 
+## + pyenv-virtualenv
+
+It's possible to use [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) to manage python versions **and** virtualenvs, and rely on [direnv](https://direnv.net/) to load them. 
+For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
+
+```sh
+# use a certain pyenv version
+use_python() {
+    if [ -n "$(which pyenv)" ]; then
+        local pyversion=$1
+        pyenv local ${pyversion}
+    fi
+}
+
+layout_virtualenv() {
+    local pyversion=$1
+    local pvenv=$2
+    if [ -n "$(which pyenv-virtualenv)" ]; then
+        pyenv virtualenv --force --quiet ${pyversion} ${pvenv}-${pyversion}
+    fi
+}
+
+layout_activate() {
+    if [ -n "$(which pyenv)" ]; then
+        local pyenvprefix=$(pyenv prefix)
+        local pyversion=$(pyenv version-name)
+        local pvenv="$1"
+        source ${pyenvprefix}/envs/${pvenv}/bin/activate
+    fi
+}
+```
+Using [pyenv](https://github.com/pyenv/pyenv), install a couple of versions.
+
+Then in any project's `.envrc`:
+
+```sh
+# -*- mode: sh; -*-
+# (rootdir)/.envrc : direnv configuration file
+# see https://direnv.net/
+# pyversion=$(head .python-version)
+# pvenv=$(head     .python-virtualenv)
+pyversion=2.7.14
+pvenv=myproject
+
+use python ${pyversion}
+# Create the virtualenv if not yet done
+layout virtualenv ${pyversion} ${pvenv}
+# activate it
+layout activate ${pvenv}-${pyversion}
+```
+
 ## + virtualenvwrapper
 
 You can define a new layouts in your `~/.direnvrc` file to activate a virtual environment automatically.
