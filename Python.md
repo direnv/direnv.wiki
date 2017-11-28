@@ -126,3 +126,20 @@ or
 ```sh
 layout virtualenvwrapper my-awesome-project
 ```
+
+## + anaconda
+
+It's possible to use [anaconda](https://www.anaconda.com/) for virtual environments.
+For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
+```sh
+layout_anaconda() {
+  local env_name="$1"
+  local ANACONDA_HOME="${HOME}/miniconda3/"
+  PATH_add "$ANACONDA_HOME"/bin
+  source activate ${env_name}
+}
+```
+Then specify anaconda in your `.envrc`
+```sh
+layout anaconda root
+```
