@@ -143,3 +143,18 @@ Then specify anaconda in your `.envrc`
 ```sh
 layout anaconda root
 ```
+
+## + pycharm editor support
+
+Using direnv with [Pycharm](https://www.jetbrains.com/pycharm/) explained...
+
+You can use direnv to create your local virtualenv following normal means:
+`echo "layout python3" > .envrc`
+
+But certain editors that look for local `.env`, `env` or `venv` will not find .direnv/python-x.x.x/.  You can however create a soft link.  Pycharm will automatically find and use the local environment.
+
+```
+echo "ln -s .direnv/\$(basename \$VIRTUAL_ENV)/ .env" >> .envrc
+```
+
+Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/dd97d9d301483fcc2cf458f5e44ff25d).
