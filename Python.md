@@ -36,7 +36,7 @@ It's possible to use pyenv to manage python versions and direnv to load them. Fo
 
 ```sh
 use_python() {
-  local python_root=$HOME/.pyenv/versions/$1
+  local python_root=$PYENV_ROOT/versions/$1
   load_prefix "$python_root"
   if [[ -x "$python_root/bin/python3" ]]; then
     layout python3 "$python_root/bin/python3"
