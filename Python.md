@@ -70,14 +70,12 @@ layout_virtualenv() {
     if [ -n "$(which pyenv-virtualenv)" ]; then
         pyenv virtualenv --force --quiet ${pyversion} ${pvenv}-${pyversion}
     fi
+    pyenv local --unset
 }
 
 layout_activate() {
     if [ -n "$(which pyenv)" ]; then
-        local pyenvprefix=$(pyenv prefix)
-        local pyversion=$(pyenv version-name)
-        local pvenv="$1"
-        source ${pyenvprefix}/envs/${pvenv}/bin/activate
+        source $PYENV_ROOT/versions/$1/bin/activate
     fi
 }
 ```
@@ -100,6 +98,8 @@ layout virtualenv ${pyversion} ${pvenv}
 # activate it
 layout activate ${pvenv}-${pyversion}
 ```
+
+You can replace your *myproject* above with: `pvenv=$(basename $PWD)` to default to the base name of the current path.  I use a BASH function to drop the contents of this into the .envrc in $CWD so I have less setup/editing files.
 
 ## + virtualenvwrapper
 
