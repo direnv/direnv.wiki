@@ -135,18 +135,40 @@ layout virtualenvwrapper my-awesome-project
 
 It's possible to use [anaconda](https://www.anaconda.com/) for virtual environments.
 For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
+
 ```sh
 layout_anaconda() {
-  local env_name="$1"
   local ANACONDA_HOME="${HOME}/miniconda3/"
   PATH_add "$ANACONDA_HOME"/bin
-  source activate ${env_name}
+
+  if [ -n "$1" ]; then
+    # Explicit environment name from layout command.
+    local env_name="$1"
+    source activate ${env_name}
+  elif (grep -q name: environment.yml); then
+    # Detect environment name from `environment.yml` file in `.envrc` directory
+    source activate `grep name: environment.yml | sed -e 's/name: //'`
+  else
+    (>&2 echo No environment specified);
+    exit 1;
+  fi;
 }
+
 ```
-Then specify anaconda in your `.envrc`
+
+Then specify anaconda in your `.envrc` with:
+
 ```sh
 layout anaconda root
 ```
+or 
+
+```sh
+layout anaconda
+```
+
+to activate an environment specified in `environment.yml`.
+
 
 ## + pycharm editor support
 
