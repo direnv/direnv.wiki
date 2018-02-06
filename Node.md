@@ -64,3 +64,7 @@ You can optionally add the `layout node` directive in your `.envrc` to have the 
 ### source
 
 [stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
+
+### related projects
+
+https://github.com/steve-ross/direnv-helpers is a set of direnvrc helper functions to handle various nodejs-related scenarios
