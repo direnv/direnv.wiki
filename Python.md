@@ -131,6 +131,12 @@ or
 layout virtualenvwrapper my-awesome-project
 ```
 
+### + pipenv
+
+```sh
+echo "layout virtualenv $(pipenv --venv)" >> .envrc
+```
+
 ## + anaconda
 
 It's possible to use [anaconda](https://www.anaconda.com/) for virtual environments.
