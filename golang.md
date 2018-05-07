@@ -21,6 +21,6 @@ layout_golang() {
 }
 ```
 
-Add this to your `~/.direnvrc` and then use `layout gb` in your project `.envrc`s. With this loaded, the support for many tools like `gocode`, `oracle`, `godoc`, etc. in editor plugins like vim-go and GoSublime will usually "just work". This layout may also be completely applicable if you are using the Go 1.5 "vendor experiment" with the official `go` tool on your project.
+Add this to your `~/.direnvrc` and then use `layout golang` in your project `.envrc`s. With this loaded, the support for many tools like `gocode`, `oracle`, `godoc`, etc. in editor plugins like vim-go and GoSublime will usually "just work". This layout may also be completely applicable if you are using the Go 1.5 "vendor experiment" with the official `go` tool on your project.
 
 See [this pull request](https://github.com/direnv/direnv/pull/188) for some background discussion.
