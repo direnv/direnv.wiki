@@ -3,15 +3,18 @@
 If you're using [the gb build tool](http://getgb.io/) for Go projects, you may find this layout useful for helping many `GOPATH`-dependent ecosystem tools work seamlessly in your projects:
 
 ```sh
-# Usage: layout gb
+# Usage: layout golang
 #
-# Sets up environment for a Go project using the alternative gb build tool. In
-# addition to project executables on PATH, this includes an exclusive, project-
-# local GOPATH which enables many tools like gocode and oracle to "just work".
+# Sets up environment for a Go project using the alternative gb build tool. Also
+# works with the official dep package.In addition to project executables on
+# PATH, this includes an exclusive, project- local GOPATH which enables many
+# tools like gocode and oracle to "just work".
 #
 # http://getgb.io/
+# https://golang.github.io/dep/
 #
-layout_gb() {
+
+layout_golang() {
   export GOPATH="$PWD/vendor:$PWD"
   PATH_add "$PWD/vendor/bin"
   PATH_add bin
