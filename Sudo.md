@@ -1,5 +1,5 @@
-Usually `sudo` will reset environments. 
-However direnv provides an easy way to restore them.
+Usually `sudo` will reset environment variables.
+However direnv provides an easy way to restore the important ones.
 
 First whitelist your file for the root user:
 
