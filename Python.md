@@ -134,12 +134,12 @@ layout virtualenvwrapper my-awesome-project
 ### + pipenv
 
 ```bash
-$ echo "layout virtualenv $(pipenv --venv)" >> .envrc
+$ echo layout_pipenv >> .envrc
 ```
 
 Or more generally, in the `.envrc`:
 ```sh
-layout virtualenv $(pipenv --venv)
+layout_pipenv
 ```
 
 ## + anaconda
