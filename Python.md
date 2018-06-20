@@ -26,6 +26,7 @@ PS1='$(show_virtual_env)'$PS1
 
 If you do not add this `export show_virtual_env` line, when you entering a sub-bash process, the function will not be seen and some error will occur.
 
+If using Conda instead of virtualenv, replace `$VIRTUAL_ENV` with `$CONDA_DEFAULT_ENV`.
 
 ### Selecting python versions
 
