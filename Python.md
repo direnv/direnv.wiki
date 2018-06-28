@@ -159,7 +159,7 @@ layout_anaconda() {
     source activate ${env_name}
   elif (grep -q name: environment.yml); then
     # Detect environment name from `environment.yml` file in `.envrc` directory
-    source activate `grep name: environment.yml | sed -e 's/name: //'`
+    source activate `grep name: environment.yml | sed -e 's/name: //' | cut -d "'" -f 2 | cut -d '"' -f 2`
   else
     (>&2 echo No environment specified);
     exit 1;
