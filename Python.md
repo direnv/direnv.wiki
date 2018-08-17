@@ -36,7 +36,7 @@ For python3 there is a shortcut `layout python3`
 
 ## venv (stdlib module)
 
-Python 3.3 and later provide built-in support for virtual environments via the the [venv](https://docs.python.org/3/library/venv.html) in the standard library. This means the `virtualenv` tool is no longer needed. To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
+Python 3.3 and later provide built-in support for virtual environments via the [venv](https://docs.python.org/3/library/venv.html) module in the standard library. This means the `virtualenv` tool is no longer needed. To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
 
 ```sh
 layout_python-venv() {
