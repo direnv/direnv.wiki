@@ -43,13 +43,18 @@ layout_python-venv() {
     local python=${1:-python3}
     [[ $# -gt 0 ]] && shift
     unset PYTHONHOME
-    local python_version
-    python_version=$("$python" -c "import platform; print(platform.python_version())")
-    if [[ -z $python_version ]]; then
-      log_error "Could not detect Python version"
-      return 1
+    if [[ -n $VIRTUAL_ENV ]]; then
+        VIRTUAL_ENV=$(realpath "${VIRTUAL_ENV}")
+    else
+        local python_version
+        python_version=$("$python" -c "import platform; print(platform.python_version())")
+        if [[ -z $python_version ]]; then
+            log_error "Could not detect Python version"
+            return 1
+        fi
+        VIRTUAL_ENV=$PWD/.direnv/python-venv-$python_version
     fi
-    export VIRTUAL_ENV=$PWD/.direnv/python-venv-$python_version
+    export VIRTUAL_ENV
     if [[ ! -d $VIRTUAL_ENV ]]; then
         log_status "no venv found; creating $VIRTUAL_ENV"
         "$python" -m venv "$VIRTUAL_ENV"
@@ -71,6 +76,13 @@ layout python-venv python3.6
 ```
 
 (This works similar to the `layout python ...` that ships with `direnv` itself.)
+
+To use a different directory for the virtualenv, set the `$VIRTUAL_ENV` variable to the desired path, which may be relative:
+
+```shell
+export VIRTUAL_ENV=.venv
+layout python-venv python3.6
+```
 
 ## pyenv
 
