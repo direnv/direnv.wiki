@@ -93,7 +93,7 @@ Using pyenv, install a couple of versions.
 
 Then in any project's `.envrc`: `use python 2.6.7`
 
-## + pyenv-virtualenv
+## pyenv-virtualenv
 
 It's possible to use [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) to manage python versions **and** virtualenvs, and rely on [direnv](https://direnv.net/) to load them. 
 For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
