@@ -1,4 +1,4 @@
-## + virtualenv
+## virtualenv
 
 The default python layout uses virtualenv to sandbox a project's dependencies.
 
@@ -34,7 +34,7 @@ The `layout python` directive will look for a `python` executable on the path. I
 
 For python3 there is a shortcut `layout python3`
 
-## + pyenv
+## pyenv
 
 It's possible to use pyenv to manage python versions and direnv to load them. For this add the following in the `~/.direnvrc` file:
 
@@ -106,7 +106,7 @@ layout activate ${pvenv}-${pyversion}
 
 You can replace your *myproject* above with: `pvenv=$(basename $PWD)` to default to the base name of the current path.  I use a BASH function to drop the contents of this into the .envrc in $CWD so I have less setup/editing files.
 
-## + virtualenvwrapper
+## virtualenvwrapper
 
 You can define a new layouts in your `~/.direnvrc` file to activate a virtual environment automatically.
 
@@ -132,7 +132,7 @@ or
 layout virtualenvwrapper my-awesome-project
 ```
 
-### + pipenv
+## pipenv
 
 ```bash
 $ echo layout_pipenv >> .envrc
@@ -143,7 +143,7 @@ Or more generally, in the `.envrc`:
 layout_pipenv
 ```
 
-## + anaconda
+## anaconda
 
 It's possible to use [anaconda](https://www.anaconda.com/) for virtual environments.
 For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
@@ -182,7 +182,7 @@ layout anaconda
 to activate an environment specified in `environment.yml`.
 
 
-## + pycharm editor support
+## pycharm editor support
 
 Using direnv with [Pycharm](https://www.jetbrains.com/pycharm/) explained...
 
