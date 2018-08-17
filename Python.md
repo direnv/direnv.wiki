@@ -34,6 +34,44 @@ The `layout python` directive will look for a `python` executable on the path. I
 
 For python3 there is a shortcut `layout python3`
 
+## venv (stdlib module)
+
+Python 3.3 and later provide built-in support for virtual environments via the the [venv](https://docs.python.org/3/library/venv.html) in the standard library. This means the `virtualenv` tool is no longer needed. To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
+
+```sh
+layout_python-venv() {
+    local python=${1:-python3}
+    [[ $# -gt 0 ]] && shift
+    unset PYTHONHOME
+    local python_version
+    python_version=$("$python" -c "import platform; print(platform.python_version())")
+    if [[ -z $python_version ]]; then
+      log_error "Could not detect Python version"
+      return 1
+    fi
+    export VIRTUAL_ENV=$PWD/.direnv/python-venv-$python_version
+    if [[ ! -d $VIRTUAL_ENV ]]; then
+        log_status "no venv found; creating $VIRTUAL_ENV"
+        "$python" -m venv "$VIRTUAL_ENV"
+    fi
+    PATH_add "$VIRTUAL_ENV/bin"
+}
+```
+
+Now you can use it like this in your `.envrc`:
+
+```shell
+layout python-venv
+```
+
+To specify the Python executable to use, use:
+
+```shell
+layout python-venv python3.6
+```
+
+(This works similar to the `layout python ...` that ships with `direnv` itself.)
+
 ## pyenv
 
 It's possible to use pyenv to manage python versions and direnv to load them. For this add the following in the `~/.direnvrc` file:
