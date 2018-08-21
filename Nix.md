@@ -2,7 +2,7 @@ Nix is a functional package manager. Everything is explained at: http://nixos.or
 
 ## Stdlib
 
-Direnv now supports nix as part of it's [stdlib](http://direnv.net/#man/direnv-stdlib.1).
+Direnv now supports nix as part of its [stdlib](http://direnv.net/#man/direnv-stdlib.1).
 
 ```sh
 # Usage: use_nix [...]
