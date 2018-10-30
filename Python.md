@@ -248,10 +248,10 @@ echo "ln -s .direnv/\$(basename \$VIRTUAL_ENV)/ .env" >> .envrc
 Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/dd97d9d301483fcc2cf458f5e44ff25d).
 
 # Usage: layout pipenv
-#
-# Similar to layout_python, but uses poetry to build a
-# virtualenv from the pyproject.toml located in the same directory.
-#
+
+Similar to layout_python, but uses poetry to build a
+virtualenv from the pyproject.toml located in the same directory.
+
 ```bash
 layout_pipenv() {
   if [[ ! -f pyproject.toml ]]; then
