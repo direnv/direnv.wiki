@@ -9,6 +9,7 @@ The wiki is for recipes and various integrations with other tools.
 # Recipes
 
 * [[OpenEmbedded]] - direnv usage example
+* [[PS1]] - setting the PS1 with direnv
 
 # Project layouts
 
