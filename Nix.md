@@ -79,10 +79,11 @@ This approach builds the shell on first entry and only re-builds it if the shell
 # This avoids scenarios where the nix-channel is being updated and all the projects now need to be re-built.
 #
 # To force the reload the derivation, run `touch shell.nix`
-use_nix_shell() {
+use_nix() {
   local shellfile=shell.nix
   local wd=$PWD/.direnv/nix
   local drvfile=$wd/shell.drv
+  local outfile=$ws/result
 
   # same heuristic as nix-shell
   if [[ ! -f $shellfile ]]; then
@@ -93,7 +94,7 @@ use_nix_shell() {
     fail "use nix_shell: shell.nix or default.nix not found in the folder"
   fi
 
-  if [[ -f $drvfile && $(stat -c %Y $shellfile) -gt $(stat -c %Y $drvfile) ]]; then
+  if [[ -f $drvfile && $(stat -c %Y "$shellfile") -gt $(stat -c %Y "$drvfile") ]]; then
     log_status "use nix_shell: removing stale drv"
     rm "$drvfile"
   fi
@@ -102,15 +103,12 @@ use_nix_shell() {
     mkdir -p "$wd"
     # instanciate the drv like it was in a nix-shell
     IN_NIX_SHELL=1 nix-instantiate \
+      --show-trace \
       --add-root "$drvfile" --indirect \
-      "$shellfile"
-
-    nix-store \
-      -r $(nix-store --query --references "$drvfile") \
-      --add-root "$wd/dep" --indirect >/dev/null
+      "$shellfile" >/dev/null
   fi
 
-  direnv_load nix-shell $(readlink $drvfile) --run 'direnv dump'
+  direnv_load nix-shell "$drvfile" --run "$(join_args "$direnv" dump)"
   watch_file "$shellfile"
 }
 ```
