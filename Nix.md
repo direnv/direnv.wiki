@@ -49,7 +49,7 @@ use_nix() {
   if [ -f "${path}/.version-suffix" ]; then
     local version="$(< $path/.version-suffix)"
   else
-    local version="$(git -C $path rev-parse HEAD)"
+    local version="$(< $(< ${path}/.git/HEAD))"
   fi
 
   local cache=".direnv/cache-${version:-unknown}"
