@@ -38,25 +38,38 @@ Then whenever `nix-env -i` is invoked from within the project, all the dependenc
 As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
 
 If the nix-shell holds enough packages, it can take some seconds to construct
-the environment. The following approach will use the global nixos version as
+the environment. The following approach will use the nixpkgs version as
 a cache key to create it only once.
 
 ```sh
 # ~/.direnvrc
 use_nix() {
-  local cache=".direnv.$(nixos-version --hash)"
-  if [[ ! -e "$cache" ]] || \
-     [[ "$HOME/.direnvrc" -nt "$cache" ]] || \
-     [[ ".envrc" -nt "$cache" ]] || \
-     [[ "default.nix" -nt "$cache" ]] || \
-     [[ "shell.nix" -nt "$cache" ]];
-  then
-    local tmp="$(mktemp "${cache}.tmp-XXXXXXXX")"
-    trap "rm -rf '$tmp'" EXIT
-    nix-shell --show-trace "$@" --run 'direnv dump' > "$tmp" && \
-      mv "$tmp" "$cache"
+  local path="$(nix-instantiate --find-file nixpkgs)"
+
+  if [ -f "${path}/.version-suffix" ]; then
+    local version="$(< $path/.version-suffix)"
+  else
+    local version="$(git -C $path rev-parse HEAD)"
   fi
-  direnv_load cat "$cache"
+
+  local cache=".direnv/cache-${version:-unknown}"
+
+  if [[ ! -e "$cache" ]] || \
+    [[ "$HOME/.direnvrc" -nt "$cache" ]] || \
+    [[ ".envrc" -nt "$cache" ]] || \
+    [[ "default.nix" -nt "$cache" ]] || \
+    [[ "shell.nix" -nt "$cache" ]];
+  then
+    [ -d .direnv ] || mkdir .direnv
+    local tmp=$(nix-shell --show-trace --pure "$@" \
+      --run "\"$direnv\" dump bash")
+    echo "$tmp" > "$cache"
+  fi
+
+  local path_backup=$PATH
+  eval "$(< $cache)"
+  export PATH=$PATH:$path_backup
+
   if [[ $# = 0 ]]; then
     watch_file default.nix
     watch_file shell.nix
