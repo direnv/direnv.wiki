@@ -66,9 +66,9 @@ use_nix() {
     echo "$tmp" > "$cache"
   fi
 
-  local path_backup=$PATH
+  local path_backup=$PATH term_backup=$TERM
   eval "$(< $cache)"
-  export PATH=$PATH:$path_backup
+  export PATH=$PATH:$path_backup TERM=$term_backup
 
   if [[ $# = 0 ]]; then
     watch_file default.nix
