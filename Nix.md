@@ -67,7 +67,7 @@ use_nix() {
   fi
 
   local path_backup=$PATH term_backup=$TERM
-  eval "$(< $cache)"
+  direnv_load cat "$cache"
   export PATH=$PATH:$path_backup TERM=$term_backup
 
   if [[ $# = 0 ]]; then
