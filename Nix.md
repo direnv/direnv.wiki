@@ -156,7 +156,7 @@ A solution, which provides persistent, cached shells. The latest version of the 
 # `find .direnv -name 'env-*' -and -not -name `readlink .direnv/default` -exec rm -rf {} +`
 #
 
-set -euo pipefail
+set -eo pipefail
 
 use_nix() {
 	# define all local variables
