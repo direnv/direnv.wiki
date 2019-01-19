@@ -130,7 +130,7 @@ layout_virtualenv() {
 
 layout_activate() {
     if [ -n "$(which pyenv)" ]; then
-        source $PYENV_ROOT/versions/$1/bin/activate
+        source $(pyenv root)/versions/$1/bin/activate
     fi
 }
 ```
