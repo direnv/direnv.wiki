@@ -14,6 +14,9 @@ The first time the `.envrc` is loaded it will automatically create the virtualen
 
 The PS1 is not modified during activation as it does when doing it by hand. To restore that functionality it's possible to add something like this in your .zshrc/.bashrc:
 
+#### Bash
+
+`.bashrc`
 ```sh
 show_virtual_env() {
   if [[ -n "$VIRTUAL_ENV" && -n "$DIRENV_DIR" ]]; then
@@ -25,6 +28,20 @@ PS1='$(show_virtual_env)'$PS1
 ```
 
 If you do not add this `export show_virtual_env` line, when you entering a sub-bash process, the function will not be seen and some error will occur.
+
+#### Zsh
+
+`.zshrc`
+```sh
+show_virtual_env() {
+  if [[ -n "$VIRTUAL_ENV" && -n "$DIRENV_DIR" ]]; then
+    echo "($(basename $VIRTUAL_ENV))"
+  fi
+}
+PS1='$(show_virtual_env)'$PS1
+```
+
+#### Conda
 
 If using Conda instead of virtualenv, replace `$VIRTUAL_ENV` with `$CONDA_DEFAULT_ENV`.
 
