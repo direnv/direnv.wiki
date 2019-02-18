@@ -278,6 +278,7 @@ layout_poetry() {
 
   local VENV=$( poetry show -v|grep "Using virtualenv:"|cut -f 3 -d " " 2>/dev/null)
   export VIRTUAL_ENV=$VENV
+  export POETRY_ACTIVE=1
   PATH_add "$VIRTUAL_ENV/bin"
 }
 ```
