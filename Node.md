@@ -61,6 +61,31 @@ use node 8.9.4
 
 You can optionally add the `layout node` directive in your `.envrc` to have the `node_modules/bin` path added to the PATH (though, this is generally not recommended).
 
+
+### Using nvm
+
+It's possible to use [nvm](https://github.com/creationix/nvm) to manage Node versions and direnv to load them. For this add the following in the `~/.config/direnv/direnvrc` or `~/.direnvrc` file:
+
+```sh
+use_nvm() {
+  local node_version=$1
+
+  nvm_sh=~/.nvm/nvm.sh
+  if [[ -e $nvm_sh ]]; then
+    source $nvm_sh
+    nvm use $node_version
+  fi
+}
+```
+
+Using nvm, install a couple of versions, e.g. `nvm install 10.15.3`.
+
+Then in any project's `.envrc` include:
+
+```sh
+use nvm 10.15.3
+```
+
 ### source
 
 [stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
