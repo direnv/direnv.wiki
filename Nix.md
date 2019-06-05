@@ -2,7 +2,10 @@ Nix is a functional package manager. Everything is explained at: http://nixos.or
 
 ## Stdlib
 
-Direnv now supports nix as part of its [stdlib](http://direnv.net/#man/direnv-stdlib.1).
+<details>
+<summary>Direnv now supports nix as part of its stdlib</summary>
+
+[man stdlib](http://direnv.net/#man/direnv-stdlib.1)
 
 ```sh
 # Usage: use_nix [...]
@@ -18,117 +21,25 @@ So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or
 Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
 
 Given that Nix can set up your environment to the point of arranging binaries etc, you should be able to supplant all the `layout` calls with this, if you were so inclined.
-## Other approaches
 
-Alternatively, you could use this is a small recipe that adds per-project custom profiles. Add this in your `~/.direnvrc`:
+</details>
 
-```sh
-use_nix() {
-  source "$HOME/.nix-profile/etc/profile.d/nix.sh"
-  export NIX_PATH=/nix/var/nix/profiles/per-user/$USER/channels
-  export NIX_PROFILE=$PWD/.direnv/nix
-  load_prefix "$PWD/.direnv/nix"
-}
-```
+## Persistent shell for speeding things up
 
-Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH).
+The below work is based on @Mic92 's work, see https://github.com/direnv/direnv/issues/238
 
-## Speeding things up
+<details>
+<summary>direnv >= 2.18.2</summary>
 
-As suggested from @Mic92 https://github.com/direnv/direnv/issues/238
+This solution provides a persistent, and cached shell for improved performance.
 
-If the nix-shell holds enough packages, it can take some seconds to construct
-the environment. The following approach will use the nixpkgs version as
-a cache key to create it only once.
+The latest version of the following `.envrc` can be found [here](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc). You can also use `nixify` to generate a fully functional Nix environment.
 
 ```sh
-# ~/.direnvrc
-use_nix() {
-  local path="$(nix-instantiate --find-file nixpkgs)"
-
-  if [ -f "${path}/.version-suffix" ]; then
-    local version="$(< $path/.version-suffix)"
-  else
-    local version="$(< $(< ${path}/.git/HEAD))"
-  fi
-
-  local cache=".direnv/cache-${version:-unknown}"
-
-  if [[ ! -e "$cache" ]] || \
-    [[ "$HOME/.direnvrc" -nt "$cache" ]] || \
-    [[ .envrc -nt "$cache" ]] || \
-    [[ default.nix -nt "$cache" ]] || \
-    [[ shell.nix -nt "$cache" ]];
-  then
-    [ -d .direnv ] || mkdir .direnv
-    local tmp=$(nix-shell --show-trace --pure "$@" \
-      --run "\"$direnv\" dump bash")
-    echo "$tmp" > "$cache"
-  fi
-
-  local path_backup=$PATH term_backup=$TERM
-  direnv_load cat "$cache"
-  export PATH=$PATH:$path_backup TERM=$term_backup
-
-  if [[ $# = 0 ]]; then
-    watch_file default.nix
-    watch_file shell.nix
-  fi
-}
+$ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
+$ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
 ```
 
-## Persistent shell
-
-Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
-
-One issue with `use_nix` is that if the channel gets updated or the user runs the nix GC, the shell has to be re-built upon entry. This might not always be desirable.
-
-This approach builds the shell on first entry and only re-builds it if the shell.nix file has changed (based on mtime). And because the build results are added as GC roots, they don't get garbage-collected.
-
-```bash
-# Usage: use nix_shell
-#
-# Works like use_nix, except that it's only rebuilt if the shell.nix or default.nix file changes.
-# This avoids scenarios where the nix-channel is being updated and all the projects now need to be re-built.
-#
-# To force the reload the derivation, run `touch shell.nix`
-use_nix() {
-  local shellfile=shell.nix
-  local wd=$PWD/.direnv/nix
-  local drvfile=$wd/shell.drv
-  local outfile=$ws/result
-
-  # same heuristic as nix-shell
-  if [[ ! -f $shellfile ]]; then
-    shellfile=default.nix
-  fi
-
-  if [[ ! -f $shellfile ]]; then
-    fail "use nix_shell: shell.nix or default.nix not found in the folder"
-  fi
-
-  if [[ -f $drvfile && $(stat -c %Y "$shellfile") -gt $(stat -c %Y "$drvfile") ]]; then
-    log_status "use nix_shell: removing stale drv"
-    rm "$drvfile"
-  fi
-
-  if [[ ! -f $drvfile ]]; then
-    mkdir -p "$wd"
-    # instanciate the drv like it was in a nix-shell
-    IN_NIX_SHELL=1 nix-instantiate \
-      --show-trace \
-      --add-root "$drvfile" --indirect \
-      "$shellfile" >/dev/null
-  fi
-
-  direnv_load nix-shell "$drvfile" --run "$(join_args "$direnv" dump)"
-  watch_file "$shellfile"
-}
-```
-
-## Persistent cached shell (direnv >= 2.18.2)
-
-A solution, which provides persistent, cached shells. The latest version of the following `.envrc` can be found [here](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc).
 ```bash
 # Usage: use_nix [...]
 #
@@ -285,14 +196,85 @@ fi
 use_nix -s shell.nix -w .nixpkgs-version.json
 ```
 
-The above `.envrc` can also be installed through the [nixify](https://github.com/kalbasit/nur-packages/tree/master/pkgs/nixify) package:
+</details>
 
-```sh
-$ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
-$ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
+
+<details>
+<summary>direnv < 2.18.2</summary>
+
+Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
+
+One issue with `use_nix` is that if the channel gets updated or the user runs the nix GC, the shell has to be re-built upon entry. This might not always be desirable.
+
+This approach builds the shell on first entry and only re-builds it if the shell.nix file has changed (based on mtime). And because the build results are added as GC roots, they don't get garbage-collected.
+
+```bash
+# Usage: use nix_shell
+#
+# Works like use_nix, except that it's only rebuilt if the shell.nix or default.nix file changes.
+# This avoids scenarios where the nix-channel is being updated and all the projects now need to be re-built.
+#
+# To force the reload the derivation, run `touch shell.nix`
+use_nix() {
+  local shellfile=shell.nix
+  local wd=$PWD/.direnv/nix
+  local drvfile=$wd/shell.drv
+  local outfile=$ws/result
+
+  # same heuristic as nix-shell
+  if [[ ! -f $shellfile ]]; then
+    shellfile=default.nix
+  fi
+
+  if [[ ! -f $shellfile ]]; then
+    fail "use nix_shell: shell.nix or default.nix not found in the folder"
+  fi
+
+  if [[ -f $drvfile && $(stat -c %Y "$shellfile") -gt $(stat -c %Y "$drvfile") ]]; then
+    log_status "use nix_shell: removing stale drv"
+    rm "$drvfile"
+  fi
+
+  if [[ ! -f $drvfile ]]; then
+    mkdir -p "$wd"
+    # instanciate the drv like it was in a nix-shell
+    IN_NIX_SHELL=1 nix-instantiate \
+      --show-trace \
+      --add-root "$drvfile" --indirect \
+      "$shellfile" >/dev/null
+  fi
+
+  direnv_load nix-shell "$drvfile" --run "$(join_args "$direnv" dump)"
+  watch_file "$shellfile"
+}
 ```
 
+</details>
+
+## Using a per-project custom profile
+
+Alternatively, you could use this is a small recipe that adds per-project custom profiles.
+
+<details>
+<summary>Add this in your ~/.direnvrc</summary>
+
+```sh
+use_nix() {
+  source "$HOME/.nix-profile/etc/profile.d/nix.sh"
+  export NIX_PATH=/nix/var/nix/profiles/per-user/$USER/channels
+  export NIX_PROFILE=$PWD/.direnv/nix
+  load_prefix "$PWD/.direnv/nix"
+}
+```
+
+Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH).
+
+</details>
+
 ## Shell function to quickly setup nix + direnv in a new project
+
+<details>
+<summary>Show the code</summary>
 
 ```bash
 # put this either in bashrc or zshrc
@@ -315,3 +297,5 @@ EOF
   fi
 }
 ```
+
+</details>
