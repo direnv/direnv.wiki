@@ -276,7 +276,7 @@ Then whenever `nix-env -i` is invoked from within the project, all the dependenc
 ## Shell function to quickly setup nix + direnv in a new project
 
 <details>
-<summary>Show the code</summary>
+<summary>Show the code of the nixify() bash function</summary>
 
 ```bash
 # put this either in bashrc or zshrc
