@@ -112,10 +112,9 @@ To use [pyenv](/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.h
 use_pyenv() {
   local python_version=$1
   local python_root=$(pyenv root)/versions/${python_version}
-  load_prefix "$python_root"
   if [[ -x "$python_root/bin/python" ]]; then
+    load_prefix "$python_root"
     unset PYTHONHOME
-
     if $(python -c "import sys, pkgutil; sys.exit(0 if pkgutil.find_loader('venv') else 1)"); then
       VIRTUAL_ENV=$(direnv_layout_dir)/python-$python_version
       export VIRTUAL_ENV
