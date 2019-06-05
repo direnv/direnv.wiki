@@ -28,8 +28,7 @@ Given that Nix can set up your environment to the point of arranging binaries et
 
 The below work is based on @Mic92 's work, see https://github.com/direnv/direnv/issues/238
 
-<details>
-<summary>direnv >= 2.18.2</summary>
+### direnv >= 2.18.2
 
 This solution provides a persistent, and cached shell for improved performance.
 
@@ -39,6 +38,8 @@ The latest version of the following `.envrc` can be found [here](https://github.
 $ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
 $ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
 ```
+<details>
+<summary>Show the code of the .envrc</summary>
 
 ```bash
 # Usage: use_nix [...]
@@ -198,15 +199,16 @@ use_nix -s shell.nix -w .nixpkgs-version.json
 
 </details>
 
-
-<details>
-<summary>direnv < 2.18.2</summary>
+### direnv < 2.18.2
 
 Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
 
 One issue with `use_nix` is that if the channel gets updated or the user runs the nix GC, the shell has to be re-built upon entry. This might not always be desirable.
 
 This approach builds the shell on first entry and only re-builds it if the shell.nix file has changed (based on mtime). And because the build results are added as GC roots, they don't get garbage-collected.
+
+<details>
+<summary>Show the code of the .envrc</summary>
 
 ```bash
 # Usage: use nix_shell
