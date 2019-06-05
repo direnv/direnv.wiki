@@ -106,14 +106,27 @@ layout python-venv python3.6
 
 ## pyenv
 
-It's possible to use pyenv to manage python versions and direnv to load them. For this add the following in the `~/.direnvrc` file:
+To use [pyenv](/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.html) (falling back to [virtualenv](https://virtualenv.pypa.io/en/latest/) for Python < 3.3) to create and load a virtual environment under `$PWD/.direnv/python-$python_version`, add the following to `~/.config/direnv/direnvrc` or `~/.direnvrc`:
 
-```sh
-use_python() {
-  local python_root=$(pyenv root)/versions/$1
+```bash
+use_pyenv() {
+  local python_version=$1
+  local python_root=$(pyenv root)/versions/${python_version}
   load_prefix "$python_root"
   if [[ -x "$python_root/bin/python" ]]; then
-    layout python "$python_root/bin/python"
+    unset PYTHONHOME
+
+    if $(python -c "import sys, pkgutil; sys.exit(0 if pkgutil.find_loader('venv') else 1)"); then
+      VIRTUAL_ENV=$(direnv_layout_dir)/python-$python_version
+      export VIRTUAL_ENV
+      if [[ ! -d $VIRTUAL_ENV ]]; then
+        $(python -m venv "$VIRTUAL_ENV")
+      fi
+      PATH_add "$VIRTUAL_ENV/bin"
+    else
+      # fallback to layout_python, which will try using virtualenv instead of venv
+      layout python "$python_root/bin/python"
+    fi
   else
     echo "Error: $python_root/bin/python can't be executed."
     exit
@@ -121,9 +134,15 @@ use_python() {
 }
 ```
 
-Using pyenv, install a couple of versions.
+Using pyenv, install a couple of versions, e.g. `pyenv install 3.6.7`.
 
-Then in any project's `.envrc`: `use python 2.6.7`
+Then in any project's `.envrc`: 
+
+```bash
+use pyenv 3.6.7
+```
+
+Notably, this method does *not* depend on [pyenv-virtualenv](/pyenv/pyenv-virtualenv) and therefore follows `layout_python`'s convention of creating the virtual environment under `$PWD/.direnv/python-$python_version` rather than under `$(pyenv root)/versions/$python_version/envs/`.
 
 ## pyenv-virtualenv
 
