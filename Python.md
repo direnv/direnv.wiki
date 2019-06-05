@@ -128,8 +128,8 @@ use_pyenv() {
       layout python "$python_root/bin/python"
     fi
   else
-    echo "Error: $python_root/bin/python can't be executed."
-    exit
+    log_error "Error: $python_root/bin/python can't be executed."
+    return 1
   fi
 }
 ```
