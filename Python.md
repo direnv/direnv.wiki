@@ -111,25 +111,33 @@ To use [pyenv](/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.h
 ```bash
 use_pyenv() {
   local python_version=$1
-  local python_root=$(pyenv root)/versions/${python_version}
-  if [[ -x "$python_root/bin/python" ]]; then
-    load_prefix "$python_root"
-    unset PYTHONHOME
-    if $(python -c "import venv"); then
+  local pyenv_python=$(pyenv root)/versions/${python_version}/bin/python
+
+  if [[ ! -x "$pyenv_python" ]]; then
+    log_error "Error: $pyenv_python can't be executed."
+    return 1
+  fi
+
+  unset PYTHONHOME
+  local ve=$($pyenv_python -c "import sys, pkgutil; print('venv' if pkgutil.find_loader('venv') else ('virtualenv' if pkgutil.find_loader('virtualenv') else ''))")
+
+  case $ve in
+    "venv")
       VIRTUAL_ENV=$(direnv_layout_dir)/python-$python_version
       export VIRTUAL_ENV
       if [[ ! -d $VIRTUAL_ENV ]]; then
-        $(python -m venv "$VIRTUAL_ENV")
+        $($pyenv_python -m venv "$VIRTUAL_ENV")
       fi
-      PATH_add "$VIRTUAL_ENV/bin"
-    else
-      # fallback to layout_python, which will try using virtualenv instead of venv
+      load_prefix "$VIRTUAL_ENV"
+      ;;
+    "virtualenv")
       layout python "$python_root/bin/python"
-    fi
-  else
-    log_error "Error: $python_root/bin/python can't be executed."
-    return 1
-  fi
+      ;;
+    *)
+      log_error "Error: neither venv nor virtualenv are available."
+      return 1
+      ;;
+  esac
 }
 ```
 
