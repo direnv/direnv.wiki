@@ -115,7 +115,7 @@ use_pyenv() {
   if [[ -x "$python_root/bin/python" ]]; then
     load_prefix "$python_root"
     unset PYTHONHOME
-    if $(python -c "import sys, pkgutil; sys.exit(0 if pkgutil.find_loader('venv') else 1)"); then
+    if $(python -c "import venv"); then
       VIRTUAL_ENV=$(direnv_layout_dir)/python-$python_version
       export VIRTUAL_ENV
       if [[ ! -d $VIRTUAL_ENV ]]; then
