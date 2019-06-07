@@ -38,6 +38,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[ZeroInstall]]
 * [[Nix]]
 
-# Similar projects
+# Projects using direnv
 
-* [[Autoenv]]
+* [gkubenv](https://github.com/cloudpilots/gkubenv) - 
+Configure G Cloud & Kubernetes Environment Variables with direnv
