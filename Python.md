@@ -119,7 +119,7 @@ use_pyenv() {
   fi
 
   unset PYTHONHOME
-  local ve=$($pyenv_python -c "import sys, pkgutil; print('venv' if pkgutil.find_loader('venv') else ('virtualenv' if pkgutil.find_loader('virtualenv') else ''))")
+  local ve=$($pyenv_python -c "import pkgutil; print('venv' if pkgutil.find_loader('venv') else ('virtualenv' if pkgutil.find_loader('virtualenv') else ''))")
 
   case $ve in
     "venv")
