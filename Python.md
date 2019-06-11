@@ -128,16 +128,17 @@ use_pyenv() {
       if [[ ! -d $VIRTUAL_ENV ]]; then
         $($pyenv_python -m venv "$VIRTUAL_ENV")
       fi
-      load_prefix "$VIRTUAL_ENV"
+      PATH_add "$VIRTUAL_ENV/bin"
       ;;
     "virtualenv")
-      layout python "$python_root/bin/python"
+      layout python "$pyenv_python"
       ;;
     *)
       log_error "Error: neither venv nor virtualenv are available."
       return 1
       ;;
   esac
+  export PYENV_VERSION=$python_version
 }
 ```
 
