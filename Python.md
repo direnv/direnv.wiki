@@ -262,7 +262,6 @@ layout_anaconda() {
     exit 1;
   fi;
 }
-
 ```
 
 Then specify anaconda in your `.envrc` with:
@@ -278,6 +277,11 @@ layout anaconda
 
 to activate an environment specified in `environment.yml`.
 
+**Note**: if you have installed Anaconda via `brew`, you might need to amend the `local ANACONDA_HOME` definition to this:
+
+```sh
+local ANACONDA_HOME=/usr/local/miniconda3
+```
 
 ## pycharm editor support
 
