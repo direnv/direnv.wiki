@@ -10,6 +10,7 @@ The wiki is for recipes and various integrations with other tools.
 
 * [[OpenEmbedded]] - direnv usage example
 * [[PS1]] - setting the PS1 with direnv
+* [[Postgresql]] - per project postgresql data
 
 # Project layouts
 
