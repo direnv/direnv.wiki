@@ -349,7 +349,7 @@ use_nix() {
 }
 ```
 
-Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH).
+Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH). Note that environmental variables suited for development such as `$NIX_BINTOOLS`, $NIX_LDFLAGS` `$NIX_CFLAGS_COMPILE` etc. (used by NixOS' C compiler's wrapper) are not set in this method.
 
 </details>
 
