@@ -208,6 +208,7 @@ The following `use_nix` function is a more conservative alternative which doesn'
 <details>
 
 # Mostly based on https://github.com/Mic92/dotfiles/blob/c1529a3/home/.direnvrc
+```
 use_nix() {
   local path="$(nix-instantiate --find-file nixpkgs)"
 
@@ -275,6 +276,7 @@ use_nix() {
     watch_file shell.nix
   fi
 }
+```
 </details>
 
 Note that this version of `use_nix` includes a link to the shell's derivation in `gcroots` of your user. This prevents the garbage collector from cleaning it up (based on @woffs ' suggestion in [this comment](https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4). It updates that link also only if the derivation was updated so it doesn't slow down the overall environment setup.
