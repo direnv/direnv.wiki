@@ -60,3 +60,39 @@ layout commands automatically set some of the usual environment variables. For n
 PATH_add prepends and expands the given relative path. In that case, I use this to segregate the bundler binstubs from my own bin scripts with `bundle install --binstubs .direnv/bundler-bin`
 
 If you want to find out what those commands exactly do, for now: cat `direnv stdlib` | less
+
+## + chruby
+
+Add `use_chruby` and the functions from [Find Up with Alternates](https://github.com/direnv/direnv/wiki/Find-Up-with-Alternates) to your `direnvrc`:
+
+```bash
+use_chruby()
+{
+  local version
+  version="${1}"
+
+  [[ "${version}" == --auto ]] && version="$(read_version_file .ruby-version)"
+  [[ -z "${version}" ]] && return
+
+  local chruby
+
+  if has brew; then
+    local brew_prefix
+    brew_prefix="$(brew --prefix)"
+
+    if [[ -e "${brew_prefix}/opt/chruby/share/chruby/chruby.sh" ]]; then
+      chruby="${brew_prefix}/opt/chruby/share/chruby/chruby.sh"
+    fi
+  fi
+
+  [[ -z "${chruby}" ]] && [[ -e /usr/local/share/chruby/chruby.sh ]] &&
+    chruby=/usr/local/share/chruby/chruby.sh
+
+  [[ -z "${chruby}" ]] && return
+
+  source "${chruby}"
+  chruby "${version}"
+}
+```
+
+With either `use chruby 2.6` or `use chruby --auto`, this will use [postmodern/chruby](https://github.com/postmodern/chruby) installed in the usual places.
