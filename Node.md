@@ -86,6 +86,49 @@ Then in any project's `.envrc` include:
 use nvm 10.15.3
 ```
 
+### Using nvm with Automatic Discovery
+
+This version of `use_nvm` also supports [jorgebucaran/fish-nvm](https://github.com/jorgebucaran/fish-nvm), a fish-specific alternative to nvm wrappers, and will read from `.node-version` or `.nvmrc` files if called with `--auto`. This uses functions described in [Find Up with Alternates](https://github.com/direnv/direnv/wiki/Find-Up-with-Alternates).
+
+When using `fish-nvm`, the Node version must _already be installed_ (`fish-nvm` normally auto-installs; because this is using infrastructure provided by `fish-nvm`, this does not happen).
+
+```bash
+use_nvm()
+{
+  local version
+  version="${1}"
+
+  [[ "${version}" == --auto ]] && version="$(read_version_file .node-version .nvmrc)"
+  [[ -z "${version}" ]] && return
+
+  if [[ -e ~/.nvm/nvm.sh ]]; then
+    source ~/.nvm/nvm.sh
+    nvm use "${version}"
+  elif [[ -f ~/.config/nvm/index ]]; then
+    # This works with jorgebucaran/fish-nvm, a fish-specific alternative to
+    # nvm. The version of Node requested must be installed before use.
+    version="$(
+      ruby -e $'
+        version=ARGV.shift
+        version=version.strip.gsub(/^v/, "").gsub(%r{lts/}, "lts|")
+        match=ARGF.readlines.find { |l| l =~ /#{Regexp.escape(version)}/ }
+        puts match.split(/\\t/).first if match
+      ' "${version}" ~/.config/nvm/index
+    )"
+
+    [[ -z "${version}" ]] && return
+
+    if [[ -d ~/.config/nvm/"${version}"/bin ]]; then
+      PATH_add "$(cd ~/.config/nvm || exit; pwd -P)/${version}"/bin
+      export NVM_BIN
+      NVM_BIN=~/.config/nvm/"${version}"/bin
+    fi
+  fi
+}
+```
+
+This is used the same way as above (`use nvm 10.15.3`) or with auto-discovery (`use nvm --auto`).
+
 ### source
 
 [stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
