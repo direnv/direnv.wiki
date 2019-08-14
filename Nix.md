@@ -207,7 +207,7 @@ The following `use_nix` function is a more conservative alternative which doesn'
 
 <details>
 
-# Mostly based on https://github.com/Mic92/dotfiles/blob/c1529a3/home/.direnvrc
+# Mostly based on https://github.com/Mic92/dotfiles/blob/a0a9b7e358fa70a85cd468f8ca1fbb02ae0a91df/home/.direnvrc
 ```
 use_nix() {
   local path="$(nix-instantiate --find-file nixpkgs)"
@@ -256,10 +256,13 @@ use_nix() {
 
   # This part is based on https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4
   if [ "$out" ] && (( $update_drv )); then
-    drv_link=".direnv/drv"
-    drv="$(nix show-derivation $out | jq --raw-output 'keys | .[]')"
+    local drv_link=".direnv/drv"
+    local drv="$(nix show-derivation $out | grep -E -o -m1 '/nix/store/.*.drv')"
+    local stripped_pwd=${PWD/\//}
+    local escaped_pwd=${stripped_pwd//-/--}
+    local escaped_pwd=${escaped_pwd//\//-}
     ln -fs "$drv" "$drv_link"
-    ln -fs "$PWD/$drv_link" "/nix/var/nix/gcroots/per-user/$LOGNAME/$(basename "$PWD")"
+    ln -fs "$PWD/$drv_link" "/nix/var/nix/gcroots/per-user/$LOGNAME/$escaped_pwd"
     log_status renewed cache and derivation link
   fi
 
