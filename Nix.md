@@ -238,12 +238,6 @@ use_nix() {
     local tmp_backup=$TMPDIR
   fi
 
-  if [ -n ${SSL_CERT_FILE+x} ]; then
-    local ssl_cert_file_backup=$SSL_CERT_FILE
-  fi
-  if [ -n ${NIX_SSL_CERT_FILE+x} ]; then
-    local nix_ssl_cert_file_backup=$NIX_SSL_CERT_FILE
-  fi
   eval "$(< $cache)"
   export PATH=$PATH:$path_backup TERM=$term_backup TMPDIR=$tmp_backup
   if [ -n ${tmp_backup+x} ]; then
@@ -251,14 +245,12 @@ use_nix() {
   else
     unset TMPDIR
   fi
-  if [ -n ${ssl_cert_file_backup+x} ]; then
-    export SSL_CERT_FILE=${ssl_cert_file_backup}
-  else
+
+  # `nix-shell --pure` will invalid ssl certificate paths
+  if [ "${SSL_CERT_FILE:-}" = /no-cert-file.crt ]; then
     unset SSL_CERT_FILE
   fi
-  if [ -n ${nix_ssl_cert_file_backup+x} ]; then
-    export NIX_SSL_CERT_FILE=${nix_ssl_cert_file_backup}
-  else
+  if [ "${NIX_SSL_CERT_FILE:-}" = /no-cert-file.crt ]; then
     unset NIX_SSL_CERT_FILE
   fi
 
