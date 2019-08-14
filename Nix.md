@@ -246,7 +246,7 @@ use_nix() {
     unset TMPDIR
   fi
 
-  # `nix-shell --pure` will invalid ssl certificate paths
+  # `nix-shell --pure` sets invalid ssl certificate paths
   if [ "${SSL_CERT_FILE:-}" = /no-cert-file.crt ]; then
     unset SSL_CERT_FILE
   fi
