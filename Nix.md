@@ -207,7 +207,8 @@ The following `use_nix` function is a more conservative alternative which doesn'
 
 <details>
 
-# Based on https://github.com/Mic92/dotfiles/blob/a0a9b7e358fa70a85cd468f8ca1fbb02ae0a91df/home/.direnvrc
+##### Based on https://github.com/Mic92/dotfiles/blob/a0a9b7e358fa70a85cd468f8ca1fbb02ae0a91df/home/.direnvrc
+
 ```
 use_nix() {
   local path="$(nix-instantiate --find-file nixpkgs)"
