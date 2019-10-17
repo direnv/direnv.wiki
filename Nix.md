@@ -393,7 +393,7 @@ function nixify --description 'Shell function to quickly setup nix + direnv in a
     echo >default.nix "\
 with import <nixpkgs> {};
 stdenv.mkDerivation {
-  name = "env";
+  name = \"env\";
   buildInputs = [
     bashInteractive
   ];
