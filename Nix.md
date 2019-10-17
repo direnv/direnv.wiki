@@ -354,7 +354,7 @@ Then whenever `nix-env -i` is invoked from within the project, all the dependenc
 ## Shell function to quickly setup nix + direnv in a new project
 
 <details>
-<summary>Show the code of the nixify() bash function</summary>
+<summary>Show the code of the nixify() bash/zsh function</summary>
 
 ```bash
 # put this either in bashrc or zshrc
@@ -377,5 +377,30 @@ EOF
   fi
 }
 ```
+</details>
 
+<details>
+<summary>Show the code of the nixify() fish function</summary>
+
+```fish
+# add to ~/.config/fish/functions/nixify.fish
+function nixify --description 'Shell function to quickly setup nix + direnv in a new project'
+  if test ! -e ./.envrc
+    echo "use nix" > .envrc
+    direnv allow
+  end
+  if test ! -e default.nix
+    echo >default.nix "\
+with import <nixpkgs> {};
+stdenv.mkDerivation {
+  name = "env";
+  buildInputs = [
+    bashInteractive
+  ];
+}
+"
+    $EDITOR default.nix
+  end
+end
+```
 </details>
