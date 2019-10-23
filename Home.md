@@ -44,3 +44,4 @@ The wiki is for recipes and various integrations with other tools.
 
 * [gkubenv](https://github.com/cloudpilots/gkubenv) - 
 Configure G Cloud & Kubernetes Environment Variables with direnv
+* [xonsh-direnv](https://github.com/74th/xonsh-direnv) - direnv support for xonsh
