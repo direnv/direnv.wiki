@@ -316,9 +316,9 @@ layout_poetry() {
     exit 2
   fi
 
-  local VENV=$( poetry show -v|grep "Using virtualenv:"|cut -f 3 -d " " 2>/dev/null)
-  export VIRTUAL_ENV=$VENV
+  local VENV=$(dirname $(poetry run which python))
+  export VIRTUAL_ENV=$(echo "$VENV" | rev | cut -d'/' -f2- | rev)
   export POETRY_ACTIVE=1
-  PATH_add "$VIRTUAL_ENV/bin"
+  PATH_add "$VENV"
 }
 ```
