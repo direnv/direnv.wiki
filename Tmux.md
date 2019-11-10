@@ -16,6 +16,8 @@ This will make sure that direnv is unloaded before executing tmux, and avoid iss
 
 ## Alternatively
 
+NOTE: this solution will not revert to the original environment if a direnv-managed folder was entered before invoking `tmux`.
+
 Rather than aliasing tmux, you can try adding these lines to `.tmux.conf` or `/etc/tmux.conf`:
 ```
 set-option -g update-environment "DIRENV_DIFF DIRENV_DIR DIRENV_WATCHES"
