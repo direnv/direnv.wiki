@@ -79,8 +79,9 @@ layout_python-venv() {
         log_status "no venv found; creating $VIRTUAL_ENV"
         "$python" -m venv "$VIRTUAL_ENV"
     fi
-    PATH_add "$VIRTUAL_ENV/bin"
 
+    PATH="${VIRTUAL_ENV}/bin:${PATH}"
+    export PATH
 }
 ```
 
