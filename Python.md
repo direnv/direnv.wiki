@@ -80,6 +80,7 @@ layout_python-venv() {
         "$python" -m venv "$VIRTUAL_ENV"
     fi
     PATH_add "$VIRTUAL_ENV/bin"
+
 }
 ```
 
