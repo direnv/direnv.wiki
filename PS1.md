@@ -20,3 +20,9 @@ PS1="${CUSTOM_PS1:-default PS1}: "
 ```
 
 And then in the `.envrc`: `export CUSTOM_PS1=mycustomPS1`
+
+**Q**: I'm not trying to override PS1, but I'm getting this error anyway. How do I fix it?
+
+**A**:
+
+This issue can occur when activating virtual environments or other scripts that try to change the prompt. To resolve it, add `unset PS1` to the end of `.envrc` and the error will stop appearing.
