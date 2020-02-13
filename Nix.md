@@ -26,12 +26,6 @@ Given that Nix can set up your environment to the point of arranging binaries et
 
 ## Persistent shell for speeding things up
 
-### Lorri
-
-Lorri will run as a background daemon to build a shell based upon a given shell.nix
-
-https://github.com/target/lorri
-
 The below work is based on @Mic92 's work, see https://github.com/direnv/direnv/issues/238
 
 ### direnv >= 2.18.2
