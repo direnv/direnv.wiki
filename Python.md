@@ -318,7 +318,11 @@ layout_poetry() {
     exit 2
   fi
 
-  local VENV=$(dirname $(poetry run which python))
+  local VENV=$(poetry env list --full-path | cut -d' ' -f1)/bin
+  if [[ ! -d $VENV ]]; then
+    log_error 'No created poetry virtual environment found.  Use `poetry install` to create one first.'
+    exit 2
+  fi
   export VIRTUAL_ENV=$(echo "$VENV" | rev | cut -d'/' -f2- | rev)
   export POETRY_ACTIVE=1
   PATH_add "$VENV"
