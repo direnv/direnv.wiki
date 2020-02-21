@@ -23,12 +23,12 @@ Normally `use guix` can be frustratingly slow to use. To cache the result of cal
 
 ```bash
 use_guix() {
-  local cache_dir=$(direnv_layout_dir)/guix-profile
+  local cache_dir="$(direnv_layout_dir)/.guix-profile"
   if [[ -e "$cache_dir/etc/profile" ]]; then
     # shellcheck disable=SC1091
-    source ./.guix-profile/etc/profile
+    source "$cache_dir/etc/profile"
   else
-    eval "$(guix environment --root="$cache_dir/.guix-profile" "$@" --search-paths)"
+    eval "$(guix environment --root="$cache_dir" "$@" --search-paths)"
   fi
 }
 ```
