@@ -28,6 +28,7 @@ use_guix() {
     # shellcheck disable=SC1091
     source "$cache_dir/etc/profile"
   else
+    mkdir "$(direnv_layout_dir)"
     eval "$(guix environment --root="$cache_dir" "$@" --search-paths)"
   fi
 }
