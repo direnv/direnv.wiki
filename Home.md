@@ -39,6 +39,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Docker Machine]]
 * [[ZeroInstall]]
 * [[Nix]]
+* [[GNU Guix]]
 
 # Projects using direnv
 
