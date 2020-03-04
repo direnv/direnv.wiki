@@ -108,10 +108,16 @@ layout python-venv python3.6
 
 ## pyenv
 
-To use [pyenv](/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.html) (falling back to [virtualenv](https://virtualenv.pypa.io/en/latest/) for Python < 3.3) to create and load a virtual environment under `$PWD/.direnv/python-$python_version`, add the following to `~/.config/direnv/direnvrc` or `~/.direnvrc`:
+To use [pyenv](/pyenv/pyenv) and [venv](https://docs.python.org/3/library/venv.html) (falling back to [virtualenv](https://virtualenv.pypa.io/en/latest/) for Python < 3.3) to create and load a virtual environment under `$PWD/.direnv/python-$python_version`, add the following to `.envrc`:
 
 ```bash
-use_pyenv() {
+layout pyenv 3.6.7
+```
+
+`layout_pyenv` was first added to direnv v2.21.0. If you are using an older version of direnv, you'll need to add the following to `~/.config/direnv/direnvrc` or `~/.direnvrc`:
+
+```bash
+layout_pyenv() {
   unset PYENV_VERSION
   # Because each python version is prepended to the PATH, add them in reverse order
   for ((j = $#; j >= 1; j--)); do
@@ -149,14 +155,6 @@ use_pyenv() {
 
   export PYENV_VERSION
 }
-```
-
-Using pyenv, install a couple of versions, e.g. `pyenv install 3.6.7`.
-
-Then in any project's `.envrc`: 
-
-```bash
-use pyenv 3.6.7
 ```
 
 Notably, this method does *not* depend on [pyenv-virtualenv](/pyenv/pyenv-virtualenv) and therefore follows `layout_python`'s convention of creating the virtual environment under `$PWD/.direnv/python-$python_version` rather than under `$(pyenv root)/versions/$python_version/envs/`.
