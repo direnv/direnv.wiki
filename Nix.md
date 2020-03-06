@@ -220,6 +220,7 @@ $ curl https://raw.githubusercontent.com/nix-community/nix-direnv/master/direnvr
 ```
 
 Note that this version of `use_nix` includes a link to the shell's derivation in `gcroots` of your user. This prevents the garbage collector from cleaning it up (based on @woffs ' suggestion in [this comment](https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4). It updates that link also only if the derivation was updated so it doesn't slow down the overall environment setup.
+</details>
 
 ### direnv < 2.18.2
 
