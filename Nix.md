@@ -203,77 +203,21 @@ use_nix -s shell.nix -w .nixpkgs-version.json
 
 #### Using a global `use_nix` with garbage collection prevention
 
-The following `use_nix` function is a more conservative alternative which doesn't require an external tool such as `nixify`. You can put this `use_nix` definition in your `~/.direnvrc` and use it as is in every `.envrc` along with a `shell.nix`:
+The following [use_nix](https://github.com/nix-community/nix-direnv) function is a more conservative alternative which doesn't require an external tool such as `nixify`. You can put this `use_nix` definition in your `~/.direnvrc` and use it as is in every `.envrc` along with a `shell.nix`:
 
 <details>
 
-##### Based on https://github.com/Mic92/dotfiles/blob/a0a9b7e358fa70a85cd468f8ca1fbb02ae0a91df/home/.direnvrc
+To get the latest version either do 
 
+```console
+$ git clone https://github.com/nix-community/nix-direnv $HOME/.nix-direnv
 ```
-use_nix() {
-  local path="$(nix-instantiate --find-file nixpkgs)"
 
-  if [ -f "${path}/.version-suffix" ]; then
-    local version="$(< $path/.version-suffix)"
-  elif [ -f "${path}/.git" ]; then
-    local version="$(< $(< ${path}/.git/HEAD))"
-  fi
+or 
 
-  local cache=".direnv/cache-${version:-unknown}"
-
-  local update_drv=0
-  if [[ ! -e "$cache" ]] || \
-    [[ "$HOME/.direnvrc" -nt "$cache" ]] || \
-    [[ .envrc -nt "$cache" ]] || \
-    [[ default.nix -nt "$cache" ]] || \
-    [[ shell.nix -nt "$cache" ]];
-  then
-    [ -d .direnv ] || mkdir .direnv
-    nix-shell --show-trace --pure "$@" --run "\"$direnv\" dump bash" > "$cache"
-    update_drv=1
-  else
-    log_status using cached derivation
-  fi
-  local term_backup=$TERM path_backup=$PATH
-  if [ -n ${TMPDIR+x} ]; then
-    local tmp_backup=$TMPDIR
-  fi
-
-  eval "$(< $cache)"
-  export PATH=$PATH:$path_backup TERM=$term_backup TMPDIR=$tmp_backup
-  if [ -n ${tmp_backup+x} ]; then
-    export TMPDIR=${tmp_backup}
-  else
-    unset TMPDIR
-  fi
-
-  # `nix-shell --pure` sets invalid ssl certificate paths
-  if [ "${SSL_CERT_FILE:-}" = /no-cert-file.crt ]; then
-    unset SSL_CERT_FILE
-  fi
-  if [ "${NIX_SSL_CERT_FILE:-}" = /no-cert-file.crt ]; then
-    unset NIX_SSL_CERT_FILE
-  fi
-
-  # This part is based on https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4
-  if [ "$out" ] && (( $update_drv )); then
-    local drv_link=".direnv/drv"
-    local drv="$(nix show-derivation $out | grep -E -o -m1 '/nix/store/.*.drv')"
-    local stripped_pwd=${PWD/\//}
-    local escaped_pwd=${stripped_pwd//-/--}
-    local escaped_pwd=${escaped_pwd//\//-}
-    ln -fs "$drv" "$drv_link"
-    ln -fs "$PWD/$drv_link" "/nix/var/nix/gcroots/per-user/$LOGNAME/$escaped_pwd"
-    log_status renewed cache and derivation link
-  fi
-
-  if [[ $# = 0 ]]; then
-    watch_file default.nix
-    watch_file shell.nix
-  fi
-}
+```console
+$ curl https://raw.githubusercontent.com/nix-community/nix-direnv/master/direnvrc > $HOME/.nix-direnv
 ```
-</details>
 
 Note that this version of `use_nix` includes a link to the shell's derivation in `gcroots` of your user. This prevents the garbage collector from cleaning it up (based on @woffs ' suggestion in [this comment](https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4). It updates that link also only if the derivation was updated so it doesn't slow down the overall environment setup.
 
