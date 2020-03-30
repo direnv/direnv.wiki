@@ -46,3 +46,5 @@ The wiki is for recipes and various integrations with other tools.
 * [gkubenv](https://github.com/cloudpilots/gkubenv) - 
 Configure G Cloud & Kubernetes Environment Variables with direnv
 * [xonsh-direnv](https://github.com/74th/xonsh-direnv) - direnv support for xonsh
+* [direnv-helpers](https://github.com/steve-ross/direnv-helpers) - Detect & Install various developer tools based on your project layout. NVM (and install version from .nvmrc), Yarn, Meteor, Shopify Themekit, EnvKey, BigCommerce stencil-cli, npm install (if missing ~/node_modules)
+
