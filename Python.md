@@ -309,6 +309,8 @@ Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/d
 Similar to layout_python, but uses poetry to build a
 virtualenv from the pyproject.toml located in the same directory.
 
+Note that `poetry env list --full-path` will not list an in-project virtualenv, but `poetry env info -p` will if it is activated.
+
 ```bash
 layout_poetry() {
   if [[ ! -f pyproject.toml ]]; then
