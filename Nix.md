@@ -352,6 +352,42 @@ end
 ```
 </details>
 
+## Nix Flakes
+
+This is an alternate approach that is possible with the nix "flakes" branch, which is available as `nixpkgs.nixFlakes`. The main reason why this approach is desirable is that flakes actually cache the evaluation and thus loads faster than the `nix-shell` approach, and the implementation is also simpler.
+
+First, add a `flake.nix` file, make sure to `git add flake.nix`:
+```nix
+{
+  description = "Flake description";
+  edition = 201909;
+  outputs = { self, nixpkgs }: {
+    # setup the devShell for x86_64-linux.
+    devShell.x86_64-linux =
+      with nixpkgs.legacyPackages.x86_64-linux;
+      mkShell {
+        buildInputs = [
+          # add your dependencies here
+        ];
+
+        shellHook = ''
+          # add extension
+        '';
+      };
+  };
+}
+```
+
+Then add this in the `.envrc`:
+```sh
+# reload when these files change
+watch_file flake.nix
+watch_file flake.lock
+# load the flake devShell
+eval "$(nix print-dev-env --profile "$(direnv_layout_dir)/flake-profile")"
+```
+The `--profile` is used to create a GC root so it doesn't get garbage-collected.
+
 # Related projects
 
 ## lorri
