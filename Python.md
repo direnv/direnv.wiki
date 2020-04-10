@@ -329,3 +329,9 @@ layout_poetry() {
   PATH_add "$VENV"
 }
 ```
+
+**Note:** If you use multiple poetry virtual environments - as in multiple Python versions-  this will fail. Make this change:
+```diff
+-local VENV=$(poetry env list --full-path | cut -d' ' -f1)
++local VENV=$(poetry env list --full-path | grep Activated | cut -d' ' -f1)
+```
