@@ -33,6 +33,8 @@ If you do not add this `export show_virtual_env` line, when you entering a sub-b
 
 `.zshrc`
 ```sh
+setopt PROMPT_SUBST
+
 show_virtual_env() {
   if [[ -n "$VIRTUAL_ENV" && -n "$DIRENV_DIR" ]]; then
     echo "($(basename $VIRTUAL_ENV))"
@@ -40,6 +42,8 @@ show_virtual_env() {
 }
 PS1='$(show_virtual_env)'$PS1
 ```
+
+the `setopt PROMPT_SUBST` turns on substitution of the prompt string. See `man zshell`.
 
 #### Conda
 
