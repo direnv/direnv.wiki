@@ -30,6 +30,12 @@ The below work is based on @Mic92 's work, see https://github.com/direnv/direnv/
 
 ### direnv >= 2.18.2
 
+#### nix-direnv: `use_nix` with garbage collection prevention and evaluation caching
+
+Go to the [repository page](https://github.com/nix-community/nix-direnv) and follow the installation instructions.
+
+Note that this version of `use_nix` includes a link to the shell's derivation in `gcroots` of your user. This prevents the garbage collector from cleaning it up (based on @woffs ' suggestion in [this comment](https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4). It updates that link also only if the derivation was updated so it doesn't slow down the overall environment setup.
+
 #### Using nixify
 
 This solution provides a persistent, and cached shell for improved performance.
@@ -199,29 +205,6 @@ fi
 use_nix -s shell.nix -w .nixpkgs-version.json
 ```
 
-</details>
-
-#### Using a global `use_nix` with garbage collection prevention
-
-The following [use_nix](https://github.com/nix-community/nix-direnv) function is a more conservative alternative which doesn't require an external tool such as `nixify`. You can put this `use_nix` definition in your `~/.direnvrc` and use it as is in every `.envrc` along with a `shell.nix`:
-
-<details>
-
-To get the latest version either do 
-
-```console
-$ git clone https://github.com/nix-community/nix-direnv $HOME/.nix-direnv
-$ echo 'source $HOME/.nix-direnv/direnvrc' >> .direnvrc
-```
-
-or 
-
-```console
-$ curl https://raw.githubusercontent.com/nix-community/nix-direnv/master/direnvrc > $HOME/.nix-direnv.sh
-$ echo 'source $HOME/.nix-direnv.sh' >> .direnvrc
-```
-
-Note that this version of `use_nix` includes a link to the shell's derivation in `gcroots` of your user. This prevents the garbage collector from cleaning it up (based on @woffs ' suggestion in [this comment](https://discourse.nixos.org/t/what-is-the-best-dev-workflow-around-nix-shell/418/4). It updates that link also only if the derivation was updated so it doesn't slow down the overall environment setup.
 </details>
 
 ### direnv < 2.18.2
