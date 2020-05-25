@@ -376,9 +376,3 @@ The `--profile` is used to create a GC root so it doesn't get garbage-collected.
 ## lorri
 
 [lorri](https://github.com/target/lorri/) is builds on direnv to offer a development-oriented replacement for nix-shell. It works similar to the caching solutions above, but moves the logic into a daemon that transparently takes care of caching, channel updates, and garbage collection.
-
-## nix-direnv
-
-Another `use_nix` function maintained by @Mic92.
-
-https://github.com/nix-community/nix-direnv
