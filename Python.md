@@ -49,6 +49,21 @@ the `setopt PROMPT_SUBST` turns on substitution of the prompt string. See `man z
 
 If using Conda instead of virtualenv, replace `$VIRTUAL_ENV` with `$CONDA_DEFAULT_ENV`.
 
+If using pyenv to switch between python/conda you can rewrite `show_virtual_env()` to
+check if pyenv local is a `*conda*`-version.
+```sh
+show_virtual_env() {
+  if [[ $(pyenv local 2>/dev/null) == *"conda"* ]]; then
+     VENV=$CONDA_DEFAULT_ENV
+  else
+     VENV=$VIRTUAL_ENV
+  fi
+  if [[ -n "$VENV" && -n "$DIRENV_DIR" ]]; then
+     echo "($(basename $VENV))"
+  fi
+}
+```
+
 ### Selecting python versions
 
 The `layout python` directive will look for a `python` executable on the path. It's possible to specify another executable if the virtualenv needs to be created with a different one. For example: `layout python ~/.pyenv/versions/2.7.6/bin/python`
