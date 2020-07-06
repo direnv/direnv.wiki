@@ -296,9 +296,8 @@ nixify() {
   if [[ ! -e shell.nix ]] && [[ ! -e default.nix ]]; then
     cat > default.nix <<'EOF'
 with import <nixpkgs> {};
-stdenv.mkDerivation {
-  name = "env";
-  buildInputs = [
+mkShell {
+  nativeBuildInputs = [
     bashInteractive
   ];
 }
@@ -322,9 +321,8 @@ function nixify --description 'Shell function to quickly setup nix + direnv in a
   if test ! -e default.nix
     echo >default.nix "\
 with import <nixpkgs> {};
-stdenv.mkDerivation {
-  name = \"env\";
-  buildInputs = [
+mkShell {
+  nativeBuildInputs = [
     bashInteractive
   ];
 }
