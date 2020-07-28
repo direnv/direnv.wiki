@@ -328,29 +328,18 @@ Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/d
 Similar to layout_python, but uses poetry to build a
 virtualenv from the pyproject.toml located in the same directory.
 
-Note that `poetry env list --full-path` will not list an in-project virtualenv, but `poetry env info -p` will if it is activated.
-
 ```bash
 layout_poetry() {
   if [[ ! -f pyproject.toml ]]; then
-    log_error 'No pyproject.toml found.  Use `poetry new` or `poetry init` to create one first.'
+    log_error 'No pyproject.toml found. Use `poetry new` or `poetry init` to create one first.'
     exit 2
   fi
 
-  local VENV=$(poetry env list --full-path | cut -d' ' -f1)
-  if [[ -z $VENV || ! -d $VENV/bin ]]; then
-    log_error 'No created poetry virtual environment found.  Use `poetry install` to create one first.'
-    exit 2
-  fi
-  VENV=$VENV/bin
-  export VIRTUAL_ENV=$(echo "$VENV" | rev | cut -d'/' -f2- | rev)
+  # create venv if it doesn't exist
+  poetry run true
+
+  export VIRTUAL_ENV=$(poetry env info --path)
   export POETRY_ACTIVE=1
-  PATH_add "$VENV"
+  PATH_add "$VIRTUAL_ENV/bin"
 }
-```
-
-**Note:** If you use multiple poetry virtual environments - as in multiple Python versions-  this will fail. Make this change:
-```diff
--local VENV=$(poetry env list --full-path | cut -d' ' -f1)
-+local VENV=$(poetry env list --full-path | grep Activated | cut -d' ' -f1)
 ```
