@@ -365,9 +365,8 @@ Then add this in the `.envrc`:
 watch_file flake.nix
 watch_file flake.lock
 # load the flake devShell
-eval "$(nix print-dev-env --profile "$(direnv_layout_dir)/flake-profile")"
+eval "$(nix print-dev-env)"
 ```
-The `--profile` is used to create a GC root so it doesn't get garbage-collected.
 
 # Related projects
 
