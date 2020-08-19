@@ -372,4 +372,4 @@ eval "$(nix print-dev-env)"
 
 ## lorri
 
-[lorri](https://github.com/target/lorri/) is builds on direnv to offer a development-oriented replacement for nix-shell. It works similar to the caching solutions above, but moves the logic into a daemon that transparently takes care of caching, channel updates, and garbage collection.
+[lorri](https://github.com/target/lorri/) builds on direnv to offer a development-oriented replacement for nix-shell. It works similar to the caching solutions above, but moves the logic into a daemon that transparently takes care of caching, channel updates, and garbage collection.
