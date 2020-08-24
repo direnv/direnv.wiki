@@ -16,7 +16,7 @@ Nix is a functional package manager. Everything is explained at: http://nixos.or
 # (e.g `use nix -p ocaml`).
 ```
 
-So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in you current shell as maintained by `direnv` instead of a subshell.
+So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
 
 Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
 
