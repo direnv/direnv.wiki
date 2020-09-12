@@ -46,6 +46,15 @@ The latest version of the following `.envrc` can be found [here](https://github.
 $ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
 $ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
 ```
+
+Community note: This approach 
+(having this code in envrc or direnvrc) 
+has some *unconfirmed* issues: 
+
+* Shell hook not executed. Workaround is obviously simple, put the shell hook in .envrc. 
+* Cargo (Rust) fails to download crates. Test: Delete ~/.cargo and try to rebuild a project. There might be SSL errors. Workaround, when adding new crates in `Cargo.toml`, comment the `use_nix` part of `direnvrc`. 
+* * Rust-analyzer combination fails to start. Start once with persistent shell commented out as above, after that it (probably) works until adding a new crate in `Cargo.toml`
+
 <details>
 <summary>Show the code of the .envrc</summary>
 
