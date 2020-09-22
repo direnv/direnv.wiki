@@ -96,3 +96,32 @@ use_chruby()
 ```
 
 With either `use chruby 2.6` or `use chruby --auto`, this will use [postmodern/chruby](https://github.com/postmodern/chruby) installed in the usual places.
+
+## + gem_home for layout
+
+Instead of the default ruby layout you can use [gem-home](https://github.com/postmodern/gem_home) to manage it.
+
+``` bash
+# Usage: layout ruby
+#
+# Sets the GEM_HOME environment variable to ".gem/ruby/RUBY_VERSION".
+#
+# Important: Use it AFTER selecting the ruby version!
+layout_ruby() {
+  source /usr/local/share/gem_home/gem_home.sh
+  gem_home .
+  export BUNDLE_BIN=$(direnv_layout_dir)/bin
+  PATH_add "$BUNDLE_BIN"
+}
+```
+
+To install gem_home do:
+
+``` bash
+version="0.1.0" wget -O gem_home-0.1.0.tar.gz https://github.com/postmodern/gem_home/archive/v$version.tar.gz &&
+  wget https://raw.github.com/postmodern/gem_home/master/pkg/gem_home-$version.tar.gz.asc &&
+  gpg --verify gem_home-$version.tar.gz.asc gem_home-$version.tar.gz &&
+  tar -xzvf gem_home-$version.tar.gz &&
+  cd gem_home-$version/ &&
+  sudo make install
+```
