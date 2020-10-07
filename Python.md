@@ -1,6 +1,7 @@
-## virtualenv
+## venv (stdlib module)
+Python 3.3 and later provide built-in support for virtual environments via the [venv](https://docs.python.org/3/library/venv.html) module in the standard library. This means the `virtualenv` tool is no longer needed.
 
-The default python layout uses virtualenv to sandbox a project's dependencies.
+For direnv [v2.21.0](https://github.com/direnv/direnv/releases/tag/v2.21.0) or later, The default python layout uses venv to sandbox a project's dependencies.
 
 Add this to the `.envrc`:
 
@@ -9,6 +10,63 @@ layout python
 ```
 
 The first time the `.envrc` is loaded it will automatically create the virtualenv under `.direnv/python-$python_version`. The sandbox is also automatically activated whenever direnv loads the `.envrc` file (although the prompt won't change).
+
+### For versions earlier than v2.21.0
+
+For versions earlier than v2.21.0, the default python layout uses virtualenv to sandbox a project's dependencies.
+
+To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
+
+```sh
+realpath() {
+    [[ $1 = /* ]] && echo "$1" || echo "$PWD/${1#./}"
+}
+layout_python-venv() {
+    local python=${1:-python3}
+    [[ $# -gt 0 ]] && shift
+    unset PYTHONHOME
+    if [[ -n $VIRTUAL_ENV ]]; then
+        VIRTUAL_ENV=$(realpath "${VIRTUAL_ENV}")
+    else
+        local python_version
+        python_version=$("$python" -c "import platform; print(platform.python_version())")
+        if [[ -z $python_version ]]; then
+            log_error "Could not detect Python version"
+            return 1
+        fi
+        VIRTUAL_ENV=$PWD/.direnv/python-venv-$python_version
+    fi
+    export VIRTUAL_ENV
+    if [[ ! -d $VIRTUAL_ENV ]]; then
+        log_status "no venv found; creating $VIRTUAL_ENV"
+        "$python" -m venv "$VIRTUAL_ENV"
+    fi
+
+    PATH="${VIRTUAL_ENV}/bin:${PATH}"
+    export PATH
+}
+```
+
+Now you can use it like this in your `.envrc`:
+
+```shell
+layout python-venv
+```
+
+To specify the Python executable to use, use:
+
+```shell
+layout python-venv python3.6
+```
+
+(This works similar to the `layout python ...` that ships with `direnv` itself.)
+
+To use a different directory for the virtualenv, set the `$VIRTUAL_ENV` variable to the desired path, which may be relative:
+
+```shell
+export VIRTUAL_ENV=.venv
+layout python-venv python3.6
+```
 
 ### Restoring the PS1
 
@@ -69,61 +127,6 @@ show_virtual_env() {
 The `layout python` directive will look for a `python` executable on the path. It's possible to specify another executable if the virtualenv needs to be created with a different one. For example: `layout python ~/.pyenv/versions/2.7.6/bin/python`
 
 For python3 there is a shortcut `layout python3`
-
-## venv (stdlib module)
-
-Python 3.3 and later provide built-in support for virtual environments via the [venv](https://docs.python.org/3/library/venv.html) module in the standard library. This means the `virtualenv` tool is no longer needed. To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
-
-```sh
-realpath() {
-    [[ $1 = /* ]] && echo "$1" || echo "$PWD/${1#./}"
-}
-layout_python-venv() {
-    local python=${1:-python3}
-    [[ $# -gt 0 ]] && shift
-    unset PYTHONHOME
-    if [[ -n $VIRTUAL_ENV ]]; then
-        VIRTUAL_ENV=$(realpath "${VIRTUAL_ENV}")
-    else
-        local python_version
-        python_version=$("$python" -c "import platform; print(platform.python_version())")
-        if [[ -z $python_version ]]; then
-            log_error "Could not detect Python version"
-            return 1
-        fi
-        VIRTUAL_ENV=$PWD/.direnv/python-venv-$python_version
-    fi
-    export VIRTUAL_ENV
-    if [[ ! -d $VIRTUAL_ENV ]]; then
-        log_status "no venv found; creating $VIRTUAL_ENV"
-        "$python" -m venv "$VIRTUAL_ENV"
-    fi
-
-    PATH="${VIRTUAL_ENV}/bin:${PATH}"
-    export PATH
-}
-```
-
-Now you can use it like this in your `.envrc`:
-
-```shell
-layout python-venv
-```
-
-To specify the Python executable to use, use:
-
-```shell
-layout python-venv python3.6
-```
-
-(This works similar to the `layout python ...` that ships with `direnv` itself.)
-
-To use a different directory for the virtualenv, set the `$VIRTUAL_ENV` variable to the desired path, which may be relative:
-
-```shell
-export VIRTUAL_ENV=.venv
-layout python-venv python3.6
-```
 
 ## pyenv
 
