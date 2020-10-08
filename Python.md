@@ -15,7 +15,7 @@ The first time the `.envrc` is loaded it will automatically create the virtualen
 
 For versions earlier than v2.21.0, the default python layout uses virtualenv to sandbox a project's dependencies.
 
-To use `venv` to automatically create and activate virtual environments, add this snippet to your `~/.config/direnv/direnvrc`:
+If you want to use `venv` alternative of `virtualenv`, add this snippet to your `~/.config/direnv/direnvrc`:
 
 ```sh
 realpath() {
