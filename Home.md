@@ -20,6 +20,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Haskell]] -
 * [[Node]] -
 * [[Perl]] -
+* [[Php]] - PHPBrew
 * [[Python]] - VirtualEnv and friends
 * [[Ruby]] - RVM, Bundler and friends
 
