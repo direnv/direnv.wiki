@@ -232,7 +232,7 @@ layout activate ${pvenv}-${pyversion}
 
 You can replace your *myproject* above with: `pvenv=$(basename $PWD)` to default to the base name of the current path.  I use a BASH function to drop the contents of this into the .envrc in $CWD so I have less setup/editing files.
 
-Instead of running `layout activate ${pvenv}-${pyversion}` as shown above, you can run `export PYENV_VERSION=${pvenv}-${pyversion}`, which tells pyenv to use the virtualenv via shims. Useful if you want `pyenv` to be aware of the activate virtualenv when you run commands such as `pyenv versions`.
+Instead of running `layout activate ${pvenv}-${pyversion}` as shown above, you can run `export PYENV_VERSION=${pvenv}-${pyversion}`, which tells pyenv to use the virtualenv via shims. Useful if you want `pyenv` to be aware of the active virtualenv when you run commands such as `pyenv versions`.
 
 ## virtualenvwrapper
 
