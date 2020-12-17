@@ -16,4 +16,9 @@ Now you can use it like this in your `.envrc` to autoload a specific PHP version
 ```
 use phpbrew 7.4.12
 ```
-(only tested with bash).
+(Tested with bash and zsh).
+
+When using zsh as your shell, you may receive an error "direnv: PS1 cannot be exported". This is due to phpbrew attempting to modify the PS1 prompt. The solution is to configure phpbrew to [not modify the prompt](https://github.com/phpbrew/phpbrew), by editing the ~/.phpbrew/bashrc file and adding:
+```
+export PHPBREW_SET_PROMPT=0
+```
