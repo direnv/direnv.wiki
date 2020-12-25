@@ -377,6 +377,9 @@ watch_file flake.lock
 eval "$(nix print-dev-env)"
 ```
 
+Note that this does not prevent garbage collection of both flake inputs and packages referenced in the environment.
+[nix-direnv](https://github.com/nix-community/nix-direnv) provides `use flake` implementation that supports this feature.
+
 # Related projects
 
 ## lorri
