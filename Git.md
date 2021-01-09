@@ -23,7 +23,7 @@ cat <<EXCL >> ~/.gitignore_global
 EXCL
 ```
 
-It is a matter of preference, but some choose to commit a project's .envrc file.
+It is a matter of preference, but some choose to commit a portion of a project's direnv configuration.
 
 ## Bonus Tip
 
