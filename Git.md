@@ -2,10 +2,8 @@ The [on_git_branch](https://direnv.net/man/direnv-stdlib.1.html#codeongitbranch-
 
 ```bash
 if on_git_branch; then
-  echo
-  && git status --short --branch
-  && echo
-  && git fetch --verbose
+  echo && git status --short --branch &&
+  echo && git fetch --verbose
 fi
 ```
 
