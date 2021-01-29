@@ -35,4 +35,8 @@ Ideally, it would automatically check the Brewfile and Brewfile.lock.json and in
 
 `direnv_load` depends on having some environment variable set and forwarded to the `direnv dump` command.
 
+Ideally `brew bundle exec` would have a mode that only *appends* to the environment.
+
 Repro: `DIREN_DUMP_PATH=/foo/bar brew bundle exec -- bash -c 'env | grep DIRENV'` returns nothing.
+
+We can work around this by selectively forwarding specific env vars like PATH.
