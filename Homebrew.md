@@ -1,5 +1,7 @@
 **Status: not working**
 
+Please contact @zimbatm if you want to contribute to this.
+
 In theory, it's possible to combine direnv and [Homebrew](https://brew.sh) to bring project-specific dependencies into the environment.
 
 It's not as precise as using Nix or Guix and old versions might get removed. Need more experience to know how viable the solution is.
