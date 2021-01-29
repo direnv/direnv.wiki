@@ -1,30 +1,36 @@
-It's possible to combine direnv and [Homebrew](https://brew.sh) to bring project-specific dependencies into the environment.
+**Status: not working**
+
+In theory, it's possible to combine direnv and [Homebrew](https://brew.sh) to bring project-specific dependencies into the environment.
 
 It's not as precise as using Nix or Guix and old versions might get removed. Need more experience to know how viable the solution is.
 
 ## Basic idea
 
-Each project root would get a `Brewfile` which describes the project dependencies, and an `.envrc` that loads those dependencies into context.
+Homebrew has a concept of "keg", where each specific version of the software is installed into their own prefix. Eg: `/usr/local/Cellar/postgresql@11/11.10/`
 
-It's possible to run `brew bundle exec -- <command> <..args>` but that adds a lot to each command.
+So, in principle, it should be possible to pull all those dependencies and construct our own PATH from those. Which would allow to precisely pin all of the versions being used in a project.
 
-## Bootstrap
+Homebrew also has a concept of "Brewfile" which is a file that describes a set of dependencies. It even has a "Brewfile.lock.json". So, again in principle, this could be used to describe all the dependencies for a project.
 
-Install all of the project dependencies using Homebrew.
+Then finally it has a `brew bundle exec -- <command> [...<args>]` command that can be used to execute things in the context of the bundle.
 
-Generate a `Brewfile` at the top of the repo using `brew bundle dump`. Remove all of the unnecessary stuff.
-
-Create an `.envrc` file with the following content:
-
-FIXME: this doesn't work right now. I think that Homebrew "cleans" some of the environment.
+An `.envrc` could then look something like that:
 ```sh
 direnv_load brew bundle exec -- direnv dump
 ```
 
-## TODO
+## Current problems
 
-`brew bundle exec` doesn't seem to install anything if the dependencies have changed.
+### `brew bundle` is missing a "--keg-only" option.
 
-How to `brew bundle install` without linking the casks? 
+Currently, `brew bundle` installs all of the dependencies and links them into "/usr/local". That's not what we want. The project dependencies should not influence the system installation.
 
+### `brew bundle exec` doesn't install anything
 
+Ideally, it would automatically check the Brewfile and Brewfile.lock.json and install the missing dependencies. That's not a big problem as we can always invoke `brew bundle` first.
+
+### `brew bundle exec` cleans the environment
+
+`direnv_load` depends on having some environment variable set and forwarded to the `direnv dump` command.
+
+Repro: `DIREN_DUMP_PATH=/foo/bar brew bundle exec -- bash -c 'env | grep DIRENV'` returns nothing.
