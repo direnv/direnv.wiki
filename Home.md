@@ -41,6 +41,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[ZeroInstall]]
 * [[Nix]]
 * [[GNU Guix]]
+* [[Homebrew]]
 
 # Projects using direnv
 
