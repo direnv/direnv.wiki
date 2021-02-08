@@ -129,6 +129,28 @@ use_nvm()
 
 This is used the same way as above (`use nvm 10.15.3`) or with auto-discovery (`use nvm --auto`).
 
+### Using auto-installing nvm
+
+Here's yet another approach to using nvm (inspired by https://github.com/steve-ross/direnv-helpers).
+
+Add this to ~/.direnvrc:
+
+```bash
+use_nvm() {
+  watch_file .nvmrc
+  local NVM_PATH="$HOME/.nvm/nvm.sh"
+  if ! [ -f "$NVM_PATH" ]; then
+    echo "Installing NVM" >&2
+    curl -o- https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash
+  fi
+  . "${NVM_PATH}"
+  nvm install
+  layout node
+}
+```
+
+Now in any directory, put a Node version number like `v14.15.4` in `.nvmrc` and put `use nvm` in `.envrc`. This will automatically install nvm in your home directory if it isn't already installed, and will automatically install whatever Node version is mentioned in `.nvmrc` as well. In addition, it will reload whenever you edit `.nvmrc`.
+
 ### source
 
 [stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
