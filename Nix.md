@@ -103,25 +103,32 @@ Some troubleshooting guidance:
 * You will find that shell hooks are not executed.  The workaround is to just call `shellHook` in your `.envrc` file. 
 * Rust's `cargo` may fail to download crates due to SSL errors. A workaround is to comment the `use_nix` part of `direnvrc` when adding new crates in `Cargo.toml`.
 
-## Using a per-project custom profile
+## Using a per-project Nix profile
 
-Alternatively, you could use this is a small recipe that adds per-project custom profiles.
+Nix profiles are managed by Nix's `nix-env` tool.  The profile is a directory that Nix installs programs into.  It has the typical structure of Unix systems following the Filesystem Hierarchy Standard (programs in `$NIX_PROFILE/bin`, etc).  We can set up environment variables like `NIX_PROFILE` so that tools like `nix-env` installs programs to a project-local `.direnv/nix` directory (instead of the default profile `~/.nix-profile`).  We can then use Direnv's `load_prefex` function to find everything installed to this project-local profile.
+
+To support this, put the following code in `~/.config/direnv/lib`:
 
 <details>
-<summary>Add this in your ~/.direnvrc</summary>
+<summary>~/.config/direnv/lib/nix-profile.sh</summary>
 
 ```sh
-use_nix() {
+use_nix_profile() {
   source "$HOME/.nix-profile/etc/profile.d/nix.sh"
   export NIX_PATH=/nix/var/nix/profiles/per-user/$USER/channels
-  export NIX_PROFILE=$PWD/.direnv/nix
-  load_prefix "$PWD/.direnv/nix"
+  export NIX_PROFILE="$(direnv_layout_dir)/nix"
+  load_prefix "$NIX_PROFILE"
 }
 ```
-
-Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under that profile (but global dependencies are still accessible on the PATH). Note that environmental variables suited for development such as `$NIX_BINTOOLS`, $NIX_LDFLAGS` `$NIX_CFLAGS_COMPILE` etc. (used by NixOS' C compiler's wrapper) are not set in this method.
-
 </details>
+
+Your `.envrc` file will have the following single line:
+
+```sh
+use nix_profile
+```
+
+Then whenever `nix-env -i` is invoked from within the project, all the dependencies are installed only under project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `$NIX_BINTOOLS`, $NIX_LDFLAGS` `$NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set in this method.
 
 ## Shell function to quickly setup nix + direnv in a new project
 
