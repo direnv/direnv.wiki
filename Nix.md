@@ -147,7 +147,7 @@ From within the Direnv environment, whenever `nix-env --install` is invoked, all
 
 ## Hand-rolled Nix-shell integration
 
-Before there were stand-alone projects, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
+Before third-party projects had matured, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
 
 <details>
 <summary>Example ~/.config/direnv/lib/nix-shell.sh</summary>
