@@ -72,6 +72,14 @@ Then follow the typical process of calling `direnv allow`, and you should experi
 Note, because Nix is generally managing our environment comprehensively, it knows about all the environment variables needed by a project for different programming languages.  Consequently, you shouldn't need an `layout` calls in your `.envrc` files.
 So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
 
+## Lorri
+
+Please see the [README file for the Lorri source code](https://github.com/target/lorri/), which has the best documentation for installation and getting started.
+
+## Lorelei
+
+Please see the [README file for the Lorelei source code](https://github.com/shajra/direnv-nix-lorelei/), which has the best documentation for installation and getting started.
+
 ## Persistent shell for speeding things up
 
 The below work is based on @Mic92 's work, see https://github.com/direnv/direnv/issues/238
