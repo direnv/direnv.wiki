@@ -1,4 +1,63 @@
-Those who have installed and are using the [Nix package manager](http://nixos.org/nix/) often use it's command-line tool `nix-shell` to enter into a _Nix shell_, which is just a Bash session with environment variables set up for a project.  We can configure Direnv to load environment variables from a Nix shell.
+Those who have installed and are using the [Nix package manager](http://nixos.org/nix/) often use its command-line tool `nix-shell` to enter into a _Nix shell_, which is just a Bash session with environment variables set up for a project.  We can configure Direnv to load environment variables from the Nix shell for a project.
+
+Consider reading some of the [official Nix documentation](https://nixos.org/learn.html) if you're new to Nix and the benefits of using it.  That will help you understand the rest of this wiki page better.
+
+# Summary of options
+
+It would be nice if there was only one recommended option for integrating Direnv with Nix.  Instead we have a lot of options do a lot of the same things, but each slightly different.
+
+## Some factors to consider
+
+Direnv's standard library comes with limited support for Nix integration.  The provided `use_nix` function can build a Direnv environment from a Nix shell, but there's a few problems we encounter when using this basic support:
+
+* The evaluation needed to set up environment variables with Nix can sometimes be inconveniently slow.
+* Nix might garbage collect a package that is needed by one of your Direnv environments.
+* An experimental feature called [_Nix Flakes_](https://nixos.wiki/wiki/Flakes) isn't supported by the standard library.
+
+To solve the first problem, we can cache the calculated Direnv environment in a file, generally in the `.direnv` folder.  Then when we enter the directory, we can load these cached variables to avoid a pause for Nix evaluation.  There's a couple of ways to invalidate this cache when watched files change:
+
+* We can notice when the modification time of the file is newer than that of the cache.
+* We can additionally cache hashes of watched files' content, and invalidate the cache when watched files have new content.
+
+These approaches have different ergonomics, particularly if the calculation of environment variables draws from any more than your watched files.  It can be easier to touch a watched file to invalidate a cache than make a whitespace change.
+
+Figuring out which files to watch is generally done explicitly by the user.  But there is an an approach to auto-detect files to watch when evaluating the environment for a Nix shell.
+
+Nix provides a special directory, `/nix/var/nix/gcroots` for putting symlinks to packages we want to prevent Nix from garbage collecting.  Different projects take different approaches to building these symlinks, and some are more error-prone in corner cases than others.
+
+We may also want to prevent garbage collection for the packages referenced by a number of older caches as well.  This way, we may prevent Nix from rebuilding packages if we make a cache-invalidating change, run a Nix garbage collection, and then revert our change.
+
+Finally, one project [Lorri](https://github.com/target/lorri/) runs a daemon as service to keep track of all your Nix projects and calculate Direnv environments in the background.  This can help avoid a pause in evaluation when you enter a Direnv environment, but is an extra level of complexity.
+
+## The projects to chose from
+
+* [the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code)
+* [Lorri](https://github.com/target/lorri/)
+* [Lorelei](https://github.com/shajra/direnv-nix-lorelei)
+* [Nix-direnv](https://github.com/nix-community/nix-direnv)
+* [Nixify](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc)
+
+Below is a table to highlight differences bases on the features discussed above.
+
+| Feature                                | Standard Library | Lorri | Lorelei | Nix-direnv | Nixify |
+| -------------------------------------- | -----------------| ----- | ------- | ---------- | ------ |
+| Caches environments                    | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Prevents Nix GC                        | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Saves last previous caches             | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Can autodetect files to watch          | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Invalidates cache by modification time | ❌ | ❌ | ✅ | ✅ | ❌ |
+| Invalidates cache by content change    | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Supports Nix Flakes                    | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Avoids naming conflict with `use_nix`  | NA | ✅ | ✅ | ❌ | ❌ |
+| Background process pre-calculating     | ❌ | ✅ | ❌ | ❌ | ❌ |
+
+Note, that many of these extensions can be used concurrently.  Nix-direnv and Nixify both overwrite the name `use_nix`, so they can't be installed concurrently.  However, that doesn't stop you from using Nix-direnv for it's `use_flake` function and Lorelei for its `use_nix_gcrooted` function, for example.
+
+Not captured in the table above are subtle differences in methodology.  Transforming Nix environment into Direnv environment such that Nix GC roots can be managed is definitely done differently by each project.  Lorri's approach seems to be the most robust, a hack that seems to work correctly.  Lorelei links to code in Lorri's codebase as a library to benefit from this approach without dual maintaining its implementation.  To understand the state of things, take a look at each project's issue trackers to see if there's any known problems with managing GC roots.
+
+# Quickstart Guides
+
+Following the links to each respective project should get you to each project's official documentation for installation and/or a tutorial for usage.  What follows below is supplemental guidance.
 
 ## Stdlib
 
@@ -379,9 +438,3 @@ eval "$(nix print-dev-env)"
 
 Note that this does not prevent garbage collection of both flake inputs and packages referenced in the environment.
 [nix-direnv](https://github.com/nix-community/nix-direnv) provides `use flake` implementation that supports this feature.
-
-# Related projects
-
-## lorri
-
-[lorri](https://github.com/target/lorri/) builds on direnv to offer a development-oriented replacement for nix-shell. It works similar to the caching solutions above, but moves the logic into a daemon that transparently takes care of caching, channel updates, and garbage collection.
