@@ -175,45 +175,7 @@ end
 ```
 </details>
 
-## Nix Flakes
-
-This is an alternate approach that is possible with the nix "flakes" branch, which is available as `nixpkgs.nixFlakes`. The main reason why this approach is desirable is that flakes actually cache the evaluation and thus loads faster than the `nix-shell` approach, and the implementation is also simpler.
-
-First, add a `flake.nix` file, make sure to `git add flake.nix`:
-```nix
-{
-  description = "Flake description";
-  edition = 201909;
-  outputs = { self, nixpkgs }: {
-    # setup the devShell for x86_64-linux.
-    devShell.x86_64-linux =
-      with nixpkgs.legacyPackages.x86_64-linux;
-      mkShell {
-        buildInputs = [
-          # add your dependencies here
-        ];
-
-        shellHook = ''
-          # add extension
-        '';
-      };
-  };
-}
-```
-
-Then add this in the `.envrc`:
-```sh
-# reload when these files change
-watch_file flake.nix
-watch_file flake.lock
-# load the flake devShell
-eval "$(nix print-dev-env)"
-```
-
-Note that this does not prevent garbage collection of both flake inputs and packages referenced in the environment.
-[nix-direnv](https://github.com/nix-community/nix-direnv) provides `use flake` implementation that supports this feature.
-
-## Hand-rolled Direnv/Nix integration
+## Hand-rolled Nix-shell integration
 
 Before there were stand-alone projects, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
 
@@ -260,3 +222,50 @@ use_nix_shell() {
 </details>
 
 This code can seem very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
+
+## Hand-rolled Nix flakes integration
+
+[Nix-direnv](https://github.com/nix-community/nix-direnv) is putting a good amount of effort into [Nix flakes](https://nixos.wiki/wiki/Flakes) support (it it currently the only third-party maintained project with support for flakes).
+
+In this section, we'll show how you can support flakes yourself with some streamlined code.  Note that this approach won't protect Nix from garbage collecting packages referenced by our Direnv environments.  If you want that feature, you should using Nix-direnv instead.
+
+Flakes are an experimental feature for Nix, not yet officially released, and available as a special package `nixpkgs.nixFlakes` as a drop-in replacement for `nixpkgs.nix` (the normal package we use to install Nix).  A compelling benefit of flakes are that they implicitly cache the evaluation, and thus load faster than `nix-shell`.  This means we don't have to worry about caching in our Direnv/Nix integrations when using flakes.
+
+If you have a project, you add support for flakes to it with a `flake.nix` file.
+
+<details>
+<summary>Example project-level flake.nix file</summary>
+
+```nix
+{
+  description = "Flake description";
+  edition = 201909;
+  outputs = { self, nixpkgs }: {
+    # setup the devShell for x86_64-linux.
+    devShell.x86_64-linux =
+      with nixpkgs.legacyPackages.x86_64-linux;
+      mkShell {
+        buildInputs = [
+          # add your dependencies here
+        ];
+
+        shellHook = ''
+          # add extension
+        '';
+      };
+  };
+}
+```
+</details>
+
+Once our project supports flakes, we can integrate Direnv with the project easily with the following `.envrc` file:
+
+```sh
+# reload when these files change
+watch_file flake.nix
+watch_file flake.lock
+# load the flake devShell
+eval "$(nix print-dev-env)"
+```
+
+However, as mentioned the trade-off for this simplicity is the lack of protection from a Nix garbage collection (which Nix-direnv provides).
