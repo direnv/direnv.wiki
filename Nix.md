@@ -29,7 +29,9 @@ We may also want to prevent garbage collection for the packages referenced by a 
 
 Finally, one project [Lorri](https://github.com/target/lorri/) runs a daemon as service to keep track of all your Nix projects and calculate Direnv environments in the background.  This can help avoid a pause in evaluation when you enter a Direnv environment, but is an extra level of complexity.
 
-## The projects to chose from
+## Some projects to chose from
+
+Over the years, there's been a lot of parallel efforts to implement Nix integration for Direnv.  Using one of these approaches could save you time investing in your own effort.
 
 * [the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code)
 * [Lorri](https://github.com/target/lorri/)
