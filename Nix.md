@@ -86,12 +86,15 @@ Please see the [README file for the Nix-direnv source code](https://github.com/n
 
 ## Nixify
 
-The latest version of Nixify's `.envrc` can be found [here](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc). You can also use `nixify` to generate a fully functional Nix environment.
+Nixify was written to create projects from scratch.  You can also use `nixify` to generate a fully functional Nix environment.  If you have a directory that doesn't have a `default.nix`, `shell.nix`, or `.envrc` file, you can set up that directory as a Nix project configured for Direnv with the following:
 
 ```sh
-$ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
-$ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
+nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
+nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
+direnv allow
 ```
+
+This will copy some template code into your project.  Your `.envrc` will be a copy of [Nixify's maintained template for `.envrc`](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc).  This means that your projects will have a somewhat busy `.envrc` file.  You have the option of moving all the functions of this code code into your `~/.config/direnv/lib/nix.sh` so you can use it as a library.  If you do so, be careful not to to accidentally to also copy the `use_nix` invocation at the bottom.  That `use_nix` call will then be what you'll have left in your project's `.envrc` file.
 
 Some troubleshooting guidance:
 
