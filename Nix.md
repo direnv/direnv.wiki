@@ -86,7 +86,7 @@ Please see the [README file for the Nix-direnv source code](https://github.com/n
 
 ## Nixify
 
-Nixify was written to create projects from scratch.  You can also use `nixify` to generate a fully functional Nix environment.  If you have a directory that doesn't have a `default.nix`, `shell.nix`, or `.envrc` file, you can set up that directory as a Nix project configured for Direnv with the following:
+Nixify was designed to create projects from scratch via a project scaffold.  If you have a directory that doesn't have a `default.nix`, `shell.nix`, or `.envrc` file, you can set up that directory as a Nix project configured for Direnv with the following:
 
 ```sh
 nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
@@ -101,25 +101,18 @@ Some troubleshooting guidance:
 * You will find that shell hooks are not executed.  The workaround is to just call `shellHook` in your `.envrc` file. 
 * Rust's `cargo` may fail to download crates due to SSL errors. A workaround is to comment the `use_nix` part of `direnvrc` when adding new crates in `Cargo.toml`.
 
-### direnv < 2.18.2
+## Hand-rolled Direnv/Nix integration
 
-Based on https://gist.github.com/aherrmann/51b56283f9ed5853747908fbab907316
-
-One issue with `use_nix` is that if the channel gets updated or the user runs the nix GC, the shell has to be re-built upon entry. This might not always be desirable.
-
-This approach builds the shell on first entry and only re-builds it if the shell.nix file has changed (based on mtime). And because the build results are added as GC roots, they don't get garbage-collected.
+Before there were stand-alone projects, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
 
 <details>
-<summary>Show the code of the .envrc</summary>
+<summary>Example ~/.config/direnv/lib/nix-shell.sh</summary>
 
 ```bash
 # Usage: use nix_shell
 #
-# Works like use_nix, except that it's only rebuilt if the shell.nix or default.nix file changes.
-# This avoids scenarios where the nix-channel is being updated and all the projects now need to be re-built.
-#
 # To force the reload the derivation, run `touch shell.nix`
-use_nix() {
+use_nix_shell() {
   local shellfile=shell.nix
   local wd=$PWD/.direnv/nix
   local drvfile=$wd/shell.drv
@@ -141,7 +134,7 @@ use_nix() {
 
   if [[ ! -f $drvfile ]]; then
     mkdir -p "$wd"
-    # instanciate the drv like it was in a nix-shell
+    # instantiate the derivation like it was in a nix-shell
     IN_NIX_SHELL=1 nix-instantiate \
       --show-trace \
       --add-root "$drvfile" --indirect \
@@ -152,8 +145,9 @@ use_nix() {
   watch_file "$shellfile"
 }
 ```
-
 </details>
+
+This code can see very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
 
 ## Using a per-project custom profile
 
