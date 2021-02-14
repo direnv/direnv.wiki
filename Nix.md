@@ -147,7 +147,7 @@ use_nix_shell() {
 ```
 </details>
 
-This code can see very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
+This code can seem very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
 
 ## Using a per-project custom profile
 
