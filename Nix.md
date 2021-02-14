@@ -11,7 +11,7 @@ It would be nice if there was only one recommended option for integrating Direnv
 Direnv's standard library comes with limited support for Nix integration.  The provided `use_nix` function can build a Direnv environment from a Nix shell, but there's a few problems we encounter when using this basic support:
 
 * The evaluation needed to set up environment variables with Nix can sometimes be inconveniently slow.
-* Nix might garbage collect a package that is needed by one of your Direnv environments.
+* Nix might garbage collect a package that is needed by one of our Direnv environments.
 * An experimental feature called [_Nix Flakes_](https://nixos.wiki/wiki/Flakes) isn't supported by the standard library.
 
 To solve the first problem, we can cache the calculated Direnv environment in a file, generally in the `.direnv` folder.  Then when we enter the directory, we can load these cached variables to avoid a pause for Nix evaluation.  There's a couple of ways to invalidate this cache when watched files change:
