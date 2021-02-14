@@ -91,19 +91,19 @@ Then follow the typical process of calling `direnv allow`, and you should experi
 Note, because Nix is generally managing our environment comprehensively, it knows about all the environment variables needed by a project for different programming languages.  Consequently, you shouldn't need an `layout` calls in your `.envrc` files.
 So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
 
-## Direnv/Nix integration with Lorri
+## Nix shell integration with Lorri
 
 Please see the [README file for the Lorri source code](https://github.com/target/lorri/), which has the best documentation for installation and getting started.
 
-## Direnv/Nix integration with Lorelei
+## Nix shell integration with Lorelei
 
 Please see the [README file for the Lorelei source code](https://github.com/shajra/direnv-nix-lorelei/), which has the best documentation for installation and getting started.
 
-## Direnv/Nix integration with Nix-direnv
+## Nix shell or flakes integration with Nix-direnv
 
 Please see the [README file for the Nix-direnv source code](https://github.com/nix-community/nix-direnv), which has the best documentation for installation and getting started.
 
-## Direnv/Nix integration with Nixify
+## Nix shell integration with Nixify
 
 Nixify was designed to create projects from scratch via a project scaffold.  If you have a directory that doesn't have a `default.nix`, `shell.nix`, or `.envrc` file, you can set up that directory as a Nix project configured for Direnv with the following:
 
@@ -145,7 +145,7 @@ use nix_profile
 
 From within the Direnv environment, whenever `nix-env --install` is invoked, all the dependencies are installed only under project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `NIX_BINTOOLS`, `NIX_LDFLAGS` `NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set in this method.
 
-## Hand-rolled Nix-shell integration
+## Hand-rolled Nix shell integration
 
 Before third-party projects had matured, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
 
