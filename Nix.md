@@ -86,22 +86,17 @@ Please see the [README file for the Nix-direnv source code](https://github.com/n
 
 ## Nixify
 
-This solution provides a persistent, and cached shell for improved performance.
-
-The latest version of the following `.envrc` can be found [here](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc). You can also use `nixify` to generate a fully functional Nix environment.
+The latest version of Nixify's `.envrc` can be found [here](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc). You can also use `nixify` to generate a fully functional Nix environment.
 
 ```sh
 $ nix-env -f https://github.com/kalbasit/nur-packages/archive/master.tar.gz -iA nixify
 $ nixify .    # this should give you a shell.nix, .envrc and a .nixpkgs-version.json
 ```
 
-Community note: This approach 
-(having this code in envrc or direnvrc) 
-has some *unconfirmed* issues: 
+Some troubleshooting guidance:
 
-* Shell hook not executed. Workaround is obviously simple, put the shell hook in .envrc. 
-* Cargo (Rust) fails to download crates. Test: Delete ~/.cargo and try to rebuild a project. There might be SSL errors. Workaround, when adding new crates in `Cargo.toml`, comment the `use_nix` part of `direnvrc`. 
-* * Rust-analyzer combination fails to start. Start once with persistent shell commented out as above, after that it (probably) works until adding a new crate in `Cargo.toml`
+* You will find that shell hooks are not executed.  The workaround is to just call `shellHook` in your `.envrc` file. 
+* Rust's `cargo` may fail to download crates due to SSL errors. A workaround is to comment the `use_nix` part of `direnvrc` when adding new crates in `Cargo.toml`.
 
 ### direnv < 2.18.2
 
@@ -266,3 +261,4 @@ eval "$(nix print-dev-env)"
 
 Note that this does not prevent garbage collection of both flake inputs and packages referenced in the environment.
 [nix-direnv](https://github.com/nix-community/nix-direnv) provides `use flake` implementation that supports this feature.
+
