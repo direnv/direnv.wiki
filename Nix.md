@@ -59,7 +59,7 @@ Not captured in the table above are subtle differences in methodology.  Transfor
 
 # Quickstart Guides
 
-Following the links to each respective project should get you to each project's official documentation for installation and/or a tutorial for usage.  What follows below is supplemental guidance.
+Following the links to each third-party project should get you to each project's official documentation for installation and/or a tutorial for usage.  What follows below is supplemental guidance.
 
 ## Setting up a project to use Nix
 
