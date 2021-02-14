@@ -61,27 +61,16 @@ Following the links to each respective project should get you to each project's 
 
 ## Stdlib
 
-<details>
-<summary>Direnv now supports nix as part of its stdlib</summary>
-
-[man stdlib](http://direnv.net/#man/direnv-stdlib.1)
+As discussed in the [manpage for the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code), if you have a project with either a `default.nix` or `shell.nix` file ready to be called with a simple `nix-shell` invocation, all you need to do is create a `.envrc` file with the following simple entry:
 
 ```sh
-# Usage: use_nix [...]
-#
-# Load environment variables from `nix-shell`.
-# If you have a `default.nix` or `shell.nix` these will be
-# used by default, but you can also specify packages directly
-# (e.g `use nix -p ocaml`).
+use nix
 ```
 
+Then follow the typical process of calling `direnv allow`, and you should experience a pause as your Direnv environment is evaluated.  Then, when you edit your `shell.nix` or `default.nix` files, this environment should be recomputed (they are set up as watched files).
+
+Note, because Nix is generally managing our environment comprehensively, it knows about all the environment variables needed by a project for different programming languages.  Consequently, you shouldn't need an `layout` calls in your `.envrc` files.
 So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
-
-Also, if you edit `shell.nix` or `default.nix`, the environment will be re-evaluated automatically.
-
-Given that Nix can set up your environment to the point of arranging binaries etc, you should be able to supplant all the `layout` calls with this, if you were so inclined.
-
-</details>
 
 ## Persistent shell for speeding things up
 
