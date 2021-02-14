@@ -78,7 +78,7 @@ mkShell {
 }
 ```
 
-## Direnv/Nix integration with the Direnv standard library
+## Nix shell integration with the Direnv standard library
 
 As discussed in the [manpage for the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code), if you have a project with either a `default.nix` or `shell.nix` file ready to be called with a simple `nix-shell` invocation, all you need to do is create a `.envrc` file with the following simple entry:
 
