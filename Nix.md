@@ -1,4 +1,4 @@
-Nix is a functional package manager. Everything is explained at: http://nixos.org/nix/
+Those who have installed and are using the [Nix package manager](http://nixos.org/nix/) often use it's command-line tool `nix-shell` to enter into a _Nix shell_, which is just a Bash session with environment variables set up for a project.  We can configure Direnv to load environment variables from a Nix shell.
 
 ## Stdlib
 
