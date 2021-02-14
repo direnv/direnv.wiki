@@ -122,7 +122,9 @@ Some troubleshooting guidance:
 
 ## Using a per-project Nix profile
 
-Nix profiles are managed by Nix's `nix-env` tool.  The profile is a directory that Nix installs programs into.  It has the typical structure of Unix systems following the Filesystem Hierarchy Standard (programs in `$NIX_PROFILE/bin`, etc).  We can set up environment variables like `NIX_PROFILE` so that tools like `nix-env` installs programs to a project-local `.direnv/nix` directory (instead of the default profile `~/.nix-profile`).  We can then use Direnv's `load_prefex` function to find everything installed to this project-local profile.
+Rather than have an environment statically specified by a `shell.nix` or `default.nix` file (which is typically what we do with the standard library's `use_nix` and all its third-party replacements), we can dynamically maintain a set of installed programs local to our Direnv environment.
+
+A _Nix profile_ is a directory that Nix installs programs into using Nix's `nix-env` tool.  The profile has the typical structure of Unix systems following the Filesystem Hierarchy Standard (executable files in `$NIX_PROFILE/bin`, etc).  We can set up environment variables like `NIX_PROFILE` in our Direnv environment so that `nix-env` installs packages to a project-local `.direnv/nix` profile (instead of the default `~/.nix-profile`).  We can then use Direnv's `load_prefex` function to find everything installed to this project-local profile.
 
 To support this, put the following code in `~/.config/direnv/lib/nix-profile.sh`:
 
@@ -141,7 +143,7 @@ Your project's `.envrc` file will have the following single line:
 use nix_profile
 ```
 
-From within the Direnv environment, whenever `nix-env -i` is invoked, all the dependencies are installed only under project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `$NIX_BINTOOLS`, $NIX_LDFLAGS` `$NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set in this method.
+From within the Direnv environment, whenever `nix-env --install` is invoked, all the dependencies are installed only under project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `NIX_BINTOOLS`, `NIX_LDFLAGS` `NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set in this method.
 
 ## Hand-rolled Nix-shell integration
 
