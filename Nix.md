@@ -103,54 +103,6 @@ Some troubleshooting guidance:
 * You will find that shell hooks are not executed.  The workaround is to just call `shellHook` in your `.envrc` file. 
 * Rust's `cargo` may fail to download crates due to SSL errors. A workaround is to comment the `use_nix` part of `direnvrc` when adding new crates in `Cargo.toml`.
 
-## Hand-rolled Direnv/Nix integration
-
-Before there were stand-alone projects, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
-
-<details>
-<summary>Example ~/.config/direnv/lib/nix-shell.sh</summary>
-
-```bash
-# Usage: use nix_shell
-#
-# To force the reload the derivation, run `touch shell.nix`
-use_nix_shell() {
-  local shellfile=shell.nix
-  local wd=$PWD/.direnv/nix
-  local drvfile=$wd/shell.drv
-  local outfile=$ws/result
-
-  # same heuristic as nix-shell
-  if [[ ! -f $shellfile ]]; then
-    shellfile=default.nix
-  fi
-
-  if [[ ! -f $shellfile ]]; then
-    fail "use nix_shell: shell.nix or default.nix not found in the folder"
-  fi
-
-  if [[ -f $drvfile && $(stat -c %Y "$shellfile") -gt $(stat -c %Y "$drvfile") ]]; then
-    log_status "use nix_shell: removing stale drv"
-    rm "$drvfile"
-  fi
-
-  if [[ ! -f $drvfile ]]; then
-    mkdir -p "$wd"
-    # instantiate the derivation like it was in a nix-shell
-    IN_NIX_SHELL=1 nix-instantiate \
-      --show-trace \
-      --add-root "$drvfile" --indirect \
-      "$shellfile" >/dev/null
-  fi
-
-  direnv_load nix-shell "$drvfile" --run "$(join_args "$direnv" dump)"
-  watch_file "$shellfile"
-}
-```
-</details>
-
-This code can seem very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
-
 ## Using a per-project custom profile
 
 Alternatively, you could use this is a small recipe that adds per-project custom profiles.
@@ -261,3 +213,50 @@ eval "$(nix print-dev-env)"
 Note that this does not prevent garbage collection of both flake inputs and packages referenced in the environment.
 [nix-direnv](https://github.com/nix-community/nix-direnv) provides `use flake` implementation that supports this feature.
 
+## Hand-rolled Direnv/Nix integration
+
+Before there were stand-alone projects, people were just copying and pasting snippets of shell functions into their `~/.config/direnv` configuration as well as their project's `.envrc` files.  Here's one example.
+
+<details>
+<summary>Example ~/.config/direnv/lib/nix-shell.sh</summary>
+
+```bash
+# Usage: use nix_shell
+#
+# To force the reload the derivation, run `touch shell.nix`
+use_nix_shell() {
+  local shellfile=shell.nix
+  local wd=$PWD/.direnv/nix
+  local drvfile=$wd/shell.drv
+  local outfile=$ws/result
+
+  # same heuristic as nix-shell
+  if [[ ! -f $shellfile ]]; then
+    shellfile=default.nix
+  fi
+
+  if [[ ! -f $shellfile ]]; then
+    fail "use nix_shell: shell.nix or default.nix not found in the folder"
+  fi
+
+  if [[ -f $drvfile && $(stat -c %Y "$shellfile") -gt $(stat -c %Y "$drvfile") ]]; then
+    log_status "use nix_shell: removing stale drv"
+    rm "$drvfile"
+  fi
+
+  if [[ ! -f $drvfile ]]; then
+    mkdir -p "$wd"
+    # instantiate the derivation like it was in a nix-shell
+    IN_NIX_SHELL=1 nix-instantiate \
+      --show-trace \
+      --add-root "$drvfile" --indirect \
+      "$shellfile" >/dev/null
+  fi
+
+  direnv_load nix-shell "$drvfile" --run "$(join_args "$direnv" dump)"
+  watch_file "$shellfile"
+}
+```
+</details>
+
+This code can seem very small and easy to maintain.  But be aware that these solutions often have limitations.  As you address these limitations, you very well can end up writing code similar to what's already in Lorri/Lorelei, Nix-direnv, or Nixify.
