@@ -1,4 +1,4 @@
-Those who have installed and are using the [Nix package manager](http://nixos.org/nix/) often use its command-line tool `nix-shell` to enter into a _Nix shell_, which is just a Bash session with environment variables set up for a project.  We can configure Direnv to load environment variables from the Nix shell for a project.
+Those who have installed and are using the [Nix package manager](http://nixos.org/nix/) often use its command-line tool `nix-shell` to enter into a _Nix shell_, which is just a Bash session with environment variables set up for a project.  We can configure Direnv to load environment variables from the Nix shell for a project.  Nix has support for lots of different programming languages, so once we get Direnv integrated with Nix, we can do all of our language-specific configuration with Nix, and our `.envrc` can be short and simple.
 
 Consider reading some of the [official Nix documentation](https://nixos.org/learn.html) if you're new to Nix and the benefits of using it.  That will help you understand the rest of this wiki page better.
 
