@@ -78,7 +78,7 @@ mkShell {
 }
 ```
 
-## Stdlib
+## Direnv/Nix integration with the Direnv standard library
 
 As discussed in the [manpage for the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code), if you have a project with either a `default.nix` or `shell.nix` file ready to be called with a simple `nix-shell` invocation, all you need to do is create a `.envrc` file with the following simple entry:
 
@@ -91,19 +91,19 @@ Then follow the typical process of calling `direnv allow`, and you should experi
 Note, because Nix is generally managing our environment comprehensively, it knows about all the environment variables needed by a project for different programming languages.  Consequently, you shouldn't need an `layout` calls in your `.envrc` files.
 So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
 
-## Lorri
+## Direnv/Nix integration with Lorri
 
 Please see the [README file for the Lorri source code](https://github.com/target/lorri/), which has the best documentation for installation and getting started.
 
-## Lorelei
+## Direnv/Nix integration with Lorelei
 
 Please see the [README file for the Lorelei source code](https://github.com/shajra/direnv-nix-lorelei/), which has the best documentation for installation and getting started.
 
-## Nix-direnv
+## Direnv/Nix integration with Nix-direnv
 
 Please see the [README file for the Nix-direnv source code](https://github.com/nix-community/nix-direnv), which has the best documentation for installation and getting started.
 
-## Nixify
+## Direnv/Nix integration with Nixify
 
 Nixify was designed to create projects from scratch via a project scaffold.  If you have a directory that doesn't have a `default.nix`, `shell.nix`, or `.envrc` file, you can set up that directory as a Nix project configured for Direnv with the following:
 
