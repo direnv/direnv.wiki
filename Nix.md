@@ -61,6 +61,23 @@ Not captured in the table above are subtle differences in methodology.  Transfor
 
 Following the links to each respective project should get you to each project's official documentation for installation and/or a tutorial for usage.  What follows below is supplemental guidance.
 
+## Setting up a project to use Nix
+
+Nix supports a variety of languages by providing a lot of library code you can use in the [Nixpkgs GitHub repository](https://github.com/NixOS/nixpkgs).  If you want a Nix expression specialized to a particular language ecosystem you should learn more by reading the [Nixpkgs Manual](https://nixos.org/manual/nixpkgs/stable/).  That should help you figure out how to write a `default.nix` and/or `shell.nix` for your project.
+
+Once you have a `default.nix` or `shell.nix` authored, you can run `nix-shell` to enter into a development environment for your project.  The next step would be to integrate Direnv with your Nix-configured project using any of the methods detailed in this wiki page.
+
+If you just want to put a few packages on your `PATH` using Nix in a way agnostic to any particular language ecosystem, you can use the following for your project's `shell.nix`:
+
+```sh
+with import <nixpkgs> {};
+mkShell {
+  nativeBuildInputs = [
+    # dependencies you want available in your shell
+  ];
+}
+```
+
 ## Stdlib
 
 As discussed in the [manpage for the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code), if you have a project with either a `default.nix` or `shell.nix` file ready to be called with a simple `nix-shell` invocation, all you need to do is create a `.envrc` file with the following simple entry:
@@ -125,58 +142,6 @@ use nix_profile
 ```
 
 From within the Direnv environment, whenever `nix-env -i` is invoked, all the dependencies are installed only under project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `$NIX_BINTOOLS`, $NIX_LDFLAGS` `$NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set in this method.
-
-## Shell function to quickly setup nix + direnv in a new project
-
-<details>
-<summary>Show the code of the nixify() bash/zsh function</summary>
-
-```bash
-# put this either in bashrc or zshrc
-nixify() {
-  if [ ! -e ./.envrc ]; then
-    echo "use nix" > .envrc
-    direnv allow
-  fi
-  if [[ ! -e shell.nix ]] && [[ ! -e default.nix ]]; then
-    cat > default.nix <<'EOF'
-with import <nixpkgs> {};
-mkShell {
-  nativeBuildInputs = [
-    bashInteractive
-  ];
-}
-EOF
-    ${EDITOR:-vim} default.nix
-  fi
-}
-```
-</details>
-
-<details>
-<summary>Show the code of the nixify() fish function</summary>
-
-```fish
-# add to ~/.config/fish/functions/nixify.fish
-function nixify --description 'Shell function to quickly setup nix + direnv in a new project'
-  if test ! -e ./.envrc
-    echo "use nix" > .envrc
-    direnv allow
-  end
-  if test ! -e default.nix
-    echo >default.nix "\
-with import <nixpkgs> {};
-mkShell {
-  nativeBuildInputs = [
-    bashInteractive
-  ];
-}
-"
-    $EDITOR default.nix
-  end
-end
-```
-</details>
 
 ## Hand-rolled Nix-shell integration
 
