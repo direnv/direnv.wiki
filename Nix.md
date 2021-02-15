@@ -27,7 +27,7 @@ Nix provides a special directory, `/nix/var/nix/gcroots`, for putting symlinks t
 
 We may also want to prevent garbage collection for the packages referenced by a number of older caches as well.  This way, we may prevent Nix from rebuilding packages if we make a cache-invalidating change, run a Nix garbage collection, and then revert our change.
 
-Finally, one project [Lorri](https://github.com/target/lorri/) runs a daemon as service to keep track of all your Nix projects and cache Direnv environments in the background.  This can help avoid a pause in evaluation when you enter a Direnv environment, but is an extra layer of complexity.  Without Lorri, you'd experience the slowness of a Nix evaluation the first time you enter a Direnv environment to calculate a new cache.
+Finally, one project [Lorri](https://github.com/target/lorri/) runs a daemon as service to keep track of all your Nix projects and cache Direnv environments in the background.  With other methods to cache Direnv environments, we can't avoid the first time pause for evaluation of the cache.  We don't face another pause until a watched file changes.  Lorri's background process can help us avoid having to experiencing these pauses at all.  However, this convenience comes with at the cost of an additional layer of complexity.
 
 ## Some projects to chose from
 
