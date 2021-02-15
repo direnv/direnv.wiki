@@ -144,7 +144,7 @@ Your project's `.envrc` file will have the following single line:
 use nix_profile
 ```
 
-From within the Direnv environment, whenever `nix-env --install` is invoked, all the dependencies are installed only under the project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `NIX_BINTOOLS`, `NIX_LDFLAGS` `NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set by this approach.
+From within the Direnv environment, whenever `nix-env --install` is invoked, all the dependencies are installed only under the project-local profile.  Note that user-local dependencies previously on our `PATH` before entering the Direnv environment will still be available.  Also, note that Nix environmental variables suited for development such as `NIX_BINTOOLS`, `NIX_LDFLAGS` `NIX_CFLAGS_COMPILE` (used by Nix's C compiler's wrapper) are not set by this approach.  These variables are made available with an approach drawing variables from either a Nix shell or flake.
 
 ## Hand-rolled Nix shell integration
 
