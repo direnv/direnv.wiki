@@ -198,7 +198,7 @@ This code can seem very small and easy to maintain.  But be aware that these sol
 
 [Nix-direnv](https://github.com/nix-community/nix-direnv) is putting a good amount of effort into [Nix flakes](https://nixos.wiki/wiki/Flakes) support (it it currently the only third-party maintained project with support for flakes).
 
-In this section, we'll show how you can support flakes yourself with some streamlined code.  Note that this approach won't protect Nix from garbage collecting packages referenced by our Direnv environments.  If you want that feature, you should using Nix-direnv instead.
+In this section, we'll show how you can support flakes yourself with some streamlined code.  Note that this approach won't protect Nix from garbage collecting packages referenced by our Direnv environments.  If you want that feature, you should consider using Nix-direnv instead.
 
 Flakes are an experimental feature for Nix, not yet officially released, and available as a special package `nixpkgs.nixFlakes` as a drop-in replacement for `nixpkgs.nix` (the normal package we use to install Nix).  A compelling benefit of flakes are that they implicitly cache the evaluation, and thus load faster than `nix-shell`.  This means we don't have to worry about caching in our Direnv/Nix integrations when using flakes.
 
