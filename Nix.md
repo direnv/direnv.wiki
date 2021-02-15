@@ -55,7 +55,7 @@ Below is a table to highlight differences with respect to the features discussed
 
 Note, that many of these extensions can be used concurrently.  Nix-direnv and Nixify both overwrite the name `use_nix`, so they can't be installed concurrently.  However, that doesn't stop you from using Nix-direnv for it's `use_flake` function and Lorelei for its `use_nix_gcrooted` function, for example.
 
-Not captured in the table above are subtle differences in methodology.  Transforming Nix environment into Direnv environment such that Nix GC roots can be managed is definitely done differently by each project.  Lorri's approach seems to be the most robust, a hack that seems to work correctly.  Lorelei links to code in Lorri's codebase as a library to benefit from this approach without dual maintaining its implementation.  To understand the state of things, take a look at each project's issue trackers to see if there's any known problems with managing GC roots.
+Not captured in the table above are subtle differences in methodology.  Transforming a Nix environment into a Direnv environment such that Nix GC roots can be managed is definitely done differently by each project.  Lorri's approach seems to be the most robust, a hack that seems to work correctly.  Lorelei links to code in Lorri's codebase as a library to benefit from this approach without dual maintaining its implementation.  To understand the state of things, take a look at each project's issue trackers to see if there's any known problems with managing GC roots.
 
 # Quickstart Guides
 
