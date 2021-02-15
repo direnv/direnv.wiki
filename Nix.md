@@ -23,7 +23,7 @@ These approaches have different ergonomics, particularly if the calculation of e
 
 Figuring out which files to watch is generally done explicitly by the user.  But there is an an approach to auto-detect files to watch when evaluating the environment for a Nix shell.
 
-Nix provides a special directory, `/nix/var/nix/gcroots` for putting symlinks to packages we want to prevent Nix from garbage collecting.  There are different approaches to managing these symlinks as we build out a Direnv environment.  Some of these approaches are more error-prone in corner cases than others.
+Nix provides a special directory, `/nix/var/nix/gcroots`, for putting symlinks to packages we want to prevent Nix from garbage collecting.  There are different approaches to managing these symlinks as we build out a Direnv environment.  Some of these approaches are more error-prone in corner cases than others.
 
 We may also want to prevent garbage collection for the packages referenced by a number of older caches as well.  This way, we may prevent Nix from rebuilding packages if we make a cache-invalidating change, run a Nix garbage collection, and then revert our change.
 
