@@ -14,7 +14,7 @@ Direnv's standard library comes with limited support for Nix integration.  The p
 * Nix might garbage collect a package that is needed by one of our Direnv environments.
 * An experimental feature called [_Nix Flakes_](https://nixos.wiki/wiki/Flakes) that addresses the slowness of Nix evaluation isn't supported by the Direnv's standard library.
 
-To solve the first problem, we can cache the calculated Direnv environment in a file, generally in the `.direnv` folder.  Then when we enter the directory, we can load these cached variables to avoid a pause for Nix evaluation.  There's a couple of ways to invalidate this cache when watched files change:
+To solve the first problem, we can cache the calculated Direnv environment in a file, generally in a project's `.direnv` folder.  Then when we enter the directory, we can load these cached variables to avoid a pause for Nix evaluation.  There's a couple of ways to invalidate this cache when watched files change:
 
 * We can notice when the modification time of the file is newer than that of the cache.
 * We can additionally cache hashes of watched files' content, and invalidate the cache when watched files have new content.
