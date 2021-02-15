@@ -89,7 +89,8 @@ use nix
 Then follow the typical process of calling `direnv allow`, and you should experience a pause as your Direnv environment is evaluated.  Then, when you edit your `shell.nix` or `default.nix` files, this environment should be recomputed (they are set up as watched files).
 
 Note, because Nix is generally managing our environment comprehensively, it knows about all the environment variables needed by a project for different programming languages.  Consequently, you shouldn't need any `layout` calls in your `.envrc` files.
-So you can `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up. Even better: you get that environment in your current shell as maintained by `direnv` instead of a subshell.
+
+We can use a simple `use nix` in the `.envrc` of any project set up with a `shell.nix` or `default.nix` and get the appropriate environment set up.  Even better, we get that environment in our current shell as maintained by Direnv instead of a subshell.
 
 ## Nix shell integration with Lorri
 
