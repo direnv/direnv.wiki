@@ -39,7 +39,7 @@ Over the years, there's been a lot of parallel efforts to implement Nix integrat
 * [Nix-direnv](https://github.com/nix-community/nix-direnv)
 * [Nixify](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc)
 
-Below is a table to highlight differences bases on the features discussed above.
+Below is a table to highlight differences with respect to the features discussed above.
 
 | Feature                                | Standard Library | Lorri | Lorelei | Nix-direnv | Nixify |
 | -------------------------------------- | -----------------| ----- | ------- | ---------- | ------ |
