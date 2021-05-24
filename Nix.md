@@ -29,7 +29,7 @@ We may also want to prevent garbage collection for the packages referenced by a 
 
 Finally, one project [Lorri](https://github.com/nix-community/lorri) runs a daemon as service to keep track of all your Nix projects and cache Direnv environments in the background.  With other methods to cache Direnv environments, we can't avoid the first time pause for evaluation of the cache.  We don't face another pause until a watched file changes.  Lorri's background process can help us avoid having to experiencing any of these pauses at all.  However, this convenience comes with at the cost of an additional layer of complexity.
 
-## Some projects to chose from
+## Some projects to choose from
 
 Over the years, there's been a lot of parallel efforts to implement Nix integration for Direnv.  Using one of these approaches could save you time investing in your own effort.
 
