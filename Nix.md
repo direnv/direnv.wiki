@@ -27,14 +27,14 @@ Nix provides a special directory, `/nix/var/nix/gcroots`, for putting symlinks t
 
 We may also want to prevent garbage collection for the packages referenced by a number of older caches as well.  This way, we may prevent Nix from rebuilding packages if we make a cache-invalidating change, run a Nix garbage collection, and then revert our change.
 
-Finally, one project [Lorri](https://github.com/target/lorri/) runs a daemon as service to keep track of all your Nix projects and cache Direnv environments in the background.  With other methods to cache Direnv environments, we can't avoid the first time pause for evaluation of the cache.  We don't face another pause until a watched file changes.  Lorri's background process can help us avoid having to experiencing any of these pauses at all.  However, this convenience comes with at the cost of an additional layer of complexity.
+Finally, one project [Lorri](https://github.com/nix-community/lorri) runs a daemon as service to keep track of all your Nix projects and cache Direnv environments in the background.  With other methods to cache Direnv environments, we can't avoid the first time pause for evaluation of the cache.  We don't face another pause until a watched file changes.  Lorri's background process can help us avoid having to experiencing any of these pauses at all.  However, this convenience comes with at the cost of an additional layer of complexity.
 
 ## Some projects to chose from
 
 Over the years, there's been a lot of parallel efforts to implement Nix integration for Direnv.  Using one of these approaches could save you time investing in your own effort.
 
 * [the Direnv standard library](https://direnv.net/man/direnv-stdlib.1.html#codeuse-nix-code)
-* [Lorri](https://github.com/target/lorri/)
+* [Lorri](https://github.com/nix-community/lorri)
 * [Lorelei](https://github.com/shajra/direnv-nix-lorelei)
 * [Nix-direnv](https://github.com/nix-community/nix-direnv)
 * [Nixify](https://github.com/kalbasit/nur-packages/blob/master/pkgs/nixify/envrc)
@@ -94,7 +94,7 @@ We can use a simple `use nix` in the `.envrc` of any project set up with a `shel
 
 ## Nix shell integration with Lorri
 
-Please see the [README file for the Lorri source code](https://github.com/target/lorri/), which has the best documentation for installation and getting started.
+Please see the [README file for the Lorri source code](https://github.com/nix-community/lorri), which has the best documentation for installation and getting started.
 
 ## Nix shell integration with Lorelei
 
