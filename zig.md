@@ -4,7 +4,7 @@ Use the bash script at [zig_inst gist](https://gist.github.com/pjz/968d9b5e46d5a
 
 ## ~/.config/direnv/direnvrc
 
-```
+```sh
 # Usage: use zig <version>
 #
 # Loads the specified zig version into the environent
