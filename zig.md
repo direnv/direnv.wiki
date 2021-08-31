@@ -1,6 +1,6 @@
 ## use zig_inst
 
-Use the bash script at [zig_inst gist](https://gist.github.com/pjz/968d9b5e46d5ac5bd657e7c5a8bc3526) to manage multiple versions of zig in your `~/.local/share/zig/` directory
+Use thes [zig_inst gist](https://gist.github.com/pjz/968d9b5e46d5ac5bd657e7c5a8bc3526) to manage multiple versions of zig in your `~/.local/share/zig/` directory
 
 ## ~/.config/direnv/direnvrc
 
