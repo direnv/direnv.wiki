@@ -25,7 +25,7 @@ use_zig() {
 ```
 This not only adds the correct version of zig to your PATH, but also adds the local output dir (`./zig-out/bin`).  (`./zig-cache/bin` is also added to support older versions of zig)
 
-`zig_update` is also added as a command to update the zig master build to the latest (running it on other versions will work, but likely has no effect).
+`zig_update` is also added as a command to update the zig master build to the latest (running it on other versions will work, but likely has no effect).  Those 4 lines can be omitted if desired.
 
 ## .envrc
 
