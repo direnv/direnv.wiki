@@ -23,6 +23,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Php]] - PHPBrew
 * [[Python]] - VirtualEnv and friends
 * [[Ruby]] - RVM, Bundler and friends
+* [[Zig|zig]]
 
 # Editor integration
 
