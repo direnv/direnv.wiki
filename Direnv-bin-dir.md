@@ -12,4 +12,4 @@ DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
 export PATH="${DIRENV_BIN_DIR}:${PATH}"
 ```
 
-Snippet dependency of [[Terraform]].
+**Snippet dependency of [[Terraform]].**
