@@ -34,15 +34,16 @@ The wiki is for recipes and various integrations with other tools.
 
 # Tools integration
 
-* [[Middleman]] - the ruby static site generator
-* [[Git]] - direnv and git tips
-* [[Tmux]] - integration
-* [[Tmux and Fish]] - automatic Tmux sessions
 * [[Docker Machine]]
-* [[ZeroInstall]]
-* [[Nix]]
+* [[Git]] - direnv and git tips
 * [[GNU Guix]]
 * [[Homebrew]]
+* [[Middleman]] - the ruby static site generator
+* [[Nix]]
+* [[Terraform]]
+* [[Tmux]] - integration
+* [[Tmux and Fish]] - automatic Tmux sessions
+* [[ZeroInstall]]
 
 # Projects using direnv
 
