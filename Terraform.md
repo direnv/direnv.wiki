@@ -1,10 +1,10 @@
+**This snippets depends on [[Direnv bin dir]]**
+
 Install terraform in your direnv directory **IF no terraform binary is found**.
 
 Configuration environments variable:
 * `TF_VERSION` (defaults to '1.0.8' in this doc)
 * `TF_ARCH` (defaults to 'linux_amd64' in this doc)
-
-**Depends on [[Direnv bin dir]]**
 
 In your `.envrc`:
 ```
