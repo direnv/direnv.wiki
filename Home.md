@@ -35,6 +35,7 @@ The wiki is for recipes and various integrations with other tools.
 # Tools integration
 
 * [[Docker Machine]]
+* [[Drone]] - auto-install
 * [[Git]] - direnv and git tips
 * [[GNU Guix]]
 * [[Helm]] - auto-install
