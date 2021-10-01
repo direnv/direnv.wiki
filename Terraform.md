@@ -1,12 +1,12 @@
-Manage your project-specific Terraform version.
+# Auto-install Terraform
 
-## Handling of a `.direnv/bin` directory added to the `${PATH}`
+## Direnv bin dir
 
 In your `.envrc`:
 ```
 #
-# Direnv bin directory
-# ====================
+# Direnv bin dir
+# ==============
 #
 DIRENV_TMP_DIR="${PWD}/.direnv"
 DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
@@ -14,7 +14,7 @@ DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
 export PATH="${DIRENV_BIN_DIR}:${PATH}"
 ```
 
-## Project install: Terraform
+## Installation
 
 Install terraform in your direnv directory **IF no terraform binary is found**.
 
@@ -25,8 +25,8 @@ Configuration environments variable:
 In your `.envrc`:
 ```
 #
-# Terraform CLI installation
-# ==========================
+# Auto-install Terraform
+# ======================
 #
 [ -z "${TF_VERSION}" ] && export TF_VERSION="1.0.8"
 [ -z "${TF_ARCH}" ] && export TF_ARCH="linux_amd64"
