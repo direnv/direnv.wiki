@@ -1,12 +1,27 @@
-Add to your `.envrc`
+Manage your project-specific Terraform version.
 
+## Handling of a `.direnv/bin` directory added to the `${PATH}`
+
+In your `.envrc`:
 ```
+#
+# Direnv bin directory
+# ====================
+#
 DIRENV_TMP_DIR="${PWD}/.direnv"
 DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
 [ ! -e "${DIRENV_BIN_DIR}" ] && mkdir -p "${DIRENV_BIN_DIR}"
-
 export PATH="${DIRENV_BIN_DIR}:${PATH}"
+```
 
+## Project install: Terraform
+
+In your `.envrc`:
+```
+#
+# Terraform CLI installation
+# ==========================
+#
 [ -z "${TF_VERSION}" ] && export TF_VERSION="1.0.8"
 [ -z "${TF_ARCH}" ] && export TF_ARCH="linux_amd64"
 TF_PKG_NAME="terraform_${TF_VERSION}_${TF_ARCH}.zip"
