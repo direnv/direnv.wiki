@@ -4,6 +4,8 @@ Configuration environments variable:
 * `TF_VERSION` (defaults to '1.0.8' in this doc)
 * `TF_ARCH` (defaults to 'linux_amd64' in this doc)
 
+**Depends on [[Direnv bin dir]]**
+
 In your `.envrc`:
 ```
 #
