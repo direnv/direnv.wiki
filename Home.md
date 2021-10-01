@@ -37,10 +37,11 @@ The wiki is for recipes and various integrations with other tools.
 * [[Docker Machine]]
 * [[Git]] - direnv and git tips
 * [[GNU Guix]]
+* [[Helm]] - auto-install
 * [[Homebrew]]
 * [[Middleman]] - the ruby static site generator
 * [[Nix]]
-* [[Terraform]]
+* [[Terraform]] - auto-install
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
 * [[ZeroInstall]]
