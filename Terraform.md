@@ -1,21 +1,3 @@
-# Auto-install Terraform
-
-## Direnv bin dir
-
-In your `.envrc`:
-```
-#
-# Direnv bin dir
-# ==============
-#
-DIRENV_TMP_DIR="${PWD}/.direnv"
-DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
-[ ! -e "${DIRENV_BIN_DIR}" ] && mkdir -p "${DIRENV_BIN_DIR}"
-export PATH="${DIRENV_BIN_DIR}:${PATH}"
-```
-
-## Installation
-
 Install terraform in your direnv directory **IF no terraform binary is found**.
 
 Configuration environments variable:
