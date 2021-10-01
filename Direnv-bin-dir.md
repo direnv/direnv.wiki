@@ -11,3 +11,5 @@ DIRENV_BIN_DIR="${DIRENV_TMP_DIR}/bin"
 [ ! -e "${DIRENV_BIN_DIR}" ] && mkdir -p "${DIRENV_BIN_DIR}"
 export PATH="${DIRENV_BIN_DIR}:${PATH}"
 ```
+
+Snippet dependency of [[Terraform]].
