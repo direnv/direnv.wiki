@@ -29,6 +29,7 @@ The wiki is for recipes and various integrations with other tools.
 
 * [[Atom]]
 * [[Emacs]]
+* [[Sublime Text]]
 * [[Vim]] - per-project vimrc config
 * [[VSCode]] - Visual Studio Code
 
