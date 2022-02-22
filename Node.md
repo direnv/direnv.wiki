@@ -151,6 +151,27 @@ use_nvm() {
 
 Now in any directory, put a Node version number like `v14.15.4` in `.nvmrc` and put `use nvm` in `.envrc`. This will automatically install nvm in your home directory if it isn't already installed, and will automatically install whatever Node version is mentioned in `.nvmrc` as well. In addition, it will reload whenever you edit `.nvmrc`.
 
+### Use volta with Node
+
+[Volta](https://volta.sh/) is a Node version manager that's easy and fast to install (one small Rust binary) and lets you pin versions of npm/yarn as well as Node. Pins are stored in the `volta` key in your `package.json` and can be written with the `volta pin` command.
+
+The following `.envrc` will automatically install volta hermetically inside your project directory.
+
+```bash
+export VOLTA_HOME="$PWD/.volta"
+PATH_add "$VOLTA_HOME/bin"
+
+if ! [ -f "$VOLTA_HOME/bin/volta" ]; then
+  curl https://get.volta.sh/ | bash
+fi
+
+# Allow you to run jest and other things in node_modules/.bin without npx.
+layout node
+```
+
+Note that if you want to support old versions of macOS you'll need to download a recent version of cacerts.pem from https://curl.se/docs/caextract.html and replace the curl line with `CURL_CA_BUNDLE=.cacert.pem bash -c 'curl https://get.volta.sh/ | bash'`.
+
+
 ### source
 
 [stdlib.sh](https://github.com/direnv/direnv/blob/ff51d5fb3d4ee32a0a52a7e98c2697c62b3bb10f/stdlib.sh#L434-L497)
