@@ -1,6 +1,6 @@
 A couple of config snippets:
 
-In ~/.direnvrc:
+In `~/.config/direnv/direnvrc`:
 ```
 add_extra_vimrc() {
   local extravim="$(find_up .vimrc)"
