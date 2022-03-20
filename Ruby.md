@@ -2,7 +2,7 @@
 
 Here is another approach that just uses direnv and ruby-install to manage ruby projects.
 
-Add this to the `~/.direnvrc`
+Add this to the `~/.config/direnv/direnvrc`
 
 ```bash
 use_ruby() {
