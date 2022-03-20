@@ -1,6 +1,6 @@
 When using Docker Machine on OS X, there's an incantation that needs to be run in every shell where you want to run Docker. Direnv can help mitigate that annoyance:
 
-Add to `~/.direnvrc`
+Add to `~/.config/direnv/direnvrc`
 ```
 use_docker-machine(){
   local env=${1:-default}
