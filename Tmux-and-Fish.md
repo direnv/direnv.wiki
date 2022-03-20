@@ -2,14 +2,14 @@ I use Tmux a lot in general development, and find it useful to separate my Tmux 
 
 The following config saves me having to start Tmux when I switch to a project directory.
 
-In `.direnvrc`:
+In `~/.config/direnv/direnvrc`:
 ```
 session_name(){
   export TMUX_SESSION_NAME="${*:?session_name needs a name as argument}"
 }
 ```
 
-In `.config/fish/config.fish`:
+In `~/.config/fish/config.fish`:
 ```
 function autotmux --on-variable TMUX_SESSION_NAME
         if test -n "$TMUX_SESSION_NAME" #only if set
