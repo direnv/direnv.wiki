@@ -1,8 +1,8 @@
 ## Automated Fuzzy Elixir Version Switching
 
-Use [kiex](https://github.com/taylor/kiex) to install and manage multiple Elixir versions. This uses functions described in [Find up with Alternates](https://github.com/direnv/direnv/wiki/Find-Up-with-Alternates) that should also be in your `.direnvrc`.
+Use [kiex](https://github.com/taylor/kiex) to install and manage multiple Elixir versions. This uses functions described in [Find up with Alternates](https://github.com/direnv/direnv/wiki/Find-Up-with-Alternates) that should also be in your `direnvrc`.
 
-Put `use_kiex` in your `.direnvrc`:
+Put `use_kiex` in your `~/.config/direnv/direnvrc`:
 
 ```bash
 use_kiex()
