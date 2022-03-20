@@ -1,4 +1,4 @@
-Sometimes a language version manager changes the default name that it looks for, and you want to support both possible names. Add `find_up_` to your `.direnvrc` configuration:
+Sometimes a language version manager changes the default name that it looks for, and you want to support both possible names. Add `find_up_` to your `~/.config/direnv/direnvrc` configuration:
 
 ```bash
 find_up_()
