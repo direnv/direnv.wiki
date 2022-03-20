@@ -1,6 +1,6 @@
 ## + cabal sandbox
 
-Add the following to your global `~/.direnvrc` file:
+Add the following to your global `~/.config/direnv/direnvrc` file:
 
 ```
 layout_haskell() {
