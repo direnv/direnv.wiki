@@ -64,7 +64,7 @@ You can optionally add the `layout node` directive in your `.envrc` to have the 
 
 ### Using nvm
 
-It's possible to use [nvm](https://github.com/creationix/nvm) to manage Node versions and direnv to load them. For this add the following in the `~/.config/direnv/direnvrc` or `~/.direnvrc` file:
+It's possible to use [nvm](https://github.com/creationix/nvm) to manage Node versions and direnv to load them. For this add the following in the `~/.config/direnv/direnvrc` file:
 
 ```sh
 use_nvm() {
@@ -133,7 +133,7 @@ This is used the same way as above (`use nvm 10.15.3`) or with auto-discovery (`
 
 Here's yet another approach to using nvm (inspired by https://github.com/steve-ross/direnv-helpers).
 
-Add this to ~/.direnvrc:
+Add this to `~/.config/direnv/direnvrc`:
 
 ```bash
 use_nvm() {
