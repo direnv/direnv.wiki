@@ -1,9 +1,10 @@
 # Installation
 
-The following ([unmaintained](https://github.com/rubymaniac/vscode-direnv/pull/5)) plugin integrates VSCode and direnv together:
+The following plugin integrates VSCode and direnv:
 
-https://marketplace.visualstudio.com/items?itemName=Rubymaniac.vscode-direnv
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mkhl.direnv)
+- [Open VSX](https://open-vsx.org/extension/mkhl/direnv/)
 
-# Source
+## Source
 
-https://github.com/rubymaniac/vscode-direnv
+https://github.com/direnv/direnv-vscode
