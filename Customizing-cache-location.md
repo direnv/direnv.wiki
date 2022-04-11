@@ -1,0 +1,33 @@
+# Customizing cache location
+
+By default, every direnv-enabled directory will contain a `.direnv` directory.
+This directory arguably pollutes the project
+and may interact poorly with some tools (IDEs or editors, directory-oriented backup tools, etc).
+
+Further, this directory acts as a pure cache and is fully reproducible.
+To that end, we do not recommend tracking this directory or its contents,
+even in the scenario that the project tracks the `.direnvrc`.
+
+It is possible to override a function called `direnv_layout_dir` in `~/.config/direnv/direnvrc`
+(or in each project's `.direnvrc` or `.envrc`, if desired).
+
+## Example
+
+The following example will create a unique directory name per project in `~/.cache/direnv/layouts/`:
+
+```bash
+# Place in ~/.config/direnv/direnvrc
+
+# Two things to know:
+# * `direnv_layour_dir` is called once for every {.direnvrc,.envrc} sourced
+# * The indicator for a different direnv file being sourced is a different `$PWD` value
+# This means we can hash `$PWD` to get a fully unique cache path for any given environment
+
+: ${XDG_CACHE_HOME:=$HOME/.cache}
+declare -A direnv_layout_dirs
+direnv_layout_dir() {
+    echo "${direnv_layout_dirs[$PWD]:=$(
+        echo -n "$XDG_CACHE_HOME"/direnv/layouts/
+        echo -n "$PWD" | shasum | cut -d ' ' -f 1
+    )}"
+}```
