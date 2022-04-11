@@ -12,6 +12,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[PS1]] - setting the PS1 with direnv
 * [[Postgresql]] - per project postgresql data
 * [[Restrict direnv load|Restrict-the-effects-of-direnv-load]] - make `direnv load` less greedy. Resolves problems with `TMUX_PANE` and others
+* [[Customizing cache location]] - Changing where direnv puts its cache
 
 # Project layouts
 
