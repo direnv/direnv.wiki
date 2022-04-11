@@ -1,5 +1,3 @@
-# Customizing cache location
-
 By default, every direnv-enabled directory will contain a `.direnv` directory.
 This directory arguably pollutes the project
 and may interact poorly with some tools (IDEs or editors, directory-oriented backup tools, etc).
