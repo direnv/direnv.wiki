@@ -141,7 +141,7 @@ use_nvm() {
   local NVM_PATH="$HOME/.nvm/nvm.sh"
   if ! [ -f "$NVM_PATH" ]; then
     echo "Installing NVM" >&2
-    curl -o- https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
   fi
   . "${NVM_PATH}"
   nvm install
