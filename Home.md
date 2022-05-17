@@ -45,6 +45,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Homebrew]]
 * [[Middleman]] - the ruby static site generator
 * [[Nix]]
+* [[Sops]]
 * [[Terraform]] - auto-install
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
