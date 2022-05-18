@@ -37,4 +37,4 @@ The results will be cached in a profile under `./.guix-profile` to speed up subs
 
 ## Moving from `guix environment` to `guix shell`
 
-Please note that Guix has [deprecated](https://guix.gnu.org/en/blog/2021/from-guix-environment-to-guix-shell/) `guix environment` in favor of `guix shell`. Per [#888](https://github.com/direnv/direnv/issues/888#issuecomment-1128804190), Direnv will continue to use the older command for the time being. You can still use `guix shell` in your envrc in the meantime, just call the command explicitly, i.e. `eval $(guix shell --search-paths ...)`. `guix environment` will be removed on or after May 1, 2023.
+Please note that Guix has [deprecated](https://guix.gnu.org/en/blog/2021/from-guix-environment-to-guix-shell/) `guix environment` in favor of `guix shell`. Per [#888](https://github.com/direnv/direnv/issues/888#issuecomment-1128804190), Direnv will continue to use the older command for the time being. You can still use `guix shell` in your envrc in the meantime, just call the command explicitly, i.e. `eval $(guix shell --search-paths ...)`.
