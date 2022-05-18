@@ -16,7 +16,6 @@ Direnv includes Guix support in its stdlib:
 # file. For a full list of options, consult the documentation for the
 # `guix environment` command.
 ```
-
 ## Speeding Things Up
 
 Normally `use guix` can be frustratingly slow to use. To cache the result of calling `use guix`, replace the stdlib's definition of `use_guix` by adding the following to `${XDG_CONFIG_HOME:-$HOME/.config}/direnv/direnvrc`:
@@ -35,3 +34,7 @@ use_guix() {
 ```
 
 The results will be cached in a profile under `./.guix-profile` to speed up subsequent loading. Remember to remove it when you make changes or need to upgrade packages!
+
+## Moving from `guix environment` to `guix shell`
+
+Please note that Guix has [deprecated](https://guix.gnu.org/en/blog/2021/from-guix-environment-to-guix-shell/) `guix environment` in favor of `guix shell`. Per [#888](https://github.com/direnv/direnv/issues/888#issuecomment-1128804190), Direnv will continue to use the older command for the time being. `guix environment` will be removed on or after May 1, 2023.
