@@ -27,7 +27,7 @@ Below is a table to highlight differences with respect to the features discussed
 | Invalidates cache by modification time | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | 
 | Invalidates cache by content change    | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Background process pre-calculating     | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| Supports Nix Flakes                    | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| Supports Nix Flakes                    | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ |
 
 Before we begin, note that most of these extensions can be installed and used concurrently.  Nix-direnv and Nixify both overwrite the name `use_nix` used by the standard library, so these three options conflict and can't be installed concurrently.  However, other combinations work fine, for example you can use Nix-direnv for its `use_flake` function and Lorelei for its `use_nix_gcrooted` function.
 
