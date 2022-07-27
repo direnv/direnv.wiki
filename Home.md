@@ -40,6 +40,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Docker Machine]]
 * [[Drone]] - auto-install
 * [[Git]] - direnv and git tips
+* [[GitHubActions]]
 * [[GNU Guix]]
 * [[Helm]] - auto-install
 * [[Homebrew]]
@@ -50,6 +51,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
 * [[ZeroInstall]]
+
 
 # Projects using direnv
 
