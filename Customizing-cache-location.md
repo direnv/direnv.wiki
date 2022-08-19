@@ -30,3 +30,22 @@ direnv_layout_dir() {
     )}"
 }
 ```
+
+The solution above works perfectly fine but it makes it difficult to see which cache folder corresponds with which actual folder.
+
+Here is an alternative that creates human-readable folders which falls back to the sha1sum based solution in case systemd is not available:
+
+```bash
+: ${XDG_CACHE_HOME:=$HOME/.cache}
+declare -A direnv_layout_dirs
+direnv_layout_dir() {
+    echo "${direnv_layout_dirs[$PWD]:=$(
+        echo -n "$XDG_CACHE_HOME/direnv/layouts/"
+        if command -v systemd-escape >/dev/null ; then
+            systemd-escape --path "$PWD"
+        else
+            echo -n "$PWD" | sha1sum | cut -d ' ' -f 1
+        fi
+    )}"
+}
+```
