@@ -40,8 +40,8 @@ Here is an alternative that creates human-readable folders:
 declare -A direnv_layout_dirs
 direnv_layout_dir() {
     echo "${direnv_layout_dirs[$PWD]:=$(
-        echo -n "$XDG_CACHE_HOME/direnv/layouts/"
-        echo "$PWD" | sed -e 's/[^a-zA-Z0-9]/-/g' -e 's/^-//'
+      local path="${PWD//[^a-zA-Z0-9]/-}"  
+      echo "$XDG_CACHE_HOME/direnv/layouts/${path:1}"
     )}"
 }
 ```
