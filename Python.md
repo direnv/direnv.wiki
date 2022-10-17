@@ -330,21 +330,49 @@ Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/d
 
 # poetry
 
-Similar to layout_python, but uses poetry to build a
-virtualenv from the pyproject.toml located in the same directory.
+Similar to `layout_python`, but uses `poetry` to build a virtualenv from the `pyproject.toml` located in the same directory.
+
+Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`. This has been submitted as [PR#995](https://github.com/direnv/direnv/pull/995) for consideration to have poetry support built into the `direnv` stdlib.
 
 ```bash
 layout_poetry() {
-  if [[ ! -f pyproject.toml ]]; then
-    log_error 'No pyproject.toml found. Use `poetry new` or `poetry init` to create one first.'
-    exit 2
-  fi
+    PYPROJECT_TOML="${PYPROJECT_TOML:-pyproject.toml}"
+    if [[ ! -f "$PYPROJECT_TOML" ]]; then
+        log_status "No pyproject.toml found. Executing \`poetry init\` to create a \`$PYPROJECT_TOML\` first."
+        poetry init
+    fi
 
-  # create venv if it doesn't exist
-  poetry run true
+    VIRTUAL_ENV=$(poetry env info --path 2>/dev/null ; true)
 
-  export VIRTUAL_ENV=$(poetry env info --path)
-  export POETRY_ACTIVE=1
-  PATH_add "$VIRTUAL_ENV/bin"
+    if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
+        log_status "No virtual environment exists. Executing \`poetry install\` to create one."    
+        poetry install
+        VIRTUAL_ENV=$(poetry env info --path)
+    fi
+
+    PATH_add "$VIRTUAL_ENV/bin"
+    export POETRY_ACTIVE=1
+    export VIRTUAL_ENV
 }
 ```
+For the `poetry init` line it could be improved further with something like the following:
+
+```bash
+# Specify the active python (major.minor version) rather than the one used to install poetry in case they are not the same.
+poetry init --python ^$(python3 --version 2>/dev/null | cut -d' ' -f2 | cut -d. -f1-2)
+```
+
+We could also include the `--no-interaction` option to simply make the `pyproject.toml` with the default suggestions and avoid `direnv` reporting the process is taking too long.
+
+Workflow for a new project, `new-project` say:
+1. `poetry new --src new-project` where the `--src` flag is optional
+2. `cd new-project`
+3. Create an `.envrc` file with `echo 'layout poetry' > .envrc`
+4. `direnv allow` ... `poetry install` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
+5. Start to work
+
+Workflow for an existing project, `existing-project` say:
+1. `cd existing-project`
+2. Create an `.envrc` file with `echo 'layout poetry' > .envrc`
+3. `direnv allow` ... `poetry init` executes interactively creating the `pyproject.toml`...`poetry install` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
+4. Start to work
