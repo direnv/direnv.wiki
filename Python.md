@@ -70,7 +70,7 @@ layout python-venv python3.6
 
 ### Restoring the PS1
 
-The PS1 is not modified during activation as it does when doing it by hand. To restore that functionality it's possible to add something like this in your .zshrc/.bashrc:
+The `$PS1` is not modified during activation as it does when doing it by hand. To restore that functionality it's possible to add something like this in your `.zshrc/.bashrc`. See also [this page](https://github.com/direnv/direnv/wiki/PS1) for an alternative solution. 
 
 #### Bash
 
