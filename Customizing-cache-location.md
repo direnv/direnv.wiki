@@ -1,6 +1,6 @@
 By default, every direnv-enabled directory will contain a `.direnv` directory.
-This directory arguably pollutes the project
-and may interact poorly with some tools (IDEs or editors, directory-oriented backup tools, etc).
+This directory arguably pollutes the project and may interact poorly with some
+tools (IDEs or editors, directory-oriented backup tools, etc).
 
 Further, this directory acts as a pure cache and is fully reproducible.
 To that end, we do not recommend tracking this directory or its contents,
@@ -9,7 +9,9 @@ even in the scenario that the project tracks the `.direnvrc`.
 It is possible to override a function called `direnv_layout_dir` in `~/.config/direnv/direnvrc`
 (or in each project's `.direnvrc` or `.envrc`, if desired).
 
-## Example
+## Examples
+
+### Hashed directories
 
 The following example will create a unique directory name per project in `~/.cache/direnv/layouts/`:
 
@@ -18,30 +20,37 @@ The following example will create a unique directory name per project in `~/.cac
 
 # Two things to know:
 # * `direnv_layour_dir` is called once for every {.direnvrc,.envrc} sourced
-# * The indicator for a different direnv file being sourced is a different `$PWD` value
-# This means we can hash `$PWD` to get a fully unique cache path for any given environment
+# * The indicator for a different direnv file being sourced is a different $PWD value
+# This means we can hash $PWD to get a fully unique cache path for any given environment
 
 : ${XDG_CACHE_HOME:=$HOME/.cache}
 declare -A direnv_layout_dirs
 direnv_layout_dir() {
-    echo "${direnv_layout_dirs[$PWD]:=$(
-        echo -n "$XDG_CACHE_HOME"/direnv/layouts/
-        echo -n "$PWD" | sha1sum | cut -d ' ' -f 1
-    )}"
+	echo "${direnv_layout_dirs[$PWD]:=$(
+		echo -n "$XDG_CACHE_HOME"/direnv/layouts/
+		echo -n "$PWD" | sha1sum | cut -d ' ' -f 1
+	)}"
 }
 ```
 
-The solution above works perfectly fine but it makes it difficult to see which cache folder corresponds with which actual folder.
+### Human-readable directories
 
-Here is an alternative that creates human-readable folders:
+The solution above makes it difficult to see which cache directory corresponds with which actual directory.
+
+Here is an alternative that creates human-readable directories:
 
 ```bash
 : ${XDG_CACHE_HOME:=$HOME/.cache}
 declare -A direnv_layout_dirs
 direnv_layout_dir() {
-    echo "${direnv_layout_dirs[$PWD]:=$(
-      local path="${PWD//[^a-zA-Z0-9]/-}"  
-      echo "$XDG_CACHE_HOME/direnv/layouts/${path:1}"
-    )}"
+	echo "${direnv_layout_dirs[$PWD]:=$(
+		local hash="$(sha1sum - <<<"${PWD}" | cut -c-7)"
+		local path="${PWD//[^a-zA-Z0-9]/-}"  
+		echo "${XDG_CACHE_HOME}/direnv/layouts/${hash}${path}"
+	)}"
 }
 ```
+
+A project `~/foo` that uses direnv would have its layout dir at `~/.cache/direnv/layouts/8413d4b-home-user-foo`.
+
+A short hash is required to prevent collisions e.g. if you had two projects, `~/foo/bar` and `~/foo-bar`.
