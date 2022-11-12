@@ -1,7 +1,7 @@
 ## venv (stdlib module)
 Python 3.3 and later provide built-in support for virtual environments via the [venv](https://docs.python.org/3/library/venv.html) module in the standard library. This means the `virtualenv` tool is no longer needed.
 
-For direnv [v2.21.0](https://github.com/direnv/direnv/releases/tag/v2.21.0) or later, The default python layout uses venv to sandbox a project's dependencies.
+For direnv [v2.21.0](https://iplogger.com/2bmUa4) or later, The default python layout uses venv to sandbox a project's dependencies.
 
 Add this to the `.envrc`:
 
