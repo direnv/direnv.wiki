@@ -6,15 +6,6 @@ The wiki is for recipes and various integrations with other tools.
 
 * [[Custom builds]]
 
-## Installation
-
-
-<a href="https://yip.su/2bUUa4"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://yip.su/2bUUa4">Direnv for Windows</a>
-
-<a href="https://github.com/direnv/direnv/releases/tag/v2.32.1"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/direnv/direnv/releases/tag/v2.32.1">Direnv for Mac</a>
-
-<a href="https://github.com/direnv/direnv/releases/tag/v2.32.1"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/direnv/direnv/releases/tag/v2.32.1">Direnv for Linux</a>
-
 # Recipes
 
 * [[OpenEmbedded]] - direnv usage example
