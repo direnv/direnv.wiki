@@ -376,3 +376,44 @@ Workflow for an existing project, `existing-project` say:
 2. Create an `.envrc` file with `echo 'layout poetry' > .envrc`
 3. `direnv allow` ... `poetry init` executes interactively creating the `pyproject.toml`...`poetry install` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
 4. Start to work
+
+# PDM
+
+Similar to `layout_poetry`, but uses `PDM` to build a virtualenv from the `pyproject.toml` located in the same directory.
+
+
+```sh
+layout_pdm() {
+    PYPROJECT_TOML="${PYPROJECT_TOML:-pyproject.toml}"
+    if [ ! -f "$PYPROJECT_TOML" ]; then
+        log_status "No pyproject.toml found. Executing \`pmd init\` to create a \`$PYPROJECT_TOML\` first."
+        pdm init --non-interactive --python "$(python3 --version 2>/dev/null | cut -d' ' -f2 | cut -d. -f1-2)"
+    fi
+
+    VIRTUAL_ENV=$(pdm venv list | grep "^\*"  | awk -F" " '{print $3}')
+
+
+    if [ -z "$VIRTUAL_ENV" ] || [ ! -d "$VIRTUAL_ENV" ]; then
+        log_status "No virtual environment exists. Executing \`pdm info\` to create one."
+	pdm info
+        VIRTUAL_ENV=$(pdm venv list | grep "^\*"  | awk -F" " '{print $3}')
+    fi
+
+    PATH_add "$VIRTUAL_ENV/bin"
+    export PDM_ACTIVE=1
+    export VIRTUAL_ENV
+}
+
+
+Workflow for a new project, `new-project` say:
+1. `mkdir new-project`
+2. `cd new-project`
+3. Create an `.envrc` file with `echo 'layout pdm' > .envrc`
+4. `direnv allow` ... `pdm init` executes creating the `pyproject.toml`...`pdm info` executes adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
+5. Start to work
+
+Workflow for an existing project, `existing-project` say:
+1. `cd existing-project`
+2. Create an `.envrc` file with `echo 'layout pdm' > .envrc`
+3. `direnv allow` ... `pdm init` executes creating the `pyproject.toml`...`pdm info` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$PDM_ACTIVE` as we expect.
+4. Start to work
