@@ -409,7 +409,7 @@ Workflow for a new project, `new-project` say:
 1. `mkdir new-project`
 2. `cd new-project`
 3. Create an `.envrc` file with `echo 'layout pdm' > .envrc`
-4. `direnv allow` ... `pdm init` executes creating the `pyproject.toml`...`pdm info` executes adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
+4. `direnv allow` ... `pdm init` executes creating the `pyproject.toml`...`pdm info` executes adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$PDM_ACTIVE` as we expect.
 5. Start to work
 
 Workflow for an existing project, `existing-project` say:
