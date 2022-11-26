@@ -403,7 +403,7 @@ layout_pdm() {
     export PDM_ACTIVE=1
     export VIRTUAL_ENV
 }
-
+```
 
 Workflow for a new project, `new-project` say:
 1. `mkdir new-project`
