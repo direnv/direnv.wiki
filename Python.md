@@ -243,6 +243,8 @@ Add this to your `~/.direnvrc` file:
 layout_virtualenv() {
   local venv_path="$1"
   source ${venv_path}/bin/activate
+  # https://github.com/direnv/direnv/wiki/PS1
+  unset PS1
 }
 
 layout_virtualenvwrapper() {
