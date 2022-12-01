@@ -1,4 +1,4 @@
-# Using `direnv` in CI
+# Using `direnv` with CI
 
 Typically this is done using `direnv exec`:
 
