@@ -379,6 +379,18 @@ Workflow for an existing project, `existing-project` say:
 3. `direnv allow` ... `poetry init` executes interactively creating the `pyproject.toml`...`poetry install` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
 4. Start to work
 
+When entering a directory where you have `layout_poetry` set, `poetry env info` can be slow to invoke. Poetry has a setting called [virtualenvs.in-project](https://python-poetry.org/docs/configuration/#virtualenvsin-project), which creates the `.venv` directory within your project. So you could instead check if `.venv` exists, then falling back to just finding the `.venv` directory via poetry.
+
+This can be done by changing the check for `VIRTUAL_ENV`:
+
+```sh
+if [[ -d ".venv" ]]; then
+    VIRTUAL_ENV="$(pwd)/.venv"
+else
+    VIRTUAL_ENV=$(poetry env info --path 2>/dev/null ; true)
+fi
+```
+
 # PDM
 
 Similar to `layout_poetry`, but uses `PDM` to build a virtualenv from the `pyproject.toml` located in the same directory.
