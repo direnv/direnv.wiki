@@ -13,14 +13,14 @@ Those two combined led me to blacklist `$PS1` as an environment variable that ca
 As a workaround, an option is to build a `$PS1` that understands environment variables. In other words,
 
 ```shell
-PS1='${CUSTOM_PS1:-default_PS1}: '
+PS1="${CUSTOM_PS1:-${default_PS1}}: "
 ```
 
 And then in the `.envrc`: `export CUSTOM_PS1=mycustomPS1`
 
 For example, in the configuration file for an interactive shell (e.g. `~/.bashrc`, `~/.zshrc` etc.):
 ```shell
-PS1='${VENV_BASE:+($VENV_BASE)}[\w]\n\$ '
+PS1="${VENV_BASE:+($VENV_BASE)}[\w]\n\$ "
 ```
 
 And then in the `.envrc` within your project directory:
