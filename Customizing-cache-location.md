@@ -40,17 +40,18 @@ The solution above makes it difficult to see which cache directory corresponds w
 Here is an alternative that creates human-readable directories:
 
 ```bash
-: ${XDG_CACHE_HOME:=$HOME/.cache}
+: "${XDG_CACHE_HOME:="${HOME}/.cache"}"
 declare -A direnv_layout_dirs
 direnv_layout_dir() {
-	echo "${direnv_layout_dirs[$PWD]:=$(
-		local hash="$(sha1sum - <<<"${PWD}" | cut -c-7)"
-		local path="${PWD//[^a-zA-Z0-9]/-}"  
-		echo "${XDG_CACHE_HOME}/direnv/layouts/${hash}${path}"
-	)}"
+    local hash path
+    echo "${direnv_layout_dirs[$PWD]:=$(
+        hash="$(sha1sum - <<< "$PWD")"
+        path="${PWD//[^a-zA-Z0-9]/-}"
+        echo "${XDG_CACHE_HOME}/direnv/layouts/${hash}${path}"
+    )}"
 }
 ```
 
-A project `~/foo` that uses direnv would have its layout dir at `~/.cache/direnv/layouts/8413d4b-home-user-foo`.
+A project `~/foo` that uses direnv would have its layout dir at `~/.cache/direnv/layouts/8413d4b7d3d4277de6191850443c9f2c6c8dcaf5-home-user-foo`.
 
-A short hash is required to prevent collisions e.g. if you had two projects, `~/foo/bar` and `~/foo-bar`.
+A hash is required to prevent collisions e.g. if you had two projects, `~/foo/bar` and `~/foo-bar`.
