@@ -36,6 +36,7 @@ The wiki is for recipes and various integrations with other tools.
 
 # Tools integration
 
+* [[1Password]]
 * [Doppler](https://docs.doppler.com/docs/direnv) - Universal Secrets Platform
 * [[Docker Machine]]
 * [[Drone]] - auto-install
