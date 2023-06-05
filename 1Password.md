@@ -14,13 +14,13 @@ make install
 
 ## Usage
 
-For any directory where you need 1Password secrets to be injected using direnv, add the following to your .envrc file:
+For any directory where you need 1Password secrets to be injected using direnv, add the following to your `.envrc` file:
 
 ```
 use oprc
 ```
 
-Create a .oprc file in the same directory with the list of 1Password items you need injected:
+Create a `.oprc` file in the same directory with the list of 1Password items you need injected:
 
 ```sh
 cat >.oprc <<EOT
