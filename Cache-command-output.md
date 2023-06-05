@@ -1,4 +1,4 @@
-Sometimes you need to run a command to do something with the reuslt, e.g. query poetry for the place of the current virtualenv which should be loaded. This can be slow, making cd'ing into the directory slow. The below is a recipe to cache the output of a command call and replay it if the cache exists:
+Sometimes you need to run a command to do something with the result, e.g. query poetry for the place of the current virtualenv which should be loaded. This can be slow, making cd'ing into the directory slow. The below is a recipe to cache the output of a command call and replay it, if the cache exists:
 
 ```bash
 cache_output() {
