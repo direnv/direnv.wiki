@@ -1,4 +1,4 @@
-Supports `use_env_dir` function, which loads environment variables one par file under the `.direnv/env` directory.
+Supports `use_env_dir` function, which loads environment variables one per file under the `.direnv/env` directory.
 
 Add the following into your `.config/direnv/direnvrc`:
 
