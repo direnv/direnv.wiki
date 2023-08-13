@@ -10,7 +10,7 @@ fi
 It is recommended to globally omit some or all direnv related files and directories to:
 
 1. prevent accidental commits of sensitive information (_e.g.:_ password credentials in .env)
-2. maintain consistent policy, rather then configure each project's .gitignore 
+2. maintain consistent policy, rather than configure each project's .gitignore 
 
 ```bash
 git config --global core.excludesfile "~/.gitignore_global"
