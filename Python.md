@@ -194,7 +194,7 @@ It's possible to use [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualen
 For this add the following in the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
 
 ```sh
-# use a certain pyenv version
+### use a certain pyenv version
 use_python() {
     if [ -n "$(which pyenv)" ]; then
         local pyversion=$1
@@ -337,7 +337,7 @@ echo "ln -s .direnv/\$(basename \$VIRTUAL_ENV)/ .env" >> .envrc
 
 Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/dd97d9d301483fcc2cf458f5e44ff25d).
 
-# poetry
+## poetry
 
 Similar to `layout_python`, but uses `poetry` to build a virtualenv from the `pyproject.toml` located in the same directory.
 
@@ -392,10 +392,9 @@ Workflow for an existing project, `existing-project` say:
 3. `direnv allow` ... `poetry init` executes interactively creating the `pyproject.toml`...`poetry install` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$POETRY_ACTIVE` as we expect.
 4. Start to work
 
-# PDM
+## PDM
 
 Similar to `layout_poetry`, but uses `PDM` to build a virtualenv from the `pyproject.toml` located in the same directory.
-
 
 ```sh
 layout_pdm() {
@@ -431,4 +430,65 @@ Workflow for an existing project, `existing-project` say:
 1. `cd existing-project`
 2. Create an `.envrc` file with `echo 'layout pdm' > .envrc`
 3. `direnv allow` ... `pdm init` executes creating the `pyproject.toml`...`pdm info` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$PDM_ACTIVE` as we expect.
+4. Start to work
+
+## Hatch
+
+Similar to `layout_poetry`, but uses [`hatch`](https://hatch.pypa.io/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
+
+Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`.
+
+```bash
+layout_hatch() {
+    if [[ ! -f "pyproject.toml" ]]; then
+        if [[ ! -f "setup.py" ]]; then
+            local tmpdir
+            log_status "No pyproject.toml or setup.py found. Executing \`hatch new\` to create a new project."
+            PROJECT_NAME=$(basename $PWD)
+            tmpdir="$(mktemp -d)"
+            hatch new $PROJECT_NAME $tmpdir > /dev/null
+            cp -a --no-clobber $tmpdir/* . && rm -rf $tmpdir
+        else
+            # I haven't yet seen a case where migrating from an existing `setup.py` works, but I'm sure there are some.
+            log_status "No pyproject.toml found. Executing \`hatch new --init\` to migrate from setuptools."
+            hatch new --init || log_error "Failed to migrate from setuptools. Please fix and run \`hatch new --init\` manually." && return 1
+        fi
+    fi
+
+    HATCH_ENV=${HATCH_ENV_ACTIVE:-default}
+    # We need this to error out if the env doesn't exist in the pyproject.toml file.
+    VIRTUAL_ENV=$(hatch env find $HATCH_ENV)
+
+    if [[ ! -d $VIRTUAL_ENV ]]; then
+        log_status "No virtual environment exists. Executing \`hatch env create\` to create one."
+        hatch env create $HATCH_ENV
+    fi
+
+    PATH_add "$VIRTUAL_ENV/bin"
+    export HATCH_ENV_ACTIVE=$HATCH_ENV
+    export VIRTUAL_ENV
+}
+```
+
+### Notes
+- `hatch` doesn't seem to use `$PYPROJECT_TOML`, so it's hard-coded.
+- Initializing from an existing `setup.py` is supported, but doesn't always work.
+
+### Workflows
+#### New Project
+The workflow for a new project, say, `new-project` would be:
+1. `hatch new [--cli] new-project` This creates a project layout (including a `pyproject.toml` file) as configured in your `${XDG_CONFIG_HOME:-${HOME}/.config}/hatch/config.toml` file.
+  - `--cli` adds an optional dependency on `click`.
+2. `cd new-project`
+3. Create an `.envrc` file with `echo 'layout hatch' > .envrc`
+4. `direnv allow` &hellip; `hatch env create` executes creating the virtual environment, adding the virtual environment python version to your `$PATH`, and finally activating the virtual environment, setting the ENV variables `$VIRTUAL_ENV` and `HATCH_ENV_ACTIVE` as we expect.
+5. Start to work
+
+#### Existing Project
+For an existing project, say, `existing-project` the workflow would be:
+1. `cd existing-project`
+2. Create an `.envrc` file with `echo 'layout hatch' > .envrc`
+3. `direnv allow` &hellip;
+  - If there is a `setup.py` file, `hatch new --init` executes, creating the `pyproject.toml`
+  - `hatch env create` executes, creating the virtual environment, adding the virtual environment python version to your `$PATH`, and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$HATCH_ENV_ACTIVE` as we expect.
 4. Start to work
