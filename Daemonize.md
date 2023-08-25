@@ -13,7 +13,6 @@ Logs are in `.direnv/$name.log`.
 #
 # To kill the process, run `kill $(< .direnv/$name.pid)`.
 daemonize() {
-  set -e
   local name=$1
   shift
   local pid_file=$(direnv_layout_dir)/$name.pid
