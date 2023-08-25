@@ -29,11 +29,6 @@ daemonize() {
     return 1
   fi
 
-  if ! has nohup; then
-    echo "ERROR: daemonize needs nohup"
-    return 1
-  fi
-
   mkdir -p "$(direnv_layout_dir)"
 
   # Open pid_file on file descriptor 200
