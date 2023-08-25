@@ -2,7 +2,7 @@ For cases where you want to start a background process when entering direnv.
 
 Logs are in `.direnv/$name.log`.
 
-```
+```sh
 # Usage: daemonize <name> <command> [...<args>]
 #
 # Starts the command in the background with an exclusive lock on $name.
