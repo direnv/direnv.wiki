@@ -37,7 +37,7 @@ daemonize() {
 
   # Check that we have exclusive access
   if ! flock --nonblock 200; then
-    echo "daemonize[$name] is already running"
+    echo "daemonize[$name] is already running as pid $(< "$pid_file")"
     return
   fi
 
