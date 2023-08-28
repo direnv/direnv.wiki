@@ -339,7 +339,7 @@ Shared my entire setup for this in a [gist](https://gist.github.com/markph0204/d
 
 ## poetry
 
-Similar to `layout_python`, but uses `poetry` to build a virtualenv from the `pyproject.toml` located in the same directory.
+Similar to `layout_python`, but uses [`poetry`](https://python-poetry.org/) to build a virtualenv from the `pyproject.toml` located in the same directory.
 
 Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`. This has been submitted as [PR#995](https://github.com/direnv/direnv/pull/995) for consideration to have poetry support built into the `direnv` stdlib.
 
@@ -394,7 +394,7 @@ Workflow for an existing project, `existing-project` say:
 
 ## PDM
 
-Similar to `layout_poetry`, but uses `PDM` to build a virtualenv from the `pyproject.toml` located in the same directory.
+Similar to `layout_poetry`, but uses [`PDM`](https://pdm.fming.dev/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
 
 ```sh
 layout_pdm() {
@@ -491,4 +491,47 @@ For an existing project, say, `existing-project` the workflow would be:
 3. `direnv allow` &hellip;
   - If there is a `setup.py` file, `hatch new --init` executes, creating the `pyproject.toml`
   - `hatch env create` executes, creating the virtual environment, adding the virtual environment python version to your `$PATH`, and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$HATCH_ENV_ACTIVE` as we expect.
+4. Start to work
+
+## rye
+
+Similar to `layout_python`, but uses [`rye`](https://rye-up.com/) to build a virtualenv from the `pyproject.toml` located in the same directory.
+
+Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`.
+
+```bash
+layout_rye() {
+    PYPROJECT_TOML="${PYPROJECT_TOML:-pyproject.toml}"
+    if [[ ! -f "$PYPROJECT_TOML" ]]; then
+        log_status "No pyproject.toml found. Executing \`rye init\` to create a \`$PYPROJECT_TOML\` first."
+        rye init
+    fi
+
+    if [[ -d ".venv" ]]; then
+        VIRTUAL_ENV="$(pwd)/.venv"
+    fi
+
+    if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
+        log_status "No virtual environment exists. Executing \`rye sync\` to create one."    
+        rye sync
+        VIRTUAL_ENV="$(pwd)/.venv"
+    fi
+
+    PATH_add "$VIRTUAL_ENV/bin"
+    export VENV_ACTIVE=1
+    export VIRTUAL_ENV
+}
+```
+
+Workflow for a new project, `new-project` say:
+1. `rye init new-project`. This creates the `pyproject.toml` file.
+2. `cd new-project`
+3. Create an `.envrc` file with `echo 'layout rye' > .envrc`
+4. `direnv allow` ... `rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$VENV_ACTIVE` as we expect.
+5. Start to work
+
+Workflow for an existing project, `existing-project` say:
+1. `cd existing-project`
+2. Create an `.envrc` file with `echo 'layout rye' > .envrc`
+3. `direnv allow` ... `rye init` executes creating the `pyproject.toml`...`rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$VENV_ACTIVE` as we expect.
 4. Start to work
