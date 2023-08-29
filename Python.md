@@ -394,7 +394,7 @@ Workflow for an existing project, `existing-project` say:
 
 ## PDM
 
-Similar to `layout_poetry`, but uses [`PDM`](https://pdm.fming.dev/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
+Similar to `layout_python`, but uses [`PDM`](https://pdm.fming.dev/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
 
 ```sh
 layout_pdm() {
@@ -434,7 +434,7 @@ Workflow for an existing project, `existing-project` say:
 
 ## Hatch
 
-Similar to `layout_poetry`, but uses [`hatch`](https://hatch.pypa.io/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
+Similar to `layout_python`, but uses [`hatch`](https://hatch.pypa.io/latest/) to build a virtualenv from the `pyproject.toml` located in the same directory.
 
 Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`.
 
