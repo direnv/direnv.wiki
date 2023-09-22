@@ -1,4 +1,4 @@
-This project is a good example that shows the benefits of direnv. If you follow the [OpenEmbedded - Getting started](http://www.openembedded.org/index.php/Getting_started) instruction, you will see a set of paths and environments variables that must be set in your .profile.
+This project is a good example that shows the benefits of direnv. If you follow the [OpenEmbedded - Getting started](http://www.openembedded.org/wiki/Getting_started) instruction, you will see a set of paths and environments variables that must be set in your .profile.
 
 By using direnv, you will avoid having to change your system to cope with the OpenEmbedded requirements and also get a portable project directory that you can move around at will.
 
