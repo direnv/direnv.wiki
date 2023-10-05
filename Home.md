@@ -53,6 +53,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
 * [[ZeroInstall]]
+* [[Ansible Vault]]
 
 
 # Projects using direnv
