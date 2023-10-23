@@ -14,6 +14,7 @@ The wiki is for recipes and various integrations with other tools.
 * [[Restrict direnv load|Restrict-the-effects-of-direnv-load]] - make `direnv load` less greedy. Resolves problems with `TMUX_PANE` and others
 * [[Customizing cache location]] - Changing where direnv puts its cache
 * [[Daemonize]] - Running processes in the background
+* [[Quiet or Silence direnv]] - Making the output more subtle visually, or hiding it completely
 
 # Project layouts
 
