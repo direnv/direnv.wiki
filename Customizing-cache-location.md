@@ -55,3 +55,21 @@ direnv_layout_dir() {
 A project `~/foo` that uses direnv would have its layout dir at `~/.cache/direnv/layouts/8413d4b7d3d4277de6191850443c9f2c6c8dcaf5-home-user-foo`.
 
 A hash is required to prevent collisions e.g. if you had two projects, `~/foo/bar` and `~/foo-bar`.
+
+### Direnv cache on TMPFS.
+
+We can also combine the previous two options to save direnv cache on RAM as human-readable directories for faster access with a small penalty of the cache being re-created upon reboots.
+
+```bash
+: ${XDG_RUNTIME_DIR:=/run/user/$UID}
+declare -A direnv_layout_dirs
+direnv_layout_dir() {
+    local hash path
+    echo "${direnv_layout_dirs[$PWD]:=$(
+        hash="$(sha1sum - <<< "$PWD" | head -c40)"
+        path="${PWD//[^a-zA-Z0-9]/-}"
+        echo "${XDG_RUNTIME_DIR}/direnv/layouts/${hash}${path}"
+    )}"
+}
+
+```
