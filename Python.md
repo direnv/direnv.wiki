@@ -11,7 +11,7 @@ layout python
 
 The first time the `.envrc` is loaded it will automatically create the virtualenv under `.direnv/python-$python_version`. The sandbox is also automatically activated whenever direnv loads the `.envrc` file (although the prompt won't change by default, however see [here](https://github.com/direnv/direnv/wiki/PS1) or [here](https://github.com/direnv/direnv/wiki/Python#restoring-the-ps1)).
 
-You can specify a different path for virtualenv:
+On direnv [`v2.32.1`](https://github.com/direnv/direnv/releases/tag/v2.32.1), you can specify a different path for virtualenv:
 
 ```
 export VIRTUAL_ENV=venv
