@@ -1,6 +1,4 @@
-## `check_env`
-
-A test to check if environment variables exist.
+`check_env` is a test to check if environment variable(s) exist.
 
 ## Install [direnv extension](https://direnv.net/#the-stdlib)
 
