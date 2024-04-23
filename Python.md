@@ -535,3 +535,40 @@ Workflow for an existing project, `existing-project` say:
 2. Create an `.envrc` file with `echo 'layout rye' > .envrc`
 3. `direnv allow` ... `rye init` executes creating the `pyproject.toml`...`rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$RYE_ACTIVE` as we expect.
 4. Start to work
+
+## uv
+
+Similar to `layout_python`, but uses [`uv`](https://github.com/astral-sh/uv) to build a virtualenv.
+
+Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`.
+
+```bash
+layout_uv() {
+    if [[ -d ".venv" ]]; then
+        VIRTUAL_ENV="$(pwd)/.venv"
+    fi
+
+    if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
+        log_status "No virtual environment exists. Executing \`uv venv\` to create one."    
+        uv venv
+        VIRTUAL_ENV="$(pwd)/.venv"
+    fi
+
+    PATH_add "$VIRTUAL_ENV/bin"
+    export UV_ACTIVE=1  # or VENV_ACTIVE=1
+    export VIRTUAL_ENV
+}
+```
+
+Workflow for a new project, `new-project` say:
+1. `mkdir new-project`
+2. `cd new-project`
+3. Create an `.envrc` file with `echo 'layout uv' > .envrc`
+4. `direnv allow` ... `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
+5. Start to work
+
+Workflow for an existing project, `existing-project` say:
+1. `cd existing-project`
+2. Create an `.envrc` file with `echo 'layout uv' > .envrc`
+3. `direnv allow` ... if .venv does not already exist `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
+4. Start to work
