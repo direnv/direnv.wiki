@@ -527,7 +527,7 @@ Workflow for a new project, `new-project` say:
 1. `rye init new-project`. This creates the `pyproject.toml` file.
 2. `cd new-project`
 3. Create an `.envrc` file with `echo 'layout rye' > .envrc`
-4. `direnv allow` ... `rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$VENV_ACTIVE` as we expect.
+4. `direnv allow` ... `rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$RYE_ACTIVE` as we expect.
 5. Start to work
 
 Workflow for an existing project, `existing-project` say:
