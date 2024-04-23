@@ -364,7 +364,7 @@ layout_poetry() {
     fi
 
     PATH_add "$VIRTUAL_ENV/bin"
-    export POETRY_ACTIVE=1
+    export POETRY_ACTIVE=1  # or VENV_ACTIVE=1
     export VIRTUAL_ENV
 }
 ```
@@ -414,7 +414,7 @@ layout_pdm() {
     fi
 
     PATH_add "$VIRTUAL_ENV/bin"
-    export PDM_ACTIVE=1
+    export PDM_ACTIVE=1  # or VENV_ACTIVE=1
     export VIRTUAL_ENV
 }
 ```
@@ -465,7 +465,7 @@ layout_hatch() {
     fi
 
     PATH_add "$VIRTUAL_ENV/bin"
-    export HATCH_ENV_ACTIVE=$HATCH_ENV
+    export HATCH_ENV_ACTIVE=$HATCH_ENV  # or VENV_ACTIVE=1
     export VIRTUAL_ENV
 }
 ```
@@ -518,7 +518,7 @@ layout_rye() {
     fi
 
     PATH_add "$VIRTUAL_ENV/bin"
-    export VENV_ACTIVE=1
+    export RYE_ACTIVE=1  # or VENV_ACTIVE=1
     export VIRTUAL_ENV
 }
 ```
@@ -533,5 +533,5 @@ Workflow for a new project, `new-project` say:
 Workflow for an existing project, `existing-project` say:
 1. `cd existing-project`
 2. Create an `.envrc` file with `echo 'layout rye' > .envrc`
-3. `direnv allow` ... `rye init` executes creating the `pyproject.toml`...`rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$VENV_ACTIVE` as we expect.
+3. `direnv allow` ... `rye init` executes creating the `pyproject.toml`...`rye sync` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$RYE_ACTIVE` as we expect.
 4. Start to work
