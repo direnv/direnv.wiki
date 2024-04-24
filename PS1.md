@@ -26,10 +26,10 @@ PS1='${VENV_BASE:+($VENV_BASE)}[\w]\n\$ '
 And then in the `.envrc` within your project directory:
 
 ```shell
-if [ -z "${VENV_BASE:-}" ] && [ -n "${VIRTUAL_ENV:-}" ]; then
-    VENV_BASE=$(basename "${VIRTUAL_ENV}")
+if [ -z "${VIRTUAL_ENV_PROMPT:-}" ] && [ -n "${VIRTUAL_ENV}" ]; then
+    VIRTUAL_ENV_PROMPT=$(basename "${VIRTUAL_ENV}")
 fi
-export VENV_BASE
+export VIRTUAL_ENV_PROMPT
 ```
 
 This creates the following prompt. Adjust to your taste.
