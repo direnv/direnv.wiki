@@ -20,7 +20,7 @@ And then in the `.envrc`: `export CUSTOM_PS1=mycustomPS1`
 
 For example, in the configuration file for an interactive shell (e.g. `~/.bashrc`, `~/.zshrc` etc.):
 ```shell
-PS1='${VENV_BASE:+($VENV_BASE)}[\w]\n\$ '
+PS1='${VIRTUAL_ENV_PROMPT:+($VIRTUAL_ENV_PROMPT)}[\w]\n\$ '
 ```
 
 And then in the `.envrc` within your project directory:
