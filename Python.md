@@ -512,7 +512,7 @@ layout_rye() {
     fi
 
     if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
-        log_status "No virtual environment exists. Executing \`rye sync\` to create one."    
+        log_status "No virtual environment exists. Executing \`rye sync\` to create one."
         rye sync
         VIRTUAL_ENV="$(pwd)/.venv"
     fi
@@ -549,7 +549,7 @@ layout_uv() {
     fi
 
     if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
-        log_status "No virtual environment exists. Executing \`uv venv\` to create one."    
+        log_status "No virtual environment exists. Executing \`uv venv\` to create one."
         uv venv
         VIRTUAL_ENV="$(pwd)/.venv"
     fi
