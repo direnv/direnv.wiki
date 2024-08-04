@@ -122,7 +122,7 @@ Some troubleshooting guidance:
 
 The other methods in this wiki page build a Direnv environment from either a project's Nix shell or Nix flake.  These are static specifications of the environment specified by a `shell.nix`, `default.nix`, or `flake.nix` file.  Instead, we can dynamically maintain a set of installed programs local to our project's Direnv environment.
 
-A _Nix profile_ is a directory that Nix installs programs into using Nix's `nix-env` tool.  The profile has the typical structure of Unix systems following the Filesystem Hierarchy Standard (executable files in `$NIX_PROFILE/bin`, etc).  We can set up environment variables like `NIX_PROFILE` in our Direnv environment so that `nix-env` installs packages to a project-local `.direnv/nix` profile (instead of the default `~/.nix-profile`).  We can then use Direnv's `load_prefex` function to find everything installed to this project-local profile.
+A _Nix profile_ is a directory that Nix installs programs into using Nix's `nix-env` tool.  The profile has the typical structure of Unix systems following the Filesystem Hierarchy Standard (executable files in `$NIX_PROFILE/bin`, etc).  We can set up environment variables like `NIX_PROFILE` in our Direnv environment so that `nix-env` installs packages to a project-local `.direnv/nix` profile (instead of the default `~/.nix-profile`).  We can then use Direnv's `load_prefix` function to find everything installed to this project-local profile.
 
 To support this, put the following code in `~/.config/direnv/lib/nix-profile.sh`:
 
