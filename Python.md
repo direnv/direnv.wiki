@@ -563,12 +563,12 @@ layout_uv() {
 Workflow for a new project, `new-project` say:
 1. `mkdir new-project`
 2. `cd new-project`
-3. Create an `.envrc` file with `echo 'layout uv' > .envrc`
+3. Create an `.envrc` file with `echo 'layout_uv' > .envrc`
 4. `direnv allow` ... `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
 5. Start to work
 
 Workflow for an existing project, `existing-project` say:
 1. `cd existing-project`
-2. Create an `.envrc` file with `echo 'layout uv' > .envrc`
+2. Create an `.envrc` file with `echo 'layout_uv' > .envrc`
 3. `direnv allow` ... if .venv does not already exist `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
 4. Start to work
