@@ -6,7 +6,7 @@ For direnv [v2.21.0](https://github.com/direnv/direnv/releases/tag/v2.21.0) or l
 Add this to the `.envrc`:
 
 ```
-layout python
+layout python3
 ```
 
 The first time the `.envrc` is loaded it will automatically create the virtualenv under `.direnv/python-$python_version`. The sandbox is also automatically activated whenever direnv loads the `.envrc` file (although the prompt won't change by default, however see [here](https://github.com/direnv/direnv/wiki/PS1) or [here](https://github.com/direnv/direnv/wiki/Python#restoring-the-ps1)).
