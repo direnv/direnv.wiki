@@ -15,7 +15,7 @@ On direnv [`v2.32.1`](https://github.com/direnv/direnv/releases/tag/v2.32.1), yo
 
 ```
 export VIRTUAL_ENV=venv
-layout python
+layout python3
 ```
 
 ### For versions earlier than v2.21.0
