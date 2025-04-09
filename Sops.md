@@ -1,4 +1,4 @@
-With the following helper function you can export all keys in a sops file as environment variables:
+With the following helper function you can export all keys in a sops file as environment variables (Don't forget to encrypt your file [the right way](#how-to-encrypt)): 
 
 ```bash
 use_sops() {
@@ -51,4 +51,13 @@ use_sops() {
 use sops
 ```
 
+If you have problems with the ways above have a look at https://github.com/direnv/direnv/issues/805 to see further methods.
+
+### How to encrypt
+
+As sops doesn't recognize custom .env names (how should it), encrypt it like this:
+
+```
+sops --encrypt --input-type dotenv custom_dot_env > custom_dot_env_secret
+```
 
