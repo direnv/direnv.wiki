@@ -40,6 +40,7 @@ The wiki is for recipes and various integrations with other tools.
 # Tools integration
 
 * [[1Password]]
+* [[Ansible Vault]]
 * [Doppler](https://docs.doppler.com/docs/direnv) - Universal Secrets Platform
 * [[Docker Machine]]
 * [[Drone]] - auto-install
@@ -55,8 +56,6 @@ The wiki is for recipes and various integrations with other tools.
 * [[Tmux]] - integration
 * [[Tmux and Fish]] - automatic Tmux sessions
 * [[ZeroInstall]]
-* [[Ansible Vault]]
-
 
 # Projects using direnv
 
