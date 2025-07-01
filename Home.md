@@ -41,6 +41,7 @@ The wiki is for recipes and various integrations with other tools.
 
 * [[1Password]]
 * [[Ansible Vault]]
+* [[Claude Code]]
 * [Doppler](https://docs.doppler.com/docs/direnv) - Universal Secrets Platform
 * [[Docker Machine]]
 * [[Drone]] - auto-install
