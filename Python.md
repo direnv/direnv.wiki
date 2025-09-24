@@ -554,7 +554,11 @@ layout_uv() {
         VIRTUAL_ENV="$(pwd)/.venv"
     fi
 
-    PATH_add "$VIRTUAL_ENV/bin"
+    if [ -d ".venv/bin" ]; then
+        PATH_add .venv/bin
+    elif [ -d ".venv/Scripts" ]; then
+        PATH_add .venv/Scripts
+    fi
     export UV_ACTIVE=1  # or VENV_ACTIVE=1
     export VIRTUAL_ENV
 }
@@ -593,7 +597,11 @@ layout_uv() {
     VIRTUAL_ENV="$(pwd)/.venv"
   fi
 
-  PATH_add "$VIRTUAL_ENV/bin"
+  if [ -d ".venv/bin" ]; then
+    PATH_add .venv/bin
+  elif [ -d ".venv/Scripts" ]; then
+    PATH_add .venv/Scripts
+  fi
   export UV_ACTIVE=1 # or VENV_ACTIVE=1
   export VIRTUAL_ENV
 }
