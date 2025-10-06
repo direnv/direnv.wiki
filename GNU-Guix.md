@@ -57,7 +57,7 @@ use_guix() {
     PATH_add "$channel_dir/bin"
     guix pull -C channels.scm --profile="$channel_dir"
   fi
-  eval "$(guix shell "$@" --search-paths)"
+  eval "$(guix shell --root="$cache_dir" "$@" --search-paths)"
 }
 ```
 
