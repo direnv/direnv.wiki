@@ -52,7 +52,7 @@ These approaches have different ergonomics, particularly if the calculation of e
 
 [Lorri](https://github.com/nix-community/lorri) is probably the most advanced method. It runs a daemon that keeps track of all your Nix projects and caches Direnv environments in the background.  With other methods to cache Direnv environments, we can't avoid the first time pause for evaluation of the cache.  We don't face another pause until a watched file changes.  Lorri's background process can help us avoid having to experiencing any of these pauses at all.  However, this convenience comes with at the cost of an additional layer of complexity.
 
-Another option for speeding things up is the [evaluation cache](https://www.tweag.io/blog/2020-06-25-eval-cache/) of [Nix Flakes](https://nixos.wiki/wiki/Flakes). Flakes are only supported by nix-direnv.
+Another option for speeding things up is the [evaluation cache](https://www.tweag.io/blog/2020-06-25-eval-cache/) of [Nix Flakes](https://nixos.wiki/wiki/Flakes).
 
 # Quickstart Guides
 
