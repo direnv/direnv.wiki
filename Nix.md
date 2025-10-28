@@ -2,6 +2,8 @@ Those who have installed and are using the [Nix package manager](http://nixos.or
 
 Consider reading some of the [official Nix documentation](https://nixos.org/learn.html) if you're new to Nix and the benefits of using it.  That will help you understand the rest of this wiki page better.
 
+**Note:** Direnv does _not_ work with FHS environments built by Nix (i.e, using `buildFHSEnv`). See the GitHub issues documenting and discussing workarounds for this issue in the [Direnv](https://github.com/direnv/direnv/issues/992) and [Nix-direnv](https://github.com/nix-community/nix-direnv/issues/496) repositories.
+
 # Summary of options
 
 It would be nice if there was only one recommended option for integrating Direnv with Nix.  Instead, over the years, there's been a lot of parallel efforts to implement Nix integration for Direnv. We have a lot of options do a lot of the same things, but each slightly different. Using one of these approaches could save you time investing in your own effort.
