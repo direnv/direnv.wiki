@@ -322,6 +322,43 @@ to activate an environment specified in `environment.yml`.
 local ANACONDA_HOME=/usr/local/miniconda3
 ```
 
+## micromamba
+
+[micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is similar to [anaconda](#anaconda).
+Add the following to the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
+
+```sh
+layout_micromamba() {
+  local ACTIVATE="${HOME}/micromamba/bin/activate"
+
+  if [ -n "$1" ]; then
+    eval "$(command "${MAMBA_EXE}" shell hook --shell 'bash' 2> /dev/null)"
+
+    if [ -n "$1" ]; then
+      # Explicit environment name from layout command.
+      local env_name="$1"
+      micromamba activate ${env_name}
+    elif (grep -q name: environment.yml); then
+      # Detect environment name from `environment.yml` file in `.envrc` directory
+      micromamba activate `grep name: environment.yml | sed -e 's/name: //' | cut -d "'" -f 2 | cut -d '"' -f 2`
+    else   
+      (>&2 echo No environment specified);
+      exit 1;
+    fi;
+}
+```
+
+Then specify micromamba in your `.envrc` with:
+
+```sh
+layout micromamba dev
+```
+or 
+
+```sh
+layout micromamba
+```
+
 ## pycharm editor support
 
 Using direnv with [Pycharm](https://www.jetbrains.com/pycharm/) explained...
