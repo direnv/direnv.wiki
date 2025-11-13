@@ -68,7 +68,7 @@ Once you have a `default.nix` or `shell.nix` authored, you can run `nix-shell` t
 
 If you just want to put a few packages on your `PATH` using Nix in a way agnostic to any particular language ecosystem, you can use the following for your project's `shell.nix`:
 
-```sh
+```nix
 with import <nixpkgs> {};
 mkShell {
   nativeBuildInputs = [
