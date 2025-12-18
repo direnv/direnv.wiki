@@ -2,7 +2,7 @@
 
 https://github.com/sorah/envchain
 
-envchain stores environment variables in a keychain/keyring. This utility loads them into your direnv environment.
+envchain stores environment variables in a keychain/keyring. This helper (stored in `~/.config/direnv/lib/envchain.sh`) loads them into your direnv environment.
 
 ```sh
 # shellcheck shell=sh
