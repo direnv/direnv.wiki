@@ -45,6 +45,7 @@ The wiki is for recipes and various integrations with other tools.
 * [Doppler](https://docs.doppler.com/docs/direnv) - Universal Secrets Platform
 * [[Docker Machine]]
 * [[Drone]] - auto-install
+* [[envchain]]
 * [[Git]] - direnv and git tips
 * [[GitHubActions]]
 * [[GNU Guix]]
