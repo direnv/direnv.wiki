@@ -157,6 +157,52 @@ use_nvm() {
 
 This is used the same way as above (`use nvm 10.15.3`) or with auto-discovery (`use nvm --auto`).
 
+Here is a version that replaces `ruby` and `re_join` with UNIX tools, and properly sets `nvm_current_version` as needed by `fish.nvm` (only works with `fish.nvm` v2)
+```bash
+read_version_file()
+{
+  local file
+  file="$(find_up_ "${@}")"
+
+  [[ -z "${file}" ]] && return
+
+  watch_file "${file}"
+  cat $file
+}
+
+use_nvm() {
+  local version
+  version="$1"
+
+  [[ "${version}" == --auto ]] && version="$(read_version_file .node-version .nvmrc)"
+  [[ -z "${version}" ]] && return
+
+  if [[ -e ~/.nvm/nvm.sh ]]; then
+    source ~/.nvm/nvm.sh
+    nvm use "${version}"
+  elif [[ -f ~/.local/share/nvm/.index ]]; then
+    # This works with jorgebucaran/fish.nvm v2, a fish-specific alternative to
+    # nvm. The version of Node requested must be installed before use.
+    local -a installed
+    installed=($(find ~/.local/share/nvm -maxdepth 1 -mindepth 1 -type d -exec basename {} \;))
+
+    local installed_re
+    installed_re=$(IFS="|" ; echo "${installed[*]}")
+
+    version=$(
+      echo $(grep -E "$installed_re" ~/.local/share/nvm/.index | grep "$version" | head -n1) | cut -d" " -f1
+    )
+
+    [[ -z "${version}" ]] && return
+
+    if [[ -d ~/.local/share/nvm/"${version}"/bin ]]; then
+      PATH_add "$(realpath ~/.local/share/nvm/"${version}"/bin)"
+      export nvm_current_version=$version
+    fi
+  fi
+}
+```
+
 ### Using auto-installing nvm
 
 Here's yet another approach to using nvm (inspired by https://github.com/steve-ross/direnv-helpers).
