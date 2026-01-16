@@ -167,7 +167,7 @@ read_version_file()
   [[ -z "${file}" ]] && return
 
   watch_file "${file}"
-  cat $file
+  head -n1 $file
 }
 
 use_nvm() {
