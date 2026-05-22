@@ -15,8 +15,10 @@ Logs are in `.direnv/$name.log`.
 daemonize() {
   local name=$1
   shift
-  local pid_file=$(direnv_layout_dir)/$name.pid
-  local log_file=$(direnv_layout_dir)/$name.log
+  local pid_file
+  pid_file=$(direnv_layout_dir)/$name.pid
+  local log_file
+  log_file=$(direnv_layout_dir)/$name.log
 
   if [[ $# -lt 1 ]]; then
     cmd=$name
