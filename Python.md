@@ -575,73 +575,61 @@ Workflow for an existing project, `existing-project` say:
 
 ## uv
 
-Similar to `layout_python`, but uses [`uv`](https://github.com/astral-sh/uv) to build a virtualenv.
+[uv](https://github.com/astral-sh/uv) is a fast Python package and project manager. The following layout syncs dependencies from the lockfile on every `cd` and activates the virtual environment. It requires a `pyproject.toml` — run `uv init` to create one.
 
-Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`.
+This implementation has been proposed for the direnv stdlib in [PR #1594](https://github.com/direnv/direnv/pull/1594). Once merged, `layout uv` will work without adding anything to your `direnvrc`.
 
-```bash
-layout_uv() {
-    if [[ -d ".venv" ]]; then
-        VIRTUAL_ENV="$(pwd)/.venv"
-    fi
-
-    if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
-        log_status "No virtual environment exists. Executing \`uv venv\` to create one."
-        uv venv
-        VIRTUAL_ENV="$(pwd)/.venv"
-    fi
-
-    if [ -d ".venv/bin" ]; then
-        PATH_add .venv/bin
-    elif [ -d ".venv/Scripts" ]; then
-        PATH_add .venv/Scripts
-    fi
-    export UV_ACTIVE=1  # or VENV_ACTIVE=1
-    export VIRTUAL_ENV
-}
-```
-
-Workflow for a new project, `new-project` say:
-1. `mkdir new-project`
-2. `cd new-project`
-3. Create an `.envrc` file with `echo 'layout uv' > .envrc`
-4. `direnv allow` ... `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
-5. Start to work
-
-Workflow for an existing project, `existing-project` say:
-1. `cd existing-project`
-2. Create an `.envrc` file with `echo 'layout uv' > .envrc`
-3. `direnv allow` ... if .venv does not already exist `uv venv` executes creating the virtual environment, adding the virtual environment python version to your `$PATH` and finally activating the virtual environment setting the ENV variables `$VIRTUAL_ENV` and `$UV_ACTIVE` as we expect.
-4. Start to work
-
-If you would prefer to use uv to manage your project, including setting up and keeping pyproject.toml in sync with your dependencies, you can use this for `layout_uv()` instead.
+Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`:
 
 ```bash
 layout_uv() {
-  if [[ -d ".venv" ]]; then
-    VIRTUAL_ENV="$(pwd)/.venv"
+  # Reload when project config or lockfile change. With --frozen, a pyproject.toml
+  # change triggers an immediate error (lockfile out of sync); a uv.lock change
+  # triggers a re-sync after the user has updated it manually.
+  watch_file .python-version pyproject.toml uv.lock
+
+  if ! has uv; then
+    log_error "uv: command not found. Install from https://docs.astral.sh/uv/"
+    return 1
   fi
 
-  if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
-    if [[ ! -f "pyproject.toml" ]]; then
-      log_status "No uv project exists. Executing \`uv init\` to create one."
-      uv init --no-readme
-      rm main.py
-      uv venv
-    else
-      uv sync
-    fi
-    VIRTUAL_ENV="$(pwd)/.venv"
+  if [[ ! -f pyproject.toml ]]; then
+    log_error "uv: no pyproject.toml found. Run \`uv init\` to create a project."
+    return 1
   fi
 
-  if [ -d ".venv/bin" ]; then
-    PATH_add .venv/bin
-  elif [ -d ".venv/Scripts" ]; then
-    PATH_add .venv/Scripts
+  local venv_path
+  venv_path="$(expand_path "${UV_PROJECT_ENVIRONMENT:-.venv}")"
+  export UV_PROJECT_ENVIRONMENT="$venv_path"
+
+  local python_arg=()
+  if [[ -n "${1:-}" ]]; then
+    python_arg=(--python "$1")
   fi
-  export UV_ACTIVE=1 # or VENV_ACTIVE=1
-  export VIRTUAL_ENV
+
+  # must use --frozen: we don't want to modify the lock file
+  uv sync --frozen "${python_arg[@]}"
+
+  export VIRTUAL_ENV="$venv_path"
+  if [[ -d "$venv_path/bin" ]]; then
+    PATH_add "$venv_path/bin"
+  fi
+  if [[ -d "$venv_path/Scripts" ]]; then
+    PATH_add "$venv_path/Scripts"
+  fi
 }
 ```
 
-See https://docs.astral.sh/uv/guides/projects/ for more info about how `uv init` works.
+Then in your `.envrc`:
+
+```bash
+layout uv
+```
+
+To pin a specific Python version:
+
+```bash
+layout uv 3.12
+```
+
+`--frozen` means direnv never modifies the lockfile on `cd`. If `pyproject.toml` and `uv.lock` are out of sync — because you edited `pyproject.toml` by hand — the sync fails loudly. Run `uv sync` to update the lockfile, then direnv reloads automatically.
