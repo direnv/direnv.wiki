@@ -577,7 +577,7 @@ Workflow for an existing project, `existing-project` say:
 
 [uv](https://github.com/astral-sh/uv) is a fast Python package and project manager. The following layout syncs dependencies from the lockfile on every `cd` and activates the virtual environment. It requires a `pyproject.toml` — run `uv init` to create one.
 
-This implementation has been proposed for the direnv stdlib in [PR #1594](https://github.com/direnv/direnv/pull/1594). Once merged, `layout uv` will work without adding anything to your `direnvrc`.
+This implementation has been proposed for the direnv stdlib in [PR #1594](https://github.com/direnv/direnv/pull/1594). If merged, `layout uv` will work without adding anything to your `direnvrc`.
 
 Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`:
 
@@ -603,12 +603,18 @@ layout_uv() {
   export UV_PROJECT_ENVIRONMENT="$venv_path"
 
   local python_arg=()
-  if [[ -n "${1:-}" ]]; then
+  local sync_args=()
+  # uv python specifiers (versions, paths, implementations) never start with
+  # "--", so this distinguishes a python specifier from arguments intended for `uv sync`.
+  if [[ -n "${1:-}" && "${1:-}" != --* ]]; then
     python_arg=(--python "$1")
+    sync_args=("${@:2}")
+  else
+    sync_args=("$@")
   fi
 
   # must use --frozen: we don't want to modify the lock file
-  uv sync --frozen "${python_arg[@]}"
+  uv sync --frozen "${python_arg[@]}" "${sync_args[@]}"
 
   export VIRTUAL_ENV="$venv_path"
   if [[ -d "$venv_path/bin" ]]; then
@@ -630,6 +636,13 @@ To pin a specific Python version:
 
 ```bash
 layout uv 3.12
+```
+
+Any argument beginning with `--`, and all arguments after the Python specifier, are passed through to `uv sync`. For example, to exclude dev dependencies:
+
+```bash
+layout uv --no-dev
+layout uv 3.12 --no-dev
 ```
 
 `--frozen` means direnv never modifies the lockfile on `cd`. If `pyproject.toml` and `uv.lock` are out of sync — because you edited `pyproject.toml` by hand — the sync fails loudly. Run `uv sync` to update the lockfile, then direnv reloads automatically.
