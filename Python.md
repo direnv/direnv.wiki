@@ -646,3 +646,26 @@ layout uv 3.12 --no-dev
 ```
 
 `--frozen` means direnv never modifies the lockfile on `cd`. If `pyproject.toml` and `uv.lock` are out of sync — because you edited `pyproject.toml` by hand — the sync fails loudly. Run `uv sync` to update the lockfile, then direnv reloads automatically.
+
+## [pipx](https://github.com/pypa/pipx)
+
+To use independent pipx environments/directory you have to set a couple of environment variables. The following shows a function to create a `.envrc` on the fly in your current `pwd`.
+
+```bash
+direnv_pipx () {
+  [ "$PWD" = "$HOME" ] && return 1
+  cat <<EOF | tee $PWD/.envrc
+export PIPX_HOME=$PWD/.local/pipx
+export PIPX_BIN_DIR=$PWD/.local/bin
+export PIPX_MAN_DIR=$PWD/.local/share/man
+export PIPX_SHARED_LIBS=$PWD/.local/pipx/shared
+export PIPX_LOCAL_VENVS=$PWD/.local/pipx/venvs
+export PIPX_LOG_DIR=$PWD/.local/pipx/logs
+export PIPX_TRASH_DIR=$PWD/.local/pipx/.trash
+export PIPX_VENV_CACHEDIR=$PWD/.local/pipx/.cache
+export PIPX_STANDALONE_PYTHON_CACHEDIR=$PWD/.local/pipx/py
+export PATH=$PWD/.local/bin:$PATH
+hash -r
+EOF
+}
+```
