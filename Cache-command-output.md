@@ -40,7 +40,7 @@ cache_output() {
         shift # past value
         ;;
       --cache-dir)
-        cache_dir+=("$2")
+        cache_dir="$2"
         shift # past argument
         shift # past value
         ;;

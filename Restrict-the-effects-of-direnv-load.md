@@ -24,7 +24,7 @@ The next snippet recalls the captured environment, reverting all unwanted modifi
     reset_kept() {
         : ${DIRENV_kept?No environment stored. Missing keep_except()?}
         while IFS= read -r -d '' V; do
-            eval "${V%%=*}='${V#*=}'"
+            export "$V"
         done < <(echo "$DIRENV_kept" | base64 -d)
         unset DIRENV_kept
     }

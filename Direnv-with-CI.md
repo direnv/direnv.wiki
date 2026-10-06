@@ -23,5 +23,5 @@ if [[ -n "${CI:-}" ]]; then
   # do the CI setup here
 else
   # do the user setup here
-end
+fi
 ```

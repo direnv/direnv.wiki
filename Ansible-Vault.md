@@ -8,7 +8,7 @@ You can use it to have encrypted env variables files instead of plaintext variab
 
 ## Installation
 
-`pip install ansible-vault`
+The `ansible-vault` command ships with Ansible: `pip install ansible-core`
 
 ## Encrypting the file
 

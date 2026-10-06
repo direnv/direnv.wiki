@@ -118,8 +118,9 @@ layout_ruby() {
 To install gem_home do:
 
 ``` bash
-version="0.1.0" wget -O gem_home-0.1.0.tar.gz https://github.com/postmodern/gem_home/archive/v$version.tar.gz &&
-  wget https://raw.github.com/postmodern/gem_home/master/pkg/gem_home-$version.tar.gz.asc &&
+version="0.1.0" &&
+  wget -O gem_home-$version.tar.gz https://github.com/postmodern/gem_home/archive/v$version.tar.gz &&
+  wget https://raw.githubusercontent.com/postmodern/gem_home/master/pkg/gem_home-$version.tar.gz.asc &&
   gpg --verify gem_home-$version.tar.gz.asc gem_home-$version.tar.gz &&
   tar -xzvf gem_home-$version.tar.gz &&
   cd gem_home-$version/ &&

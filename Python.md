@@ -329,22 +329,18 @@ Add the following to the `~/.direnvrc` (or `~/.config/direnv/direnvrc`) file:
 
 ```sh
 layout_micromamba() {
-  local ACTIVATE="${HOME}/micromamba/bin/activate"
+  eval "$(command "${MAMBA_EXE:-micromamba}" shell hook --shell bash 2> /dev/null)"
 
   if [ -n "$1" ]; then
-    eval "$(command "${MAMBA_EXE}" shell hook --shell 'bash' 2> /dev/null)"
-
-    if [ -n "$1" ]; then
-      # Explicit environment name from layout command.
-      local env_name="$1"
-      micromamba activate ${env_name}
-    elif (grep -q name: environment.yml); then
-      # Detect environment name from `environment.yml` file in `.envrc` directory
-      micromamba activate `grep name: environment.yml | sed -e 's/name: //' | cut -d "'" -f 2 | cut -d '"' -f 2`
-    else   
-      (>&2 echo No environment specified);
-      exit 1;
-    fi;
+    # Explicit environment name from layout command.
+    micromamba activate "$1"
+  elif grep -q name: environment.yml 2> /dev/null; then
+    # Detect environment name from `environment.yml` file in `.envrc` directory
+    micromamba activate "$(grep name: environment.yml | sed -e 's/name: //' | cut -d "'" -f 2 | cut -d '"' -f 2)"
+  else
+    log_error "No environment specified"
+    return 1
+  fi
 }
 ```
 
@@ -488,7 +484,7 @@ layout_hatch() {
         else
             # I haven't yet seen a case where migrating from an existing `setup.py` works, but I'm sure there are some.
             log_status "No pyproject.toml found. Executing \`hatch new --init\` to migrate from setuptools."
-            hatch new --init || log_error "Failed to migrate from setuptools. Please fix and run \`hatch new --init\` manually." && return 1
+            hatch new --init || { log_error "Failed to migrate from setuptools. Please fix and run \`hatch new --init\` manually."; return 1; }
         fi
     fi
 
