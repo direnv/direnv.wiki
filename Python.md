@@ -577,9 +577,9 @@ Workflow for an existing project, `existing-project` say:
 
 [uv](https://github.com/astral-sh/uv) is a fast Python package and project manager. The following layout syncs dependencies from the lockfile on every `cd` and activates the virtual environment. It requires a `pyproject.toml` — run `uv init` to create one.
 
-This implementation has been proposed for the direnv stdlib in [PR #1594](https://github.com/direnv/direnv/pull/1594). If merged, `layout uv` will work without adding anything to your `direnvrc`.
+Since direnv [v2.38.0](https://github.com/direnv/direnv/releases/tag/v2.38.0), `layout uv` is part of the stdlib ([PR #1594](https://github.com/direnv/direnv/pull/1594)), so you do not need to add anything to your `direnvrc`. For older versions, use the function below.
 
-Add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`:
+For direnv older than v2.38.0, add the following to `${XDG_CONFIG_HOME:-${HOME}/.config}/direnv/direnvrc`:
 
 ```bash
 layout_uv() {

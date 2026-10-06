@@ -8,10 +8,8 @@ By using direnv, you will avoid having to change your system to cope with the Op
 
 ```bash
 mkdir oe; cd oe
-wget http://download.berlios.de/bitbake/bitbake-1.10.2.tar.gz
-tar xzvf bitbake-1.10.2.tar.gz
-ln -s bitbake-1.10.2 bitbake
-git clone git://git.openembedded.org/openembedded
+git clone --branch 1.10.2 https://git.openembedded.org/bitbake
+git clone https://git.openembedded.org/openembedded
 mkdir -p build/conf
 ```
 

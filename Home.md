@@ -1,10 +1,8 @@
 Welcome to the direnv wiki!
 
-The [main website](http://direnv.net) gives instructions on how to download and install direnv, and general documentation of the tool.
+The [main website](https://direnv.net) gives instructions on how to download and install direnv, and general documentation of the tool.
 
 The wiki is for recipes and various integrations with other tools.
-
-* [[Custom builds]]
 
 # Recipes
 

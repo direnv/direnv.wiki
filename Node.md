@@ -9,32 +9,32 @@ curl -s https://nodejs.org/dist/index.tab | awk '/^v[0-9]/{ print $1 }' | less
 ###### create version directory
 
 ```sh
-mkdir -p $NODE_VERSIONS/node-v8.9.4
+mkdir -p $NODE_VERSIONS/node-v24.21.0
 ```
 
 ###### download for Mac OS X or Linux
 
-> Mac OS X
+> macOS (Apple Silicon; use `darwin-x64` on Intel)
 ```sh
-curl -fsSL http://nodejs.org/dist/v8.9.4/node-v8.9.4-darwin-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v8.9.4
+curl -fsSL https://nodejs.org/dist/v24.21.0/node-v24.21.0-darwin-arm64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v24.21.0
 ```
 
 > Linux
 ```sh
-curl -fsSL http://nodejs.org/dist/v8.9.4/node-v8.9.4-linux-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v8.9.4
+curl -fsSL https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.gz | tar xvz --strip 1 -C $NODE_VERSIONS/node-v24.21.0
 ```
 
 ###### export path
 
 ```sh
-export PATH="$NODE_VERSIONS/node-v8.9.4/bin:$PATH"
+export PATH="$NODE_VERSIONS/node-v24.21.0/bin:$PATH"
 ```
 
 ### Load Node.js version from a `.node-version` or `.nvmrc` file.
 
 Loads a Node.js version from directory prefix specified by `$NODE_VERSIONS` environment variable. You can further customize the sub-directory lookup via `$NODE_VERSION_PREFIX`.
 
-If you specify a partial Node.js version (i.e. "8.9" or "8"), a fuzzy match is performed and the highest matching version installed is selected.
+If you specify a partial Node.js version (i.e. "24.21" or "24"), a fuzzy match is performed and the highest matching version installed is selected.
 
 > **`.envrc`**
 
@@ -46,7 +46,7 @@ use node
 > **`.node-version` or `.nvmrc`**
 
 ```
-8
+24
 ```
 
 ### Load Node.js version specified in `.envrc`
@@ -54,7 +54,7 @@ use node
 > **`.envrc`**
 
 ```
-use node 8.9.4
+use node 24.21.0
 ```
 
 ### Using the `layout node` directive
